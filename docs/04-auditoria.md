@@ -2,6 +2,23 @@
 
 Revisão do site inteiro feita em 01/10/2026. Prioridade: 🔴 corrigir já · 🟠 próxima sprint · 🟢 quando der.
 
+## Status das correções
+
+| Item | Status |
+|---|---|
+| Erros 1, 2, 3, 5 e 6 | ✅ corrigidos |
+| Erro 4 (pausa da frase do topo) | ⚠️ decisão do grupo: sem botão de pausa |
+| Texto alternativo das 40 fotos principais | ✅ escrito pela IA (`src/data/alt-text.ts`), **falta revisão do QA** |
+| Foto ampliada, VLibras, Comprar agora, Desfazer, Compartilhar | ✅ |
+| Glossário e guia Como medir | ✅ `/ajuda/glossario` e `/ajuda/como-medir` |
+| Erros de digitação, CAIXA ALTA, frases de pressão, categoria Cadeira de rodas | ✅ corrigidos no `sync-catalog` |
+| Fotos leves (320px) para celular | ✅ `srcset` |
+| JS principal de 467 KB | ✅ dividido: páginas 72 KB + bibliotecas + catálogo em cache |
+| Sugestões na busca, pedir orçamento, descrição por página | ✅ |
+| axe-core no CI + testes do fluxo de compra | ✅ `src/test/` |
+| 21 produtos sem indicação, 2 sem foto, avaliações reais, link quebrado da loja | ⏳ dependem da Reapta |
+
+
 ## Como foi testado
 
 | Teste | Resultado |

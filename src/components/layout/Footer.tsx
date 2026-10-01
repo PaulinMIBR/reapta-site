@@ -37,6 +37,8 @@ export function Footer() {
           <ul className="mt-3">
             <li><Link className={linkClass} to="/ajuda">Perguntas frequentes</Link></li>
             <li><Link className={linkClass} to="/ajuda/como-comprar">Como comprar</Link></li>
+            <li><Link className={linkClass} to="/ajuda/como-medir">Como medir</Link></li>
+            <li><Link className={linkClass} to="/ajuda/glossario">Glossário</Link></li>
             <li><Link className={linkClass} to="/ajuda/trocas-e-devolucoes">Trocas e devoluções</Link></li>
             <li><Link className={linkClass} to="/ajuda/politica-de-venda">Política de venda</Link></li>
           </ul>

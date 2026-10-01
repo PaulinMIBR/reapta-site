@@ -1,5 +1,5 @@
 import { Compass } from 'lucide-react'
-import { SearchForm } from '../components/layout/Header'
+import { SearchForm } from '../components/layout/SearchForm'
 import { ButtonLink } from '../components/ui/Button'
 import { EmptyState } from '../components/ui/Feedback'
 import { useTitle } from '../lib/useTitle'
@@ -24,7 +24,7 @@ export default function NotFound() {
       >
         <p>O link pode estar errado ou a página mudou de lugar. Busque o que você precisa:</p>
         <div className="mx-auto mt-4 max-w-sm text-left">
-          <SearchForm id="busca-404" />
+          <SearchForm id="busca-404" label="Buscar a partir desta página" />
         </div>
       </EmptyState>
     </div>

@@ -48,7 +48,7 @@ export default function Catalog() {
   const prices = params.getAll('preco')
   const sort = params.get('ordem') ?? 'relevancia'
 
-  useTitle(category ? category.name : q ? `Busca: ${q}` : 'Todos os produtos')
+  useTitle(category ? category.name : q ? `Busca: ${q}` : 'Todos os produtos', category ? categoryInfo[category.slug]?.resumo : undefined)
 
   // 1) base: categoria ou busca
   const base: Product[] = useMemo(() => {

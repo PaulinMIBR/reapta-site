@@ -97,8 +97,14 @@ export default function Cart() {
                     className="self-start text-sm"
                     icon={<Trash2 aria-hidden className="size-4" />}
                     onClick={() => {
+                      const quantidade = item.quantidade
                       dispatch({ type: 'remove', ...key })
-                      notify({ tone: 'info', message: `${product.name} foi removido do carrinho.` })
+                      // Desfazer em vez de pedir confirmação: um toque a menos e o erro tem volta.
+                      notify({
+                        tone: 'info',
+                        message: `${product.name} foi removido do carrinho.`,
+                        action: { label: 'Desfazer', onClick: () => dispatch({ type: 'add', ...key, quantidade }) },
+                      })
                     }}
                   >
                     Remover

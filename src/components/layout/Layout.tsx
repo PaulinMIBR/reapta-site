@@ -8,6 +8,7 @@ import { Toaster } from '../ui/Toaster'
 import { BottomNav } from './BottomNav'
 import { Footer } from './Footer'
 import { Header } from './Header'
+import { VLibras } from './VLibras'
 
 /** Leva o foco e a rolagem para o topo a cada troca de página (leitor de tela percebe a mudança). */
 function RouteFocus() {
@@ -85,6 +86,7 @@ export function Layout() {
       <BottomNav />
       <AssistantWidget />
       <Toaster />
+      <VLibras />
     </>
   )
 }

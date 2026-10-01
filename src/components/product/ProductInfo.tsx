@@ -1,4 +1,5 @@
 import { Info } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import type { Product, SectionKey } from '../../types'
 
 const LABELS: Record<SectionKey, string> = {
@@ -75,6 +76,11 @@ export function ProductInfo({ product }: { product: Product }) {
             <h3 id={`sec-${k}`} className="mb-3 text-xl font-bold">
               {LABELS[k]}
             </h3>
+            {k === 'tamanhos' && (
+              <p className="mb-3 text-sm">
+                Não sabe a medida? <Link to="/ajuda/como-medir">Veja como medir</Link>.
+              </p>
+            )}
             <SectionBody
               lines={s[k]!}
               table={

@@ -25,11 +25,23 @@ export function Toaster() {
               <span className="sr-only">{label}: </span>
               {t.message}
             </p>
-            {t.action && (
-              <Link to={t.action.to} onClick={() => dismiss(t.id)} className="inline-flex min-h-11 items-center font-semibold whitespace-nowrap">
-                {t.action.label}
-              </Link>
-            )}
+            {t.action &&
+              ('to' in t.action ? (
+                <Link to={t.action.to} onClick={() => dismiss(t.id)} className="inline-flex min-h-11 items-center font-semibold whitespace-nowrap">
+                  {t.action.label}
+                </Link>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (t.action && 'onClick' in t.action) t.action.onClick()
+                    dismiss(t.id)
+                  }}
+                  className="inline-flex min-h-11 items-center px-2 font-semibold whitespace-nowrap text-brand-ink underline underline-offset-4"
+                >
+                  {t.action.label}
+                </button>
+              ))}
             <button
               type="button"
               onClick={() => dismiss(t.id)}

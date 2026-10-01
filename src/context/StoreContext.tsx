@@ -9,7 +9,8 @@ export interface Toast {
   id: number
   tone: ToastTone
   message: string
-  action?: { label: string; to: string }
+  /** link (`to`) ou ação na hora (`onClick`, ex.: Desfazer) */
+  action?: { label: string; to: string } | { label: string; onClick: () => void }
 }
 
 /* ---------- Preferências de acessibilidade ---------- */

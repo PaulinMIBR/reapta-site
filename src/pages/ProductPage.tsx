@@ -21,7 +21,7 @@ import { productQuestion, whatsappLink } from '../lib/whatsapp'
 export default function ProductPage() {
   const { slug = '' } = useParams()
   const product = getProduct(slug)
-  useTitle(product?.name ?? 'Produto não encontrado')
+  useTitle(product?.name ?? 'Produto não encontrado', product?.intro[0])
 
   if (!product) {
     return (

@@ -1,13 +1,14 @@
-import { Scale, X } from 'lucide-react'
+import { MessageCircle, Scale, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Breadcrumbs } from '../components/ui/Breadcrumbs'
-import { Button, ButtonLink } from '../components/ui/Button'
+import { Button, ButtonLink, ExternalButton } from '../components/ui/Button'
 import { EmptyState } from '../components/ui/Feedback'
 import { SafeImage } from '../components/ui/SafeImage'
 import { useStore } from '../context/StoreContext'
 import { getCategory, minPrice, products, sizesOf } from '../data/catalog'
 import { formatPrice } from '../lib/format'
 import { useTitle } from '../lib/useTitle'
+import { whatsappLink } from '../lib/whatsapp'
 import type { Product } from '../types'
 
 /** Comparação lado a lado para profissionais e compradores (História 3.6, persona Carlos/Fernanda). */
@@ -22,6 +23,11 @@ const ROWS: { label: string; value: (p: Product) => string }[] = [
   { label: 'Estoque', value: (p) => (p.flags.sobEncomenda ? 'Sob encomenda' : p.variants.some((v) => v.disponivel) ? 'Disponível' : 'Esgotado') },
 ]
 
+function budgetLink(list: Product[]) {
+  const linhas = list.map((p) => `- ${p.name}${p.codigo ? ` (cód. ${p.codigo})` : ''} — quantidade: `)
+  return whatsappLink(`Olá, Reapta! Gostaria de um orçamento para:\n${linhas.join('\n')}\n\nNome da clínica/instituição: `)
+}
+
 export default function Compare() {
   useTitle('Comparar produtos')
   const { compare, toggleCompare, clearCompare } = useStore()
@@ -33,9 +39,15 @@ export default function Compare() {
       <div className="mt-2 flex flex-wrap items-end justify-between gap-3">
         <h1>Comparar produtos</h1>
         {list.length > 0 && (
-          <Button variant="quiet" onClick={clearCompare}>
-            Limpar comparação
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button variant="quiet" onClick={clearCompare}>
+              Limpar comparação
+            </Button>
+            {/* Persona Fernanda (compradora de clínica): orçamento com a lista pronta */}
+            <ExternalButton href={budgetLink(list)} variant="dark" icon={<MessageCircle aria-hidden className="size-5" />}>
+              Pedir orçamento no WhatsApp
+            </ExternalButton>
+          </div>
         )}
       </div>
 

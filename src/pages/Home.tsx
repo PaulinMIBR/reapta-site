@@ -342,10 +342,10 @@ function SizeBand() {
         </div>
         <div className="flex flex-wrap gap-3 lg:justify-end">
           <Link
-            to="/categoria/luvas-inclusivas"
+            to="/ajuda/como-medir"
             className="inline-flex min-h-14 items-center rounded-[var(--radius-control)] bg-white px-6 text-lg font-semibold text-ink no-underline transition hover:bg-brand-soft active:scale-[0.98]"
           >
-            Ver luvas e medidas
+            Ver como medir
           </Link>
           <ExternalButton
             href={whatsappLink('Olá, Reapta! Quero ajuda para escolher o tamanho de um produto.')}

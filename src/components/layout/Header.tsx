@@ -1,11 +1,12 @@
-import { Contrast, Headset, Menu, Minus, Plus, Search, ShoppingBag, Truck, User, X } from 'lucide-react'
-import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { Link, NavLink, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
+import { Contrast, Headset, Menu, Minus, Plus, ShoppingBag, Truck, User, X } from 'lucide-react'
+import { useEffect, useRef } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { categories } from '../../data/catalog'
 import { commerce, company } from '../../data/company'
 import { useStore, type FontSize } from '../../context/StoreContext'
 import { asset, formatPrice } from '../../lib/format'
 import { whatsappLink } from '../../lib/whatsapp'
+import { SearchForm } from './SearchForm'
 
 const mainNav = [
   { to: '/', label: 'Início', end: true },
@@ -77,43 +78,6 @@ function TopBar() {
         </div>
       </div>
     </div>
-  )
-}
-
-export function SearchForm({ id }: { id: string }) {
-  const navigate = useNavigate()
-  const [params] = useSearchParams()
-  const { pathname } = useLocation()
-  const [value, setValue] = useState(pathname === '/produtos' ? (params.get('q') ?? '') : '')
-
-  const submit = (e: FormEvent) => {
-    e.preventDefault()
-    const q = value.trim()
-    navigate(q ? `/produtos?q=${encodeURIComponent(q)}` : '/produtos')
-  }
-
-  return (
-    <form role="search" onSubmit={submit} className="relative w-full">
-      <label htmlFor={id} className="sr-only">
-        Buscar produtos
-      </label>
-      <Search aria-hidden className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-muted" />
-      <input
-        id={id}
-        type="search"
-        value={value}
-        onChange={(e) => setValue(e.target.value)}
-        placeholder="O que você está procurando?"
-        enterKeyHint="search"
-        className="block min-h-12 w-full rounded-full border-2 border-transparent bg-canvas pr-24 pl-12 text-base transition placeholder:text-muted hover:border-line focus:border-ink focus:bg-white focus:outline-none"
-      />
-      <button
-        type="submit"
-        className="absolute top-1 right-1 inline-flex min-h-10 items-center rounded-full bg-ink px-4 text-sm font-semibold text-white transition hover:bg-black active:scale-[0.97]"
-      >
-        Buscar
-      </button>
-    </form>
   )
 }
 
@@ -191,7 +155,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 bg-white shadow-[0_1px_0_var(--color-line)]">
       <TopBar />
-      <div className="container-page flex items-center gap-2 py-3 lg:gap-8 lg:py-4">
+      <div className="container-page flex flex-wrap items-center gap-x-2 gap-y-3 py-3 lg:flex-nowrap lg:gap-8 lg:py-4">
         <Link to="/" className="shrink-0 rounded-md" aria-label="Reapta — página inicial">
           <img src={asset('brand/logo-reapta.png')} alt="" width={576} height={240} className="h-11 w-auto lg:h-14" />
         </Link>
@@ -212,8 +176,9 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="ml-auto hidden w-full max-w-sm lg:block xl:max-w-md">
-          <SearchForm key={searchKey} id="busca-desktop" />
+        {/* Uma busca só: no celular desce para a 2ª linha (order-last), no computador fica no meio. */}
+        <div className="order-last w-full lg:order-none lg:ml-auto lg:max-w-sm xl:max-w-md">
+          <SearchForm key={searchKey} id="busca" />
         </div>
 
         <div className="ml-auto flex items-center gap-1 lg:ml-0">
@@ -230,9 +195,6 @@ export function Header() {
           </NavLink>
           <MobileMenu />
         </div>
-      </div>
-      <div className="container-page pb-3 lg:hidden">
-        <SearchForm key={searchKey} id="busca-mobile" />
       </div>
     </header>
   )

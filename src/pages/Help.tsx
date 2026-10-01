@@ -28,7 +28,7 @@ export default function Help() {
       <Breadcrumbs items={[{ label: 'Início', to: '/' }, { label: 'Ajuda' }]} />
       <h1 className="mt-2">Como podemos ajudar?</h1>
 
-      <ul className="mt-6 grid gap-3 sm:grid-cols-3">
+      <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {policies.map((p) => (
           <li key={p.slug}>
             <Link to={`/ajuda/${p.slug}`} className="card flex min-h-20 items-center justify-between gap-3 p-4 font-semibold text-ink no-underline hover:border-ink">
