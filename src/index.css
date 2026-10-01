@@ -33,6 +33,7 @@
   --radius-card: 24px;
 
   --text-display: clamp(2.25rem, 1.3rem + 4vw, 4rem);
+  --text-hero: clamp(2.75rem, 1.6rem + 4.2vw, 4.25rem);
   --text-section: clamp(1.75rem, 1.25rem + 2vw, 2.75rem);
   --text-page: clamp(2rem, 1.6rem + 1.4vw, 2.5rem);
 
@@ -43,6 +44,7 @@
   --animate-deal: deal 640ms var(--ease-out-expo) both;
   --animate-rise: rise 560ms var(--ease-out-expo) both;
   --animate-swap: swap 700ms var(--ease-out-expo) both;
+  --animate-progress: progress linear both;
   --animate-toast: toast-in 320ms var(--ease-out-expo) both;
   --animate-sheet: sheet-up 380ms var(--ease-out-expo) both;
 
@@ -67,8 +69,16 @@
   @keyframes swap {
     from {
       opacity: 0;
-      transform: translateY(0.35em);
-      filter: blur(6px);
+      transform: translateY(0.25em);
+      filter: blur(8px);
+    }
+  }
+  @keyframes progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
     }
   }
   @keyframes toast-in {

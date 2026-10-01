@@ -41,7 +41,7 @@ export interface AssistantReply {
   note?: string
 }
 
-const needChips: Chip[] = needs.slice(0, 6).map((n) => ({ label: capitalize(n.frase), value: `Procuro algo para ${n.frase}` }))
+const needChips: Chip[] = needs.slice(0, 6).map((n) => ({ label: capitalize(n.frase), value: n.busca }))
 const categoryChips: Chip[] = categories.slice(0, 6).map((c) => ({ label: c.name, value: c.name }))
 
 function capitalize(s: string) {

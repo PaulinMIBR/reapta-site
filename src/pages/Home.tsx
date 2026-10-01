@@ -57,21 +57,26 @@ function FanCard({ product, i }: { product: Product; i: number }) {
   )
 }
 
-const ROTATE_MS = 3800
+const ROTATE_MS = 4200
+
+const prefersReducedMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 function NeedFinder() {
   const [index, setIndex] = useState(0)
   // A troca pausa enquanto o mouse ou o foco do teclado estão no hero.
-  // Com "reduzir movimento" ligado, a troca continua, mas sem animação (ver index.css).
   const [hovering, setHovering] = useState(false)
   const [focused, setFocused] = useState(false)
   const running = !hovering && !focused
+  const [reduced] = useState(prefersReducedMotion)
+  const next = () => setIndex((i) => (i + 1) % needs.length)
 
+  // Normalmente quem avança a frase é o fim da barra de progresso (sempre em sincronia).
+  // Com "reduzir movimento" não há barra animada: um timer simples troca a frase.
   useEffect(() => {
-    if (!running) return
-    const id = window.setInterval(() => setIndex((i) => (i + 1) % needs.length), ROTATE_MS)
+    if (!reduced || !running) return
+    const id = window.setInterval(next, ROTATE_MS)
     return () => window.clearInterval(id)
-  }, [running])
+  }, [reduced, running])
 
   const need = needs[index]
   const fan = productsIn(need.categoria)
@@ -101,16 +106,30 @@ function NeedFinder() {
           {/* Leitor de tela recebe a frase completa uma vez, sem anúncio a cada troca. */}
           <p className="sr-only">Produtos para: {needs.map((n) => n.frase).join('; ')}.</p>
 
+          <p aria-hidden className="mt-7 text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">
+            Procuro algo para
+          </p>
+
           {/* Todas as frases ficam empilhadas na mesma célula: a maior define a altura,
               então os botões abaixo nunca pulam quando a frase troca. */}
-          <div aria-hidden className="mt-6 grid text-[length:var(--text-display)] leading-[1.12] font-extrabold tracking-[-0.04em]">
+          <div aria-hidden className="mt-2 grid text-[length:var(--text-hero)] leading-[1] font-extrabold tracking-[-0.045em] text-balance">
             {needs.map((n, i) => (
-              <p key={n.id} className={`[grid-area:1/1] ${i === index ? '' : 'invisible'}`}>
-                Procuro algo para{' '}
-                <span className={`rounded-xl bg-white box-decoration-clone px-[0.16em] ${i === index ? 'animate-swap' : ''}`}>{n.frase}</span>
+              <p key={n.id} className={`[grid-area:1/1] self-start ${i === index ? 'animate-swap' : 'invisible'}`}>
+                {n.frase}
               </p>
             ))}
           </div>
+
+          {!reduced && (
+            <div aria-hidden className="mt-7 h-1.5 w-28 overflow-hidden rounded-full bg-ink/15">
+              <span
+                key={index}
+                onAnimationEnd={next}
+                style={{ animationDuration: `${ROTATE_MS}ms`, animationPlayState: running ? 'running' : 'paused' }}
+                className="block h-full origin-left animate-progress rounded-full bg-ink"
+              />
+            </div>
+          )}
 
           <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2">
             <Link
