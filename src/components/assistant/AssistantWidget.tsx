@@ -117,9 +117,9 @@ export function AssistantWidget() {
             {thinking && (
               <p className="flex items-center gap-2 text-muted" role="status">
                 <span className="flex gap-1" aria-hidden>
-                  <span className="size-2 animate-bounce rounded-full bg-muted" />
-                  <span className="size-2 animate-bounce rounded-full bg-muted [animation-delay:120ms]" />
-                  <span className="size-2 animate-bounce rounded-full bg-muted [animation-delay:240ms]" />
+                  <span className="size-2 animate-pulse rounded-full bg-muted" />
+                  <span className="size-2 animate-pulse rounded-full bg-muted [animation-delay:120ms]" />
+                  <span className="size-2 animate-pulse rounded-full bg-muted [animation-delay:240ms]" />
                 </span>
                 Procurando no catálogo…
               </p>
