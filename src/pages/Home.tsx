@@ -59,14 +59,15 @@ function FanCard({ product, i }: { product: Product; i: number }) {
 
 const ROTATE_MS = 4200
 
+const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
+
 const prefersReducedMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 function NeedFinder() {
   const [index, setIndex] = useState(0)
-  // A troca pausa enquanto o mouse ou o foco do teclado estão no hero.
-  const [hovering, setHovering] = useState(false)
+  // A troca só pausa enquanto o foco do teclado está dentro do hero.
   const [focused, setFocused] = useState(false)
-  const running = !hovering && !focused
+  const running = !focused
   const [reduced] = useState(prefersReducedMotion)
   const next = () => setIndex((i) => (i + 1) % needs.length)
 
@@ -87,9 +88,6 @@ function NeedFinder() {
     <section
       aria-labelledby="hero-titulo"
       className="relative overflow-hidden bg-brand text-ink"
-      // Pausa enquanto o mouse ou o teclado estão no hero: nada muda na hora do clique.
-      onMouseEnter={() => setHovering(true)}
-      onMouseLeave={() => setHovering(false)}
       onFocus={() => setFocused(true)}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setFocused(false)}
     >
@@ -110,31 +108,38 @@ function NeedFinder() {
             Procuro algo para
           </p>
 
-          {/* Todas as frases ficam empilhadas na mesma célula: a maior define a altura,
-              então os botões abaixo nunca pulam quando a frase troca. */}
-          <div aria-hidden className="mt-2 grid text-[length:var(--text-hero)] leading-[1] font-extrabold tracking-[-0.045em] text-balance">
-            {needs.map((n, i) => (
-              <p key={n.id} className={`[grid-area:1/1] self-start ${i === index ? 'animate-swap' : 'invisible'}`}>
-                {n.frase}
-              </p>
-            ))}
+          {/* Cartão preto: único fundo com contraste alto sobre o laranja (branco 16:1, laranja 6,3:1).
+              Todas as frases ficam empilhadas na mesma célula: a maior define o tamanho do
+              cartão, então nada pula quando a frase troca. */}
+          <div aria-hidden className="mt-3 w-fit max-w-full -rotate-1 rounded-[28px] bg-ink px-6 pt-5 pb-6 text-white shadow-[0_24px_40px_-20px_rgb(31_31_31/0.75)] sm:px-8 sm:pt-6 sm:pb-7">
+            <div className="grid text-[length:var(--text-hero)] leading-[1.02] font-extrabold tracking-[-0.045em] text-balance">
+              {needs.map((n, i) => {
+                const [antes, depois] = capitalize(n.frase).split(n.destaque)
+                return (
+                  <p key={n.id} className={`[grid-area:1/1] self-start ${i === index ? 'animate-swap' : 'invisible'}`}>
+                    {antes}
+                    <span className="text-brand">{n.destaque}</span>
+                    {depois}
+                  </p>
+                )
+              })}
+            </div>
+            {!reduced && (
+              <div className="mt-5 h-1.5 w-24 overflow-hidden rounded-full bg-white/15">
+                <span
+                  key={index}
+                  onAnimationEnd={next}
+                  style={{ animationDuration: `${ROTATE_MS}ms`, animationPlayState: running ? 'running' : 'paused' }}
+                  className="block h-full origin-left animate-progress rounded-full bg-brand"
+                />
+              </div>
+            )}
           </div>
 
-          {!reduced && (
-            <div aria-hidden className="mt-7 h-1.5 w-28 overflow-hidden rounded-full bg-ink/15">
-              <span
-                key={index}
-                onAnimationEnd={next}
-                style={{ animationDuration: `${ROTATE_MS}ms`, animationPlayState: running ? 'running' : 'paused' }}
-                className="block h-full origin-left animate-progress rounded-full bg-ink"
-              />
-            </div>
-          )}
-
-          <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2">
+          <div className="mt-9 flex flex-wrap items-center gap-x-3 gap-y-2">
             <Link
               to={`/categoria/${need.categoria}`}
-              className="inline-flex min-h-14 items-center gap-2 rounded-[var(--radius-control)] bg-ink px-6 text-lg font-semibold text-white no-underline shadow-[0_10px_24px_-10px_rgb(31_31_31/0.7)] transition hover:bg-black active:scale-[0.98]"
+              className="inline-flex min-h-14 items-center gap-2 rounded-[var(--radius-control)] bg-white px-6 text-lg font-semibold text-ink no-underline shadow-[0_10px_24px_-12px_rgb(31_31_31/0.5)] transition hover:bg-brand-soft active:scale-[0.98]"
             >
               Ver produtos<span className="sr-only"> para {need.frase}</span> <ArrowRight aria-hidden className="size-5" />
             </Link>

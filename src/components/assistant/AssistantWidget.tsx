@@ -126,7 +126,7 @@ export function AssistantWidget() {
             )}
           </div>
 
-          <form onSubmit={onSubmit} className="pb-safe flex gap-2 border-t border-line bg-white p-3">
+          <form onSubmit={onSubmit} className="flex items-center gap-2 border-t border-line bg-white px-4 pt-3 pb-[max(0.875rem,env(safe-area-inset-bottom))]">
             <label htmlFor="assistente-campo" className="sr-only">
               Escreva sua pergunta
             </label>
@@ -137,13 +137,13 @@ export function AssistantWidget() {
               onChange={(e) => setText(e.target.value)}
               maxLength={300}
               autoComplete="off"
-              placeholder="Ex.: cinto para não escorregar da cadeira"
-              className="min-h-12 flex-1 rounded-[var(--radius-control)] border border-line-strong px-4 focus:border-ink focus:outline-2 focus:outline-ink"
+              placeholder="Ex.: cinto para não escorregar"
+              className="min-h-12 min-w-0 flex-1 rounded-full border-2 border-transparent bg-canvas px-5 transition placeholder:text-muted focus:border-ink focus:bg-white focus-visible:outline-none"
             />
             <button
               type="submit"
               disabled={!text.trim() || thinking}
-              className="grid size-12 place-items-center rounded-[var(--radius-control)] bg-brand text-ink disabled:opacity-50"
+              className="grid size-12 shrink-0 place-items-center rounded-full bg-ink text-white transition hover:bg-black disabled:bg-canvas disabled:text-muted"
               aria-label="Enviar pergunta"
             >
               <Send aria-hidden className="size-5" />
