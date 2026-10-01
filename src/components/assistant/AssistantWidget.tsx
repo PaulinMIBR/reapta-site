@@ -83,7 +83,7 @@ export function AssistantWidget() {
       <dialog
         ref={dialog}
         aria-labelledby="assistente-titulo"
-        className="m-0 mt-auto h-[min(42rem,92dvh)] max-h-none w-full max-w-none overflow-hidden rounded-t-[var(--radius-card)] bg-white p-0 shadow-lg backdrop:bg-black/40 sm:mr-6 sm:mb-6 sm:ml-auto sm:w-[26rem] sm:rounded-[var(--radius-card)]"
+        className="m-0 mt-auto h-[min(42rem,92dvh)] max-h-none w-full max-w-none overflow-hidden rounded-t-[var(--radius-card)] bg-white p-0 shadow-[var(--shadow-lift)] backdrop:bg-ink/40 open:animate-sheet sm:mr-6 sm:mb-6 sm:ml-auto sm:w-[26rem] sm:rounded-[var(--radius-card)]"
         onClick={(e) => e.target === dialog.current && dialog.current?.close()}
       >
         <div className="flex h-full flex-col">

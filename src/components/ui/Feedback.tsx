@@ -12,7 +12,7 @@ export function Alert({ tone, title, children, action }: { tone: Tone; title?: s
   return (
     <div
       role={tone === 'error' ? 'alert' : 'status'}
-      className={`flex gap-3 rounded-[var(--radius-control)] border-l-4 p-4 text-ink ${t.box}`}
+      className={`flex gap-3 rounded-2xl p-4 text-ink ${t.box}`}
     >
       <Icon aria-hidden className={`mt-0.5 size-5 shrink-0 ${t.iconClass}`} />
       <div className="min-w-0 flex-1">
@@ -28,11 +28,11 @@ export function Alert({ tone, title, children, action }: { tone: Tone; title?: s
 /** Estado vazio: explica o que aconteceu e oferece o próximo passo (edge case 3). */
 export function EmptyState({ icon: Icon, title, children, actions }: { icon: LucideIcon; title: string; children?: ReactNode; actions?: ReactNode }) {
   return (
-    <div className="card flex flex-col items-center px-6 py-12 text-center">
-      <span className="grid size-16 place-items-center rounded-full bg-brand-soft">
-        <Icon aria-hidden className="size-8 text-brand-ink" />
+    <div className="flex flex-col items-center rounded-[var(--radius-card)] bg-canvas px-6 py-14 text-center">
+      <span className="grid size-20 place-items-center rounded-full bg-brand">
+        <Icon aria-hidden className="size-9 text-ink" />
       </span>
-      <h2 className="mt-4 text-xl">{title}</h2>
+      <h2 className="mt-5 text-2xl font-bold">{title}</h2>
       {children && <div className="mt-2 max-w-md text-muted">{children}</div>}
       {actions && <div className="mt-6 flex flex-wrap justify-center gap-3">{actions}</div>}
     </div>

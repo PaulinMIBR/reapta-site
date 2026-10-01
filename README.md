@@ -37,7 +37,9 @@ npm run dev      # abre o site em http://localhost:5173
 
 ```
 reapta-site/
-├── docs/                    Documentação do projeto (leia antes de codar)
+├── PRODUCT.md               Quem usa, para quê, o que não pode ser inventado
+├── DESIGN.md                Design System: cores, tipografia, forma, movimento
+├── docs/                    Problema/personas, backlog e arquitetura
 │   └── referencias/         PDFs originais entregues pelo grupo
 ├── public/
 │   ├── brand/               Logos da Reapta
@@ -72,7 +74,7 @@ reapta-site/
 | Épico 2 — Acessibilidade | Foco visível, leitor de tela, ajuste de fonte e alto contraste (barra do topo) |
 | Épico 3 — Confiança e compra | FAQ, contato via WhatsApp, avaliações, carrinho e checkout (visual) |
 | Épico 4 — Gestão interna | Fora do escopo do front-end (ver `docs/02-backlog.md`) |
-| Design System (cores, tipografia, componentes, feedback) | `src/index.css`, `components/ui/` — ver `docs/03-design-system.md` |
+| Design System (cores, tipografia, componentes, feedback) | `src/index.css` e `components/ui/` — regras em [`DESIGN.md`](DESIGN.md) |
 | Stack React + TypeScript + Git | Vite + React 19 + TypeScript + Tailwind CSS |
 
 ## O que é real e o que é demonstração

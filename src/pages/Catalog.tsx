@@ -30,7 +30,7 @@ const SORTS = [
 
 function Checkbox({ checked, onChange, children, count }: { checked: boolean; onChange: () => void; children: ReactNode; count: number }) {
   return (
-    <label className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-2 hover:bg-surface ${count === 0 && !checked ? 'text-muted' : ''}`}>
+    <label className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-xl px-3 hover:bg-canvas ${count === 0 && !checked ? 'text-muted' : ''}`}>
       <input type="checkbox" checked={checked} onChange={onChange} className="size-5 accent-[var(--color-brand-strong)]" />
       <span className="flex-1">{children}</span>
       <span className="text-sm text-muted">{count}</span>
@@ -123,13 +123,13 @@ export default function Catalog() {
         </h2>
         <ul>
           <li>
-            <NavLink to="/produtos" end className="flex min-h-11 items-center rounded-lg px-2 text-ink no-underline hover:bg-surface aria-[current=page]:bg-brand-soft aria-[current=page]:font-semibold">
+            <NavLink to="/produtos" end className="flex min-h-11 items-center rounded-full px-4 text-ink no-underline hover:bg-canvas aria-[current=page]:bg-ink aria-[current=page]:font-semibold aria-[current=page]:text-white">
               Todos os produtos
             </NavLink>
           </li>
           {categories.map((c) => (
             <li key={c.slug}>
-              <NavLink to={`/categoria/${c.slug}`} className="flex min-h-11 items-center rounded-lg px-2 text-ink no-underline hover:bg-surface aria-[current=page]:bg-brand-soft aria-[current=page]:font-semibold">
+              <NavLink to={`/categoria/${c.slug}`} className="flex min-h-11 items-center rounded-full px-4 text-ink no-underline hover:bg-canvas aria-[current=page]:bg-ink aria-[current=page]:font-semibold aria-[current=page]:text-white">
                 {c.name}
               </NavLink>
             </li>
@@ -179,9 +179,10 @@ export default function Catalog() {
   return (
     <div className="container-page py-6 lg:py-10">
       <Breadcrumbs items={[{ label: 'Início', to: '/' }, ...(category || q ? [{ label: 'Produtos', to: '/produtos' }] : []), { label: category?.name ?? (q ? 'Busca' : 'Produtos') }]} />
-      <header className="mt-2 mb-6">
-        <h1>{title}</h1>
-        {category && <p className="mt-2 max-w-2xl text-lg text-muted">{categoryInfo[category.slug]?.resumo}</p>}
+      <header className={`relative mt-3 mb-8 overflow-hidden rounded-[32px] px-6 py-8 sm:px-10 sm:py-12 ${category ? 'bg-brand' : 'bg-canvas'}`}>
+        {category && <div aria-hidden className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-[#ff9a40]" />}
+        <h1 className="relative max-w-3xl text-[length:var(--text-section)] font-extrabold tracking-[-0.035em]">{title}</h1>
+        {category && <p className="relative mt-3 max-w-2xl text-lg font-medium">{categoryInfo[category.slug]?.resumo}</p>}
       </header>
 
       <div className="grid gap-8 lg:grid-cols-[16rem_1fr]">
@@ -202,7 +203,7 @@ export default function Catalog() {
                 id="ordem"
                 value={sort}
                 onChange={(e) => setSort(e.target.value)}
-                className="min-h-11 rounded-[var(--radius-control)] border border-line-strong bg-white px-3"
+                className="min-h-11 rounded-full border-2 border-transparent bg-canvas px-4 font-semibold hover:border-line focus:border-ink"
               >
                 {SORTS.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -213,12 +214,12 @@ export default function Catalog() {
             </div>
           </div>
 
-          <details className="card mb-5 lg:hidden">
+          <details className="mb-6 rounded-[var(--radius-card)] bg-canvas lg:hidden">
             <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 px-4 font-semibold [&::-webkit-details-marker]:hidden">
               <SlidersHorizontal aria-hidden className="size-5" /> Filtrar e ver categorias
               {activeFilters > 0 && <span className="ml-auto rounded-full bg-brand px-2 text-sm">{activeFilters} ativo(s)</span>}
             </summary>
-            <div className="border-t border-line p-4">{renderFilters('mobile')}</div>
+            <div className="border-t border-line bg-white p-4">{renderFilters('mobile')}</div>
           </details>
 
           {result.length > 0 ? (

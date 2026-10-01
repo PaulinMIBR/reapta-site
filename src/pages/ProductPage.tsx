@@ -89,7 +89,7 @@ function ProductView({ slug }: { slug: string }) {
               </span>
             )}
           </div>
-          <h1 className="mt-3">{product.name}</h1>
+          <h1 className="mt-3 text-[length:var(--text-page)] font-extrabold tracking-[-0.035em]">{product.name}</h1>
           {product.codigo && <p className="mt-1 text-sm text-muted">Código {product.codigo}</p>}
 
           <div className="mt-5">
@@ -153,7 +153,7 @@ function ProductView({ slug }: { slug: string }) {
 
       <div className="mt-14 grid gap-12 lg:grid-cols-[1.4fr_1fr]">
         <section aria-labelledby="detalhes">
-          <h2 id="detalhes" className="mb-6">
+          <h2 id="detalhes" className="section-title mb-8">
             Detalhes do produto
           </h2>
           {product.intro.length > 1 && (
@@ -172,7 +172,7 @@ function ProductView({ slug }: { slug: string }) {
               <h2 id="perguntas" className="mb-2">
                 Perguntas sobre este produto
               </h2>
-              <div className="card px-5">
+              <div className="rounded-[var(--radius-card)] bg-canvas px-5">
                 {product.faq.map((f) => (
                   <AccordionItem key={f.pergunta} title={f.pergunta}>
                     {f.resposta}
@@ -201,7 +201,7 @@ function ProductView({ slug }: { slug: string }) {
                 ))}
               </ul>
             ) : (
-              <div className="card p-5">
+              <div className="rounded-[var(--radius-card)] bg-canvas p-6">
                 <p className="font-semibold">Ainda não há avaliações publicadas.</p>
                 <p className="mt-1 text-muted">Já usa este produto? Conte para a Reapta como foi.</p>
                 <a
@@ -220,7 +220,7 @@ function ProductView({ slug }: { slug: string }) {
 
       {related.length > 0 && (
         <section aria-labelledby="relacionados" className="mt-16">
-          <h2 id="relacionados" className="mb-6">
+          <h2 id="relacionados" className="section-title mb-8">
             Você também pode precisar
           </h2>
           <ProductGrid products={related} />

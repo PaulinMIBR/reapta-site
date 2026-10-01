@@ -8,7 +8,7 @@ export function Price({ variant, from = false, size = 'md' }: { variant: Variant
   const big = size === 'lg'
   return (
     <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-      <p className={`font-semibold tracking-tight ${big ? 'text-[2rem] leading-none' : 'text-xl'}`}>
+      <p className={`font-bold tracking-[-0.02em] ${big ? 'text-[2.5rem] leading-none' : 'text-xl'}`}>
         <span className="sr-only">
           {from ? 'A partir de ' : 'Preço: '}
           {priceForScreenReader(variant.preco)}
@@ -31,5 +31,5 @@ export function Price({ variant, from = false, size = 'md' }: { variant: Variant
 export function DiscountBadge({ variant }: { variant: Variant }) {
   const off = variant.precoOriginal ? discountPercent(variant) : 0
   if (off <= 0) return null
-  return <span className="rounded-full bg-ink px-2.5 py-1 text-sm font-semibold text-white">{off}% OFF</span>
+  return <span className="rounded-full bg-brand px-2.5 py-1 text-sm font-bold text-ink">{off}% OFF</span>
 }

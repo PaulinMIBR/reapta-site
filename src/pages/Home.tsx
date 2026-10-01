@@ -1,28 +1,68 @@
-import { ArrowRight, ChevronDown, HeartHandshake, MessageCircle, MessageCircleQuestion, Ruler, Truck } from 'lucide-react'
-import { useState, type FormEvent } from 'react'
+/*
+ * THESIS: a home é uma pergunta que a família completa ("Procuro algo para ___"),
+ *   não o banner-carrossel + grade de categorias de toda loja Nuvemshop.
+ * OWN-WORLD: laranja #FF7A00 dono do hero e da faixa de medidas; canvas cinza de
+ *   app; cards brancos raio 24px; uma faixa preta; Inter 800 apertada.
+ * STORY: entende o que a Reapta resolve -> vê produtos reais da sua situação ->
+ *   abre categoria, pergunta ao assistente ou chama no WhatsApp.
+ * FIRST VIEWPORT: frase gigante com a necessidade editável à esquerda, leque de
+ *   3 produtos reais à direita; ação principal preta logo abaixo da frase.
+ * FORM: referência "bem perto do Banco Inter" fixada pelo usuário (sem sorteio).
+ */
+import { ArrowLeft, ArrowRight, ChevronDown, HeartHandshake, MessageCircle, MessageCircleQuestion, Truck } from 'lucide-react'
+import { useRef, useState, type CSSProperties, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { openAssistant } from '../components/assistant/events'
-import { ProductGrid } from '../components/product/ProductCard'
-import { ButtonLink, ExternalButton } from '../components/ui/Button'
+import { ProductCard } from '../components/product/ProductCard'
+import { ExternalButton } from '../components/ui/Button'
 import { SafeImage } from '../components/ui/SafeImage'
-import { categories, categoryInfo, featured, minPrice, productsIn } from '../data/catalog'
+import { categories, featured, minPrice, products, productsIn } from '../data/catalog'
 import { commerce, company } from '../data/company'
 import { needs } from '../data/needs'
+import { reply } from '../lib/assistant'
 import { formatPrice, plural } from '../lib/format'
 import { useTitle } from '../lib/useTitle'
 import { whatsappLink } from '../lib/whatsapp'
+import type { Product } from '../types'
 
-/**
- * Hero = "Comece pela necessidade". A entrevista mostrou que a dúvida nº 1 é
- * "esse produto resolve a minha situação?". Então a primeira coisa do site é
- * uma frase que o cliente completa, com prévia real dos produtos.
- */
+/* ---------------- Hero: "Procuro algo para ___" ---------------- */
+
+/** Posição de cada carta do leque: duas atrás inclinadas, uma na frente. */
+const FAN = [
+  { tilt: '-2deg', pos: 'left-1/2 top-0 z-20 w-[54%] -translate-x-1/2', delay: '40ms' },
+  { tilt: '-10deg', pos: 'left-0 top-12 z-10 w-[44%]', delay: '140ms' },
+  { tilt: '8deg', pos: 'right-0 top-16 z-10 w-[44%]', delay: '220ms' },
+]
+
+function FanCard({ product, i }: { product: Product; i: number }) {
+  const f = FAN[i]
+  return (
+    <li className={`absolute ${f.pos}`}>
+      <Link
+        to={`/produto/${product.slug}`}
+        tabIndex={-1}
+        aria-hidden
+        style={{ '--tilt': f.tilt, animationDelay: f.delay } as CSSProperties}
+        className="block animate-deal rounded-[28px] bg-white p-2.5 text-ink no-underline shadow-[var(--shadow-lift)] transition-[translate] duration-300 hover:-translate-y-2"
+      >
+        <span className="block overflow-hidden rounded-[20px] bg-canvas">
+          <SafeImage src={product.imagens[0].src} alt="" width={640} height={640} loading="eager" className="aspect-square w-full object-contain p-3 mix-blend-multiply" />
+        </span>
+        <span className="flex items-end justify-between gap-2 px-1.5 pt-2.5 pb-1">
+          <span className="line-clamp-2 text-xs leading-tight font-semibold sm:text-sm">{product.name}</span>
+          <span className="shrink-0 rounded-full bg-brand px-2 py-0.5 text-xs font-bold sm:text-sm">{formatPrice(minPrice(product))}</span>
+        </span>
+      </Link>
+    </li>
+  )
+}
+
 function NeedFinder() {
   const navigate = useNavigate()
   const [needId, setNeedId] = useState(needs[0].id)
   const need = needs.find((n) => n.id === needId)!
   const items = productsIn(need.categoria)
-  const preview = items.filter((p) => p.imagens.length).slice(0, 3)
+  const fan = items.filter((p) => p.imagens.length).slice(0, 3)
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
@@ -30,24 +70,28 @@ function NeedFinder() {
   }
 
   return (
-    <section aria-labelledby="hero-titulo" className="on-brand overflow-hidden bg-brand text-ink">
-      <div className="container-page grid items-center gap-10 py-10 lg:grid-cols-[1.25fr_1fr] lg:py-16">
-        <div>
-          <h1 id="hero-titulo" className="text-base font-semibold tracking-normal">
-            Reapta · roupas e acessórios adaptados
+    <section aria-labelledby="hero-titulo" className="relative overflow-hidden bg-brand text-ink">
+      {/* círculos de fundo: profundidade sem competir com o conteúdo */}
+      <div aria-hidden className="pointer-events-none absolute -right-48 -bottom-72 size-[46rem] rounded-full bg-[#ff8a1f]" />
+      <div aria-hidden className="pointer-events-none absolute top-24 right-[8%] size-56 rounded-full bg-[#ff9a40]" />
+
+      <div className="relative container-page grid items-center gap-8 pt-10 pb-20 lg:grid-cols-[1.15fr_1fr] lg:gap-6 lg:pt-16 lg:pb-28">
+        <div className="animate-rise">
+          <h1 id="hero-titulo" className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-1.5 text-sm font-semibold tracking-normal text-white">
+            <HeartHandshake aria-hidden className="size-4 text-brand" /> Reapta · roupas e acessórios adaptados
           </h1>
-          <form onSubmit={submit} className="mt-5">
-            <label htmlFor="necessidade" className="block text-[length:var(--text-display)] leading-[1.08] font-bold tracking-[-0.03em]">
+
+          <form onSubmit={submit} className="mt-6">
+            <label htmlFor="necessidade" className="block text-[length:var(--text-display)] leading-[1.02] font-extrabold tracking-[-0.04em]">
               Procuro algo para
             </label>
-            {/* O texto grande é só visual; quem recebe toque, teclado e leitor de tela é o <select> nativo por cima. */}
-            <div className="relative mt-1 rounded-md focus-within:outline-3 focus-within:outline-offset-4 focus-within:outline-ink">
-              <span
-                aria-hidden
-                className="block text-[length:var(--text-display)] leading-[1.12] font-bold tracking-[-0.03em] text-ink"
-              >
-                <span className="box-decoration-clone underline decoration-white decoration-[0.09em] underline-offset-[0.18em]">{need.frase}</span>
-                <ChevronDown className="ml-2 inline size-[0.8em] align-[-0.08em] text-ink" />
+            {/* O texto grande é só visual; toque, teclado e leitor de tela usam o <select> nativo por cima. */}
+            <div className="relative mt-2 rounded-2xl focus-within:outline-3 focus-within:outline-offset-4 focus-within:outline-ink">
+              <span aria-hidden className="block text-[length:var(--text-display)] leading-[1.22] font-extrabold tracking-[-0.04em]">
+                <span className="rounded-xl bg-white box-decoration-clone px-[0.18em] shadow-[0_6px_0_var(--color-ink)]">{need.frase}</span>
+                <span className="ml-2 inline-grid size-[0.85em] translate-y-[0.1em] place-items-center rounded-full bg-ink text-white">
+                  <ChevronDown className="size-[0.6em]" strokeWidth={3} />
+                </span>
               </span>
               <select
                 id="necessidade"
@@ -62,48 +106,35 @@ function NeedFinder() {
                 ))}
               </select>
             </div>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+
+            <p className="mt-6 max-w-md text-lg font-medium">Toque na frase para trocar. Mostramos só o que serve para essa situação.</p>
+
+            <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2">
               <button
                 type="submit"
-                className="inline-flex min-h-14 items-center gap-2 rounded-[var(--radius-control)] bg-ink px-6 text-lg font-semibold text-white transition hover:bg-black active:scale-[0.98]"
+                className="inline-flex min-h-14 items-center gap-2 rounded-[var(--radius-control)] bg-ink px-6 text-lg font-semibold text-white shadow-[0_10px_24px_-10px_rgb(31_31_31/0.7)] transition hover:bg-black active:scale-[0.98]"
               >
                 Ver {plural(items.length, 'solução', 'soluções')} <ArrowRight aria-hidden className="size-5" />
               </button>
               <button
                 type="button"
                 onClick={() => openAssistant()}
-                className="inline-flex min-h-14 items-center gap-2 rounded-[var(--radius-control)] border-2 border-ink px-5 text-lg font-semibold transition hover:bg-black/10"
+                className="inline-flex min-h-14 items-center gap-2 rounded-[var(--radius-control)] px-3 text-lg font-semibold underline decoration-2 underline-offset-4 transition hover:bg-black/10"
               >
-                <MessageCircleQuestion aria-hidden className="size-5" /> Descrever com minhas palavras
+                <MessageCircleQuestion aria-hidden className="size-5" /> Prefiro descrever
               </button>
             </div>
           </form>
         </div>
 
-        <div aria-live="polite" className="relative">
-          <p className="sr-only">
+        <div className="relative mx-auto w-full max-w-[34rem]">
+          <p className="sr-only" aria-live="polite">
             {plural(items.length, 'produto', 'produtos')} para {need.frase}.
           </p>
-          <ul aria-hidden className="grid grid-cols-3 gap-3 lg:grid-cols-2">
-            {preview.map((p, i) => (
-              <li
-                key={p.id}
-                className={`overflow-hidden rounded-[var(--radius-card)] bg-white shadow-[0_12px_32px_-12px_rgba(0,0,0,0.35)] ${i === 0 ? 'lg:col-span-2' : ''}`}
-              >
-                <Link to={`/produto/${p.slug}`} tabIndex={-1} className="block text-ink no-underline">
-                  <SafeImage
-                    src={p.imagens[0].src}
-                    alt=""
-                    width={640}
-                    height={640}
-                    className={`w-full object-contain p-3 ${i === 0 ? 'aspect-square lg:aspect-[16/9]' : 'aspect-square lg:aspect-[16/10]'}`}
-                  />
-                  <span className={`block border-t border-line px-3 py-2 text-sm ${i === 0 ? '' : 'max-lg:hidden'}`}>
-                    <span className="line-clamp-1 font-medium">{p.name}</span>
-                    <span className="text-muted">{formatPrice(minPrice(p))}</span>
-                  </span>
-                </Link>
-              </li>
+          {/* key: trocar a necessidade "redistribui" as cartas e a animação roda de novo */}
+          <ul key={needId} className="relative h-[17rem] sm:h-[26rem] lg:h-[30rem]">
+            {fan.map((p, i) => (
+              <FanCard key={p.id} product={p} i={i} />
             ))}
           </ul>
         </div>
@@ -112,119 +143,293 @@ function NeedFinder() {
   )
 }
 
+/* ---------------- Compromissos (cartão que sobe sobre o hero) ---------------- */
+
 const promises = [
-  { icon: HeartHandshake, title: 'Criado por quem cuida', text: `Produtos idealizados por ${company.fundadora}, técnica em enfermagem e cuidadora de idosos.` },
-  { icon: Truck, title: `Frete grátis acima de ${formatPrice(commerce.freteGratisAcima)}`, text: 'Enviamos para todo o Brasil.' },
-  { icon: MessageCircle, title: 'Dúvida antes de comprar?', text: `A equipe responde no WhatsApp ${company.whatsappLabel}.` },
+  { icon: HeartHandshake, title: 'Criado por quem cuida', text: `Idealizado por ${company.fundadora}, técnica em enfermagem.` },
+  { icon: Truck, title: `Frete grátis acima de ${formatPrice(commerce.freteGratisAcima)}`, text: 'Entregamos em todo o Brasil.' },
+  { icon: MessageCircle, title: 'Tire a dúvida antes', text: `WhatsApp ${company.whatsappLabel}.` },
 ]
 
-export default function Home() {
-  useTitle('')
+function Promises() {
   return (
-    <>
-      <NeedFinder />
+    <section aria-label="Por que comprar na Reapta" className="relative z-10 container-page -mt-10">
+      <ul className="grid gap-px overflow-hidden rounded-[var(--radius-card)] bg-line shadow-[var(--shadow-lift)] md:grid-cols-3">
+        {promises.map(({ icon: Icon, title, text }) => (
+          <li key={title} className="flex items-center gap-4 bg-white p-5">
+            <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand-soft">
+              <Icon aria-hidden className="size-6 text-brand-ink" />
+            </span>
+            <span>
+              <span className="block font-bold">{title}</span>
+              <span className="block text-sm text-muted">{text}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
 
-      <section aria-label="Por que comprar na Reapta" className="border-b border-line">
-        <ul className="container-page grid gap-6 py-8 md:grid-cols-3">
-          {promises.map(({ icon: Icon, title, text }) => (
-            <li key={title} className="flex gap-4">
-              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-brand-soft">
-                <Icon aria-hidden className="size-6 text-brand-ink" />
-              </span>
-              <div>
-                <p className="font-semibold">{title}</p>
-                <p className="text-muted">{text}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
+/* ---------------- Categorias em mosaico ---------------- */
 
-      <section aria-labelledby="categorias" className="container-page py-14">
+function Categories() {
+  // Mosaico de 4 colunas sem buracos: a maior categoria ocupa 2x2, a segunda 2x1, as outras 6 são 1x1.
+  const sorted = [...categories].sort((a, b) => productsIn(b.slug).length - productsIn(a.slug).length)
+  const [big, wide] = sorted
+  const ordered = [big, wide, ...categories.filter((c) => c !== big && c !== wide)]
+
+  return (
+    <section aria-labelledby="categorias" className="-mt-16 bg-canvas pt-32 pb-20">
+      <div className="container-page">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2 id="categorias">Categorias</h2>
-            <p className="mt-1 text-muted">Todos os {categories.length} grupos de produtos da Reapta.</p>
-          </div>
+          <h2 id="categorias" className="section-title max-w-xl">
+            Tudo o que a Reapta faz, por categoria
+          </h2>
           <Link to="/produtos" className="inline-flex min-h-11 items-center gap-1 font-semibold">
-            Ver todos os produtos <ArrowRight aria-hidden className="size-4" />
+            Ver os {products.length} produtos <ArrowRight aria-hidden className="size-4" />
           </Link>
         </div>
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {categories.map((c) => {
-            const list = productsIn(c.slug)
-            const cover = list.find((p) => p.imagens.length)
+
+        <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          {ordered.map((c) => {
+            const list = productsIn(c.slug).filter((p) => p.imagens.length)
+            const size = c === big ? 'big' : c === wide ? 'wide' : 'small'
+            const photos = list.slice(0, size === 'big' ? 4 : size === 'wide' ? 3 : 1)
             return (
-              <li key={c.slug}>
+              <li key={c.slug} className={size === 'big' ? 'col-span-2 lg:row-span-2' : size === 'wide' ? 'col-span-2' : ''}>
                 <Link
                   to={`/categoria/${c.slug}`}
-                  className="card group flex h-full items-center gap-4 p-3 text-ink no-underline transition hover:border-ink"
+                  className={`group flex h-full flex-col rounded-[var(--radius-card)] p-4 text-ink no-underline transition duration-300 ease-[var(--ease-out-expo)] hover:-translate-y-1 hover:shadow-[var(--shadow-lift)] sm:p-5 ${size === 'big' ? 'bg-ink text-white' : 'bg-white'}`}
                 >
-                  <SafeImage src={cover?.imagens[0].src} alt="" width={96} height={96} className="size-20 shrink-0 rounded-[var(--radius-control)] bg-surface object-contain p-1" />
-                  <span className="min-w-0">
-                    <span className="block font-semibold group-hover:underline">{c.name}</span>
-                    <span className="mt-0.5 line-clamp-2 block text-sm text-muted">{categoryInfo[c.slug]?.resumo}</span>
-                    <span className="mt-1 block text-sm font-medium text-brand-ink">{plural(list.length, 'produto', 'produtos')}</span>
+                  <span className="flex items-start justify-between gap-3">
+                    <span>
+                      <span className={`block leading-tight font-bold tracking-[-0.02em] ${size === 'big' ? 'text-2xl text-white sm:text-3xl' : 'text-lg sm:text-xl'}`}>{c.name}</span>
+                      <span className={`mt-1 block text-sm ${size === 'big' ? 'text-white/75' : 'text-muted'}`}>
+                        {plural(productsIn(c.slug).length, 'produto', 'produtos')}
+                      </span>
+                    </span>
+                    <span className={`grid size-11 shrink-0 place-items-center rounded-full transition group-hover:bg-brand group-hover:text-ink ${size === 'big' ? 'bg-white/15' : 'bg-canvas'}`}>
+                      <ArrowRight aria-hidden className="size-5" />
+                    </span>
+                  </span>
+                  <span className={`mt-4 grid flex-1 items-end gap-2 ${size === 'big' ? 'grid-cols-2' : size === 'wide' ? 'grid-cols-3' : ''}`}>
+                    {photos.map((p) => (
+                      <span key={p.id} className={size === 'big' ? 'overflow-hidden rounded-2xl bg-white' : ''}>
+                        <SafeImage
+                          src={p.imagens[0].src}
+                          alt=""
+                          width={320}
+                          height={320}
+                          className="aspect-square w-full object-contain transition duration-500 ease-[var(--ease-out-expo)] group-hover:scale-105"
+                        />
+                      </span>
+                    ))}
                   </span>
                 </Link>
               </li>
             )
           })}
         </ul>
-      </section>
+      </div>
+    </section>
+  )
+}
 
-      <section aria-labelledby="destaques" className="bg-surface py-14">
-        <div className="container-page">
-          <h2 id="destaques">Produtos em destaque</h2>
-          <p className="mt-1 text-muted">Promoções da loja e os itens que servem para mais de uma necessidade.</p>
-          <div className="mt-6">
-            <ProductGrid products={featured} />
-          </div>
-        </div>
-      </section>
+/* ---------------- Trilho de destaques ---------------- */
 
-      <section aria-labelledby="tamanho" className="container-page py-14">
-        <div className="grid items-center gap-8 rounded-[var(--radius-card)] bg-brand-soft p-6 sm:p-10 lg:grid-cols-[auto_1fr_auto]">
-          <span className="grid size-16 place-items-center rounded-full bg-white">
-            <Ruler aria-hidden className="size-8 text-brand-ink" />
-          </span>
-          <div>
-            <h2 id="tamanho">Na dúvida sobre o tamanho?</h2>
-            <p className="mt-2 max-w-2xl text-ink">
-              Cada produto tem a sua tabela de medidas. Meça com uma fita métrica e compare antes de escolher. Se ficar entre dois
-              tamanhos, mande a medida para a equipe: a Reapta indica o certo e você evita a troca.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <ButtonLink to="/categoria/luvas-inclusivas" variant="secondary">
-              Ver luvas e medidas
-            </ButtonLink>
-            <ExternalButton href={whatsappLink('Olá, Reapta! Quero ajuda para escolher o tamanho de um produto.')} variant="dark" icon={<MessageCircle aria-hidden className="size-5" />}>
-              Perguntar no WhatsApp
-            </ExternalButton>
-          </div>
-        </div>
-      </section>
+function FeaturedRail() {
+  const rail = useRef<HTMLUListElement>(null)
+  const scroll = (dir: 1 | -1) => rail.current?.scrollBy({ left: dir * rail.current.clientWidth * 0.8, behavior: 'smooth' })
+  const arrow = 'grid size-12 place-items-center rounded-full bg-canvas text-ink transition hover:bg-ink hover:text-white'
 
-      <section aria-labelledby="historia" className="container-page pb-4">
-        <div className="grid gap-8 border-t border-line pt-14 lg:grid-cols-[1fr_1.4fr]">
-          <h2 id="historia" className="text-[2rem] leading-tight">
-            Nasceu da rotina de quem cuida.
+  return (
+    <section aria-labelledby="destaques" className="py-20">
+      <div className="container-page flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 id="destaques" className="section-title">
+            Em promoção e mais versáteis
           </h2>
-          <div className="space-y-4 text-lg">
-            <p>
-              A Reapta foi criada por {company.fundadora}, técnica em enfermagem e cuidadora de idosos, para transformar os
-              desafios do cuidado em produtos que tragam conforto, segurança e qualidade de vida.
-            </p>
-            <p className="text-muted">
-              Cada peça é acompanhada de perto, da escolha do material à montagem e à resposta do cliente.
-            </p>
-            <Link to="/quem-somos" className="inline-flex min-h-11 items-center gap-1 font-semibold">
-              Conheça a história da Reapta <ArrowRight aria-hidden className="size-4" />
-            </Link>
-          </div>
+          <p className="mt-2 text-lg text-muted">Itens com desconto na loja e os que servem para mais de uma necessidade.</p>
         </div>
-      </section>
+        <div className="hidden gap-2 sm:flex">
+          <button type="button" onClick={() => scroll(-1)} className={arrow} aria-label="Ver produtos anteriores">
+            <ArrowLeft aria-hidden className="size-5" />
+          </button>
+          <button type="button" onClick={() => scroll(1)} className={arrow} aria-label="Ver mais produtos">
+            <ArrowRight aria-hidden className="size-5" />
+          </button>
+        </div>
+      </div>
+      <ul ref={rail} className="container-page mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto pt-2 pb-4" aria-label="Produtos em destaque (role para o lado)">
+        {featured.map((p) => (
+          <li key={p.id} className="w-[min(16rem,70vw)] shrink-0 snap-start">
+            <ProductCard product={p} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+/* ---------------- Faixa de medidas com fita métrica ---------------- */
+
+/** Fita métrica desenhada em CSS: marca de 1 cm a cada 48px, meio centímetro e milímetros. */
+function TapeMeasure() {
+  return (
+    <div aria-hidden className="relative -mx-8 h-20 -rotate-2 overflow-hidden border-y-2 border-ink bg-[#fff3c4] shadow-[0_16px_28px_-16px_rgb(31_31_31/0.6)]">
+      <div
+        className="absolute inset-0"
+        style={{
+          backgroundImage:
+            'repeating-linear-gradient(90deg, var(--color-ink) 0 2px, transparent 2px 48px), repeating-linear-gradient(90deg, var(--color-ink) 0 1.5px, transparent 1.5px 24px), repeating-linear-gradient(90deg, var(--color-ink) 0 1px, transparent 1px 4.8px)',
+          backgroundSize: '100% 46%, 100% 32%, 100% 18%',
+          backgroundRepeat: 'repeat-x',
+        }}
+      />
+      {Array.from({ length: 50 }, (_, n) => (
+        <span key={n} className="absolute bottom-2 text-sm font-bold tabular-nums" style={{ left: n * 48 + 5 }}>
+          {n}
+        </span>
+      ))}
+    </div>
+  )
+}
+
+function SizeBand() {
+  return (
+    <section aria-labelledby="tamanho" className="overflow-hidden bg-brand pt-14 pb-20">
+      <TapeMeasure />
+      <div className="container-page mt-14 grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+        <div>
+          <h2 id="tamanho" className="section-title">
+            Medir antes evita trocar depois.
+          </h2>
+          <p className="mt-4 max-w-xl text-lg font-medium">
+            Tamanho errado é o motivo mais comum de troca. Toda página de produto tem a tabela de medidas. Ficou entre dois tamanhos?
+            Mande a medida e a equipe indica o certo.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-3 lg:justify-end">
+          <Link
+            to="/categoria/luvas-inclusivas"
+            className="inline-flex min-h-14 items-center rounded-[var(--radius-control)] bg-white px-6 text-lg font-semibold text-ink no-underline transition hover:bg-brand-soft active:scale-[0.98]"
+          >
+            Ver luvas e medidas
+          </Link>
+          <ExternalButton
+            href={whatsappLink('Olá, Reapta! Quero ajuda para escolher o tamanho de um produto.')}
+            variant="dark"
+            className="min-h-14 text-lg"
+            icon={<MessageCircle aria-hidden className="size-5" />}
+          >
+            Mandar a medida
+          </ExternalButton>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ---------------- História (faixa preta) ---------------- */
+
+function Story() {
+  return (
+    <section aria-labelledby="historia" className="bg-ink py-20 text-white">
+      <div className="container-page grid gap-6 lg:grid-cols-[auto_1fr] lg:gap-14">
+        <span aria-hidden className="text-[8rem] leading-[0.75] font-extrabold text-brand lg:text-[11rem]">
+          “
+        </span>
+        <div>
+          <h2 id="historia" className="sr-only">
+            A história da Reapta
+          </h2>
+          <p className="max-w-3xl text-[length:var(--text-section)] leading-[1.15] font-bold tracking-[-0.03em] text-balance text-white">
+            O mundo seria melhor se a inclusão não fosse um pedido, mas algo tão presente quanto o ar que respiramos.
+          </p>
+          <p className="mt-6 max-w-2xl text-lg text-white/80">
+            A Reapta nasceu da rotina de {company.fundadora}, técnica em enfermagem e cuidadora de idosos, para transformar os
+            desafios do cuidado em produtos de conforto e segurança.
+          </p>
+          <Link to="/quem-somos" className="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-brand">
+            Conheça a história <ArrowRight aria-hidden className="size-4" />
+          </Link>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ---------------- Assistente: prova com resposta real ---------------- */
+
+const SAMPLE_QUESTION = 'cinto para não escorregar da cadeira'
+
+function AssistantProof() {
+  // Resposta calculada de verdade pelo mesmo motor do assistente.
+  const answer = reply(SAMPLE_QUESTION)
+  return (
+    <section aria-labelledby="assistente" className="py-20">
+      <div className="container-page grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <h2 id="assistente" className="section-title">
+            Não sabe o nome do produto? Descreva a situação.
+          </h2>
+          <p className="mt-4 max-w-lg text-lg text-muted">
+            O Assistente Reapta entende frases do dia a dia e responde só com produtos que existem no catálogo. Quando não tem certeza,
+            passa para a equipe no WhatsApp.
+          </p>
+          <button
+            type="button"
+            onClick={() => openAssistant()}
+            className="mt-7 inline-flex min-h-14 items-center gap-2 rounded-[var(--radius-control)] bg-brand px-6 text-lg font-semibold text-ink transition hover:bg-[#ff8f26] active:scale-[0.98]"
+          >
+            <MessageCircleQuestion aria-hidden className="size-5" /> Fazer uma pergunta
+          </button>
+        </div>
+
+        <figure className="rounded-[32px] bg-canvas p-5 sm:p-8">
+          <figcaption className="sr-only">Exemplo de conversa com o assistente</figcaption>
+          <div className="space-y-4" aria-hidden>
+            <p className="ml-auto w-fit max-w-[85%] rounded-3xl rounded-br-md bg-ink px-5 py-3 text-white">{SAMPLE_QUESTION}</p>
+            <div className="max-w-[92%] rounded-3xl rounded-bl-md bg-white p-4 shadow-[var(--shadow-card)]">
+              <p>{answer.text}</p>
+              <ul className="mt-3 space-y-2">
+                {answer.products?.slice(0, 2).map((p) => (
+                  <li key={p.id} className="flex items-center gap-3 rounded-2xl bg-canvas p-2">
+                    <SafeImage src={p.imagens[0]?.src} alt="" width={56} height={56} className="size-14 rounded-xl object-contain mix-blend-multiply" />
+                    <span className="min-w-0 text-sm">
+                      <span className="line-clamp-1 font-semibold">{p.name}</span>
+                      <span className="text-muted">{formatPrice(minPrice(p))}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => openAssistant(SAMPLE_QUESTION)}
+            className="mt-5 inline-flex min-h-11 items-center gap-1 font-semibold text-brand-ink underline underline-offset-4"
+          >
+            Testar esta pergunta <ArrowRight aria-hidden className="size-4" />
+          </button>
+        </figure>
+      </div>
+    </section>
+  )
+}
+
+export default function Home() {
+  useTitle('')
+  return (
+    <>
+      <NeedFinder />
+      <Promises />
+      <Categories />
+      <FeaturedRail />
+      <SizeBand />
+      <Story />
+      <AssistantProof />
     </>
   )
 }

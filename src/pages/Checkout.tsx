@@ -14,7 +14,7 @@ import { useTitle } from '../lib/useTitle'
  * Checkout VISUAL (escopo front-end da documentação): mostra o fluxo
  * dados -> entrega -> pagamento -> confirmação, com validação e feedback,
  * mas não envia pedido nem processa pagamento. A integração real fica com
- * a plataforma de pagamento (ver docs/04-arquitetura.md).
+ * a plataforma de pagamento (ver docs/03-arquitetura.md).
  */
 const PAYMENTS = [
   { id: 'pix', label: 'Pix', icon: QrCode, hint: 'Aprovação na hora' },

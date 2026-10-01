@@ -18,7 +18,7 @@ export function Toaster() {
           <div
             key={t.id}
             role={t.tone === 'error' ? 'alert' : undefined}
-            className="pointer-events-auto flex w-full max-w-md items-center gap-3 rounded-[var(--radius-card)] border border-line bg-white p-4 shadow-lg"
+            className="pointer-events-auto flex w-full max-w-md animate-toast items-center gap-3 rounded-[var(--radius-card)] bg-white p-4 shadow-[var(--shadow-lift)]"
           >
             <Icon aria-hidden className={`size-6 shrink-0 ${iconClass}`} />
             <p className="flex-1 font-medium">

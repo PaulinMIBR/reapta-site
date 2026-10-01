@@ -9,7 +9,7 @@ export function Gallery({ images, name }: { images: ProductImage[]; name: string
 
   return (
     <div>
-      <div className="card overflow-hidden">
+      <div className="overflow-hidden rounded-[32px] bg-canvas">
         <SafeImage
           key={current?.src}
           src={current?.src}
@@ -17,7 +17,7 @@ export function Gallery({ images, name }: { images: ProductImage[]; name: string
           width={640}
           height={640}
           loading="eager"
-          className="aspect-square w-full object-contain p-4"
+          className="aspect-square w-full animate-[rise_400ms_var(--ease-out-expo)_both] object-contain p-6 mix-blend-multiply sm:p-10"
         />
       </div>
       {images.length > 1 && (
@@ -29,9 +29,9 @@ export function Gallery({ images, name }: { images: ProductImage[]; name: string
                 onClick={() => setIndex(i)}
                 aria-current={i === index ? 'true' : undefined}
                 aria-label={`Ver foto ${i + 1} de ${images.length}`}
-                className={`block w-full overflow-hidden rounded-[var(--radius-control)] border-2 bg-white transition ${i === index ? 'border-ink' : 'border-line hover:border-line-strong'}`}
+                className={`block w-full overflow-hidden rounded-2xl border-2 bg-canvas transition ${i === index ? 'border-ink' : 'border-transparent hover:border-line-strong'}`}
               >
-                <SafeImage src={img.src} alt="" width={120} height={120} className="aspect-square w-full object-contain p-1" />
+                <SafeImage src={img.src} alt="" width={120} height={120} className="aspect-square w-full object-contain p-1 mix-blend-multiply" />
               </button>
             </li>
           ))}

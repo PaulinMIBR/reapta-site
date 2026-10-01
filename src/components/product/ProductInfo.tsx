@@ -67,8 +67,12 @@ export function ProductInfo({ product }: { product: Product }) {
       {order
         .filter((k) => s[k]?.length)
         .map((k) => (
-          <section key={k} aria-labelledby={`sec-${k}`}>
-            <h3 id={`sec-${k}`} className="mb-3">
+          <section
+            key={k}
+            aria-labelledby={`sec-${k}`}
+            className={k === 'indicacao' ? 'rounded-[var(--radius-card)] bg-brand-soft p-6' : k === 'tamanhos' || k === 'medidas' ? 'rounded-[var(--radius-card)] bg-canvas p-6' : ''}
+          >
+            <h3 id={`sec-${k}`} className="mb-3 text-xl font-bold">
               {LABELS[k]}
             </h3>
             <SectionBody
@@ -84,7 +88,7 @@ export function ProductInfo({ product }: { product: Product }) {
           </section>
         ))}
       {missing.length > 0 && (
-        <p className="flex gap-2 rounded-[var(--radius-control)] bg-surface p-4 text-muted">
+        <p className="flex gap-2 rounded-[var(--radius-card)] border-2 border-dashed border-line p-5 text-muted">
           <Info aria-hidden className="mt-0.5 size-5 shrink-0" />
           <span>
             A Reapta ainda não publicou {missing.join(' e ')} deste produto. Pergunte à equipe antes de comprar.

@@ -2,7 +2,7 @@
 @import 'tailwindcss';
 
 /*
- * Design System Reapta — tokens (docs/03-design-system.md)
+ * Design System Reapta — tokens (DESIGN.md)
  * As cores vêm da documentação do grupo. Duas adições por acessibilidade (WCAG AA):
  *  - brand-ink (#A84A00): laranja para TEXTO sobre fundo claro. #FF7A00 e #CC5F00
  *    não atingem 4,5:1 em texto de 16px sobre branco.
@@ -20,7 +20,8 @@
   --color-muted: #5f6368;
   --color-line: #e6e6e6;
   --color-line-strong: #8a8f94;
-  --color-surface: #f7f7f8;
+  --color-surface: #f4f4f6;
+  --color-canvas: #f4f4f6;
   --color-success: #16803c;
   --color-success-soft: #e8f5ec;
   --color-danger: #c62828;
@@ -29,10 +30,51 @@
   --color-warning-soft: #fff4e0;
 
   --radius-control: 10px;
-  --radius-card: 16px;
+  --radius-card: 24px;
 
-  --text-display: clamp(2rem, 1.2rem + 3.6vw, 3.75rem);
-  --text-display--line-height: 1.08;
+  --text-display: clamp(2.25rem, 1.3rem + 4vw, 4rem);
+  --text-section: clamp(1.75rem, 1.25rem + 2vw, 2.75rem);
+  --text-page: clamp(2rem, 1.6rem + 1.4vw, 2.5rem);
+
+  --shadow-card: 0 8px 24px -12px rgb(31 31 31 / 0.18), 0 2px 4px -2px rgb(31 31 31 / 0.06);
+  --shadow-lift: 0 22px 40px -18px rgb(31 31 31 / 0.32), 0 4px 10px -4px rgb(31 31 31 / 0.1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-deal: deal 640ms var(--ease-out-expo) both;
+  --animate-rise: rise 560ms var(--ease-out-expo) both;
+  --animate-toast: toast-in 320ms var(--ease-out-expo) both;
+  --animate-sheet: sheet-up 380ms var(--ease-out-expo) both;
+
+  @keyframes deal {
+    from {
+      opacity: 0;
+      transform: translateY(40px) rotate(calc(var(--tilt, 0deg) * 2.5)) scale(0.92);
+      filter: blur(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) rotate(var(--tilt, 0deg)) scale(1);
+      filter: blur(0);
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.98);
+    }
+  }
+  @keyframes sheet-up {
+    from {
+      opacity: 0;
+      transform: translateY(32px);
+    }
+  }
 }
 
 /* Ajustes de acessibilidade escolhidos pelo usuário (barra superior) */
@@ -70,10 +112,10 @@
     text-wrap: balance;
   }
   h1 {
-    @apply text-[2rem] leading-tight;
+    @apply text-[length:var(--text-page)] leading-[1.1] font-bold tracking-[-0.03em];
   }
   h2 {
-    @apply text-2xl leading-snug;
+    @apply text-2xl leading-snug tracking-[-0.02em];
   }
   h3 {
     @apply text-xl leading-snug;
@@ -111,10 +153,11 @@
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6;
   }
   .card {
-    @apply rounded-[var(--radius-card)] border border-line bg-white;
+    @apply rounded-[var(--radius-card)] bg-white shadow-[var(--shadow-card)];
   }
-  .eyebrow {
-    @apply text-sm font-semibold tracking-wide text-brand-ink uppercase;
+  /* Título grande de seção (escala "Inter") */
+  .section-title {
+    @apply text-[length:var(--text-section)] leading-[1.08] font-extrabold tracking-[-0.035em] text-ink;
   }
   .prose-reapta p + p {
     @apply mt-3;
