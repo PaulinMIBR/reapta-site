@@ -5,12 +5,12 @@
  *   app; cards brancos raio 24px; uma faixa preta; Inter 800 apertada.
  * STORY: entende o que a Reapta resolve -> vê produtos reais da sua situação ->
  *   abre categoria, pergunta ao assistente ou chama no WhatsApp.
- * FIRST VIEWPORT: frase gigante com a necessidade escolhida (pílulas abaixo) à
+ * FIRST VIEWPORT: frase gigante cuja necessidade troca sozinha (com pausa) à
  *   esquerda, leque de 3 produtos reais à direita; ação principal preta.
  * FORM: referência "bem perto do Banco Inter" fixada pelo usuário (sem sorteio).
  */
-import { ArrowLeft, ArrowRight, HeartHandshake, MessageCircle, MessageCircleQuestion, Truck } from 'lucide-react'
-import { useRef, useState, type CSSProperties } from 'react'
+import { ArrowLeft, ArrowRight, HeartHandshake, MessageCircle, MessageCircleQuestion, Pause, Play, Truck } from 'lucide-react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { openAssistant } from '../components/assistant/events'
 import { ProductCard } from '../components/product/ProductCard'
@@ -57,14 +57,40 @@ function FanCard({ product, i }: { product: Product; i: number }) {
   )
 }
 
+const ROTATE_MS = 3800
+
+/** true quando a pessoa pediu ao sistema para reduzir animações. */
+const prefersReducedMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
 function NeedFinder() {
-  const [needId, setNeedId] = useState(needs[0].id)
-  const need = needs.find((n) => n.id === needId)!
-  const items = productsIn(need.categoria)
-  const fan = items.filter((p) => p.imagens.length).slice(0, 3)
+  const [index, setIndex] = useState(0)
+  // WCAG 2.2.2: conteúdo que muda sozinho precisa poder ser pausado.
+  const [userPaused, setUserPaused] = useState(prefersReducedMotion)
+  const [hovering, setHovering] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const running = !userPaused && !hovering && !focused
+
+  useEffect(() => {
+    if (!running) return
+    const id = window.setInterval(() => setIndex((i) => (i + 1) % needs.length), ROTATE_MS)
+    return () => window.clearInterval(id)
+  }, [running])
+
+  const need = needs[index]
+  const fan = productsIn(need.categoria)
+    .filter((p) => p.imagens.length)
+    .slice(0, 3)
 
   return (
-    <section aria-labelledby="hero-titulo" className="relative overflow-hidden bg-brand text-ink">
+    <section
+      aria-labelledby="hero-titulo"
+      className="relative overflow-hidden bg-brand text-ink"
+      // Pausa enquanto o mouse ou o teclado estão no hero: nada muda na hora do clique.
+      onMouseEnter={() => setHovering(true)}
+      onMouseLeave={() => setHovering(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setFocused(false)}
+    >
       {/* círculos de fundo: profundidade sem competir com o conteúdo */}
       <div aria-hidden className="pointer-events-none absolute -right-48 -bottom-72 size-[46rem] rounded-full bg-[#ff8a1f]" />
       <div aria-hidden className="pointer-events-none absolute top-24 right-[8%] size-56 rounded-full bg-[#ff9a40]" />
@@ -75,43 +101,26 @@ function NeedFinder() {
             <HeartHandshake aria-hidden className="size-4 text-brand" /> Reapta · roupas e acessórios adaptados
           </h1>
 
-          {/* A frase só mostra a escolha; quem escolhe são as pílulas logo abaixo. */}
-          <p aria-live="polite" className="mt-6 text-[length:var(--text-display)] leading-[1.12] font-extrabold tracking-[-0.04em]">
-            Procuro algo para{' '}
-            <span key={needId} className="inline animate-rise rounded-xl bg-white box-decoration-clone px-[0.16em]">
-              {need.frase}
-            </span>
-          </p>
+          {/* Leitor de tela recebe a frase completa uma vez, sem anúncio a cada troca. */}
+          <p className="sr-only">Produtos para: {needs.map((n) => n.frase).join('; ')}.</p>
 
-          <fieldset className="mt-8">
-            <legend className="mb-3 text-lg font-semibold">Escolha a situação:</legend>
-            <div className="flex flex-wrap gap-2">
-              {needs.map((n) => (
-                <label key={n.id} className="cursor-pointer">
-                  <input
-                    type="radio"
-                    name="necessidade"
-                    value={n.id}
-                    checked={n.id === needId}
-                    onChange={() => setNeedId(n.id)}
-                    className="peer sr-only"
-                  />
-                  <span
-                    className={`inline-flex min-h-11 items-center rounded-full px-4 font-semibold transition peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink ${n.id === needId ? 'bg-ink text-white' : 'bg-white/55 hover:bg-white'}`}
-                  >
-                    {n.frase.charAt(0).toUpperCase() + n.frase.slice(1)}
-                  </span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
+          {/* Todas as frases ficam empilhadas na mesma célula: a maior define a altura,
+              então os botões abaixo nunca pulam quando a frase troca. */}
+          <div aria-hidden className="mt-6 grid text-[length:var(--text-display)] leading-[1.12] font-extrabold tracking-[-0.04em]">
+            {needs.map((n, i) => (
+              <p key={n.id} className={`[grid-area:1/1] ${i === index ? '' : 'invisible'}`}>
+                Procuro algo para{' '}
+                <span className={`rounded-xl bg-white box-decoration-clone px-[0.16em] ${i === index ? 'animate-swap' : ''}`}>{n.frase}</span>
+              </p>
+            ))}
+          </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2">
             <Link
               to={`/categoria/${need.categoria}`}
               className="inline-flex min-h-14 items-center gap-2 rounded-[var(--radius-control)] bg-ink px-6 text-lg font-semibold text-white no-underline shadow-[0_10px_24px_-10px_rgb(31_31_31/0.7)] transition hover:bg-black active:scale-[0.98]"
             >
-              Ver {plural(items.length, 'solução', 'soluções')} <ArrowRight aria-hidden className="size-5" />
+              Ver produtos<span className="sr-only"> para {need.frase}</span> <ArrowRight aria-hidden className="size-5" />
             </Link>
             <button
               type="button"
@@ -121,14 +130,21 @@ function NeedFinder() {
               <MessageCircleQuestion aria-hidden className="size-5" /> Prefiro descrever
             </button>
           </div>
+
+          <button
+            type="button"
+            onClick={() => setUserPaused((p) => !p)}
+            aria-pressed={userPaused}
+            className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-semibold transition hover:bg-black/10"
+          >
+            {userPaused ? <Play aria-hidden className="size-4" /> : <Pause aria-hidden className="size-4" />}
+            {userPaused ? 'Retomar animação' : 'Pausar animação'}
+          </button>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[34rem]">
-          <p className="sr-only" aria-live="polite">
-            {plural(items.length, 'produto', 'produtos')} para {need.frase}.
-          </p>
-          {/* key: trocar a necessidade "redistribui" as cartas e a animação roda de novo */}
-          <ul key={needId} className="relative h-[17rem] sm:h-[26rem] lg:h-[30rem]">
+        <div aria-hidden className="relative mx-auto w-full max-w-[34rem]">
+          {/* key: cada troca de frase "redistribui" as cartas e a animação roda de novo */}
+          <ul key={need.id} className="relative h-[17rem] sm:h-[26rem] lg:h-[30rem]">
             {fan.map((p, i) => (
               <FanCard key={p.id} product={p} i={i} />
             ))}

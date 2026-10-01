@@ -48,7 +48,7 @@ Inter (variável). Títulos 700–800 com tracking −0,03em. Escala: display do
 
 ## Movimento
 
-- **Momento principal:** ao escolher uma necessidade no hero, os produtos entram em leque, um após o outro, de desfocado para nítido (`deal`, 600ms, ease-out exponencial).
+- **Momento principal:** a frase do hero ("Procuro algo para ___") troca de situação sozinha a cada 3,8s (`swap`, desfocado → nítido) e os produtos daquela situação entram em leque (`deal`, 640ms, ease-out exponencial). Pausa com o mouse ou o foco no hero, tem botão "Pausar animação" (WCAG 2.2.2) e não roda para quem ativou "reduzir movimento". Nada no hero é clicável para trocar a frase.
 - **Feedback:** hover dos cards (sobe 4px, foto aumenta 4%), aviso flutuante desliza de baixo, painel do assistente sobe.
 - Nada de animação de entrada repetida em toda seção. `prefers-reduced-motion` desliga tudo.
 
