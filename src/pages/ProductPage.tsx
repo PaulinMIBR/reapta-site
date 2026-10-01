@@ -26,7 +26,12 @@ export default function ProductPage() {
   if (!product) {
     return (
       <div className="container-page py-12">
-        <EmptyState icon={SearchX} level={1} title="Produto não encontrado" actions={<ButtonLink to="/produtos">Ver todos os produtos</ButtonLink>}>
+        <EmptyState
+          icon={SearchX}
+          level={1}
+          title="Produto não encontrado"
+          actions={<ButtonLink to="/produtos">Ver todos os produtos</ButtonLink>}
+        >
           Este produto saiu do catálogo ou o link mudou.
         </EmptyState>
       </div>
@@ -137,7 +142,9 @@ function ProductView({ slug }: { slug: string }) {
           <div className="mt-5 space-y-3">
             {product.flags.sobEncomenda && (
               <Alert tone="warning" title="Feito sob encomenda">
-                {product.flags.prazoEncomenda ? `Prazo de produção de ${product.flags.prazoEncomenda} dias, mais o tempo de entrega.` : 'O prazo de produção é informado pela equipe.'}
+                {product.flags.prazoEncomenda
+                  ? `Prazo de produção de ${product.flags.prazoEncomenda} dias, mais o tempo de entrega.`
+                  : 'O prazo de produção é informado pela equipe.'}
               </Alert>
             )}
             {lowStock && <Alert tone="warning">Este produto está com estoque limitado: restam {variant!.estoque} unidades.</Alert>}
@@ -155,23 +162,42 @@ function ProductView({ slug }: { slug: string }) {
             >
               Adicionar ao carrinho
             </Button>
-            <Button variant="dark" onClick={buyNow} disabled={variant ? !variant.disponivel : false} icon={<Zap aria-hidden className="size-5" />}>
+            <Button
+              variant="dark"
+              onClick={buyNow}
+              disabled={variant ? !variant.disponivel : false}
+              icon={<Zap aria-hidden className="size-5" />}
+            >
               Comprar agora
             </Button>
-            <ExternalButton href={productQuestion(product.name, variant?.opcoes)} variant="secondary" icon={<MessageCircle aria-hidden className="size-5" />}>
+            <ExternalButton
+              href={productQuestion(product.name, variant?.opcoes)}
+              variant="secondary"
+              icon={<MessageCircle aria-hidden className="size-5" />}
+            >
               Tirar dúvida no WhatsApp
             </ExternalButton>
             <Button
               variant="secondary"
               aria-pressed={comparing}
               onClick={() => {
-                if (!toggleCompare(product.id)) notify({ tone: 'warning', message: `Você pode comparar até ${MAX_COMPARE} produtos.`, action: { label: 'Ver comparação', to: '/comparar' } })
+                if (!toggleCompare(product.id))
+                  notify({
+                    tone: 'warning',
+                    message: `Você pode comparar até ${MAX_COMPARE} produtos.`,
+                    action: { label: 'Ver comparação', to: '/comparar' },
+                  })
               }}
               icon={comparing ? <Check aria-hidden className="size-5" /> : <Plus aria-hidden className="size-5" />}
             >
               {comparing ? 'Na comparação' : 'Comparar'}
             </Button>
-            <Button variant="quiet" onClick={share} icon={<Share2 aria-hidden className="size-5" />} className="justify-self-start sm:col-span-2">
+            <Button
+              variant="quiet"
+              onClick={share}
+              icon={<Share2 aria-hidden className="size-5" />}
+              className="justify-self-start sm:col-span-2"
+            >
               Compartilhar este produto
             </Button>
           </div>

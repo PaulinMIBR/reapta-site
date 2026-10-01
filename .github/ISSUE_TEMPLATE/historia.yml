@@ -6,7 +6,7 @@ body:
     id: historia
     attributes:
       label: História
-      placeholder: "Como [quem], quero [o quê], para [por quê]"
+      placeholder: 'Como [quem], quero [o quê], para [por quê]'
     validations:
       required: true
   - type: dropdown
@@ -14,16 +14,16 @@ body:
     attributes:
       label: Épico
       options:
-        - "1 — Catálogo e produtos"
-        - "2 — Acessibilidade"
-        - "3 — Confiança e compra"
-        - "4 — Gestão interna"
+        - '1 — Catálogo e produtos'
+        - '2 — Acessibilidade'
+        - '3 — Confiança e compra'
+        - '4 — Gestão interna'
     validations:
       required: true
   - type: textarea
     id: criterios
     attributes:
       label: Critérios de aceitação
-      placeholder: "- [ ] ..."
+      placeholder: '- [ ] ...'
     validations:
       required: true

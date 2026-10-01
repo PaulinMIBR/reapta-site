@@ -17,9 +17,12 @@ export interface ShippingQuote {
 
 export class ShippingError extends Error {}
 
-export const onlyDigits = (s: string) => s.replace(/\D/g, '')
-export const formatCep = (s: string) => onlyDigits(s).slice(0, 8).replace(/^(\d{5})(\d)/, '$1-$2')
-export const isValidCep = (s: string) => onlyDigits(s).length === 8
+const onlyDigits = (s: string) => s.replace(/\D/g, '')
+export const formatCep = (s: string) =>
+  onlyDigits(s)
+    .slice(0, 8)
+    .replace(/^(\d{5})(\d)/, '$1-$2')
+const isValidCep = (s: string) => onlyDigits(s).length === 8
 
 /** Consulta o endereço no ViaCEP (API pública e gratuita dos Correios). */
 export async function lookupCep(cep: string, signal?: AbortSignal): Promise<Address> {
@@ -44,8 +47,6 @@ export async function lookupCep(cep: string, signal?: AbortSignal): Promise<Addr
 export async function quoteShipping(cep: string, subtotal: number, sobEncomendaDias = 0, signal?: AbortSignal): Promise<ShippingQuote> {
   const endereco = await lookupCep(cep, signal)
   const gratis = subtotal >= commerce.freteGratisAcima
-  const prazo = sobEncomendaDias
-    ? `Produção sob encomenda (${sobEncomendaDias} dias) + ${commerce.prazoEntrega}`
-    : commerce.prazoEntrega
+  const prazo = sobEncomendaDias ? `Produção sob encomenda (${sobEncomendaDias} dias) + ${commerce.prazoEntrega}` : commerce.prazoEntrega
   return { valor: gratis ? 0 : commerce.freteDemonstracao, gratis, prazo, endereco }
 }

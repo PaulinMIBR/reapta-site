@@ -17,7 +17,7 @@ const STOPWORDS = new Set(
 )
 
 /** termo do cliente -> palavras que aparecem no catálogo */
-export const SYNONYMS: Record<string, string[]> = {
+const SYNONYMS: Record<string, string[]> = {
   cadeirante: ['cadeira', 'roda'],
   rodas: ['roda'],
   acamado: ['acamado', 'cama', 'hospitalar'],
@@ -69,7 +69,7 @@ export function normalize(text: string) {
 }
 
 /** Radical simples para plural/singular em português. */
-export function stem(token: string) {
+function stem(token: string) {
   if (token.length <= 3) return token
   if (token.endsWith('oes') || token.endsWith('aes')) return token.slice(0, -3) + 'ao'
   if (token.endsWith('ais')) return token.slice(0, -3) + 'al'
@@ -78,14 +78,14 @@ export function stem(token: string) {
   return token
 }
 
-export function tokenize(text: string) {
+function tokenize(text: string) {
   return normalize(text)
     .split(/\s+/)
     .filter((t) => t && !STOPWORDS.has(t))
     .map(stem)
 }
 
-export function levenshtein(a: string, b: string, max = 2) {
+function levenshtein(a: string, b: string, max = 2) {
   if (Math.abs(a.length - b.length) > max) return max + 1
   let prev = Array.from({ length: b.length + 1 }, (_, i) => i)
   for (let i = 1; i <= a.length; i++) {
@@ -128,7 +128,7 @@ function buildIndex(list: Product[]): Indexed[] {
 }
 
 const defaultIndex = buildIndex(allProducts)
-export const vocabulary = new Set(defaultIndex.flatMap((d) => [...d.words.keys()]))
+const vocabulary = new Set(defaultIndex.flatMap((d) => [...d.words.keys()]))
 /** só palavras de nomes de produto e categorias: define o "assunto" da Reapta */
 const topicWords = [...new Set(defaultIndex.flatMap((d) => [...d.words].filter(([, w]) => w >= 2).map(([k]) => k)))]
 

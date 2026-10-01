@@ -5,8 +5,8 @@ import { altPrincipal, revisados } from './alt-text'
 /**
  * Catálogo gerado por `npm run sync:catalog` a partir de reapta.com.br.
  * Não edite catalog.json à mão: ajuste o script ou crie overrides aqui.
+ * A foto principal de cada produto recebe o texto alternativo de alt-text.ts.
  */
-/** Foto principal recebe o texto alternativo descritivo de alt-text.ts. */
 export const products = (raw.produtos as Product[]).map((p) => {
   const alt = altPrincipal[p.slug]
   if (!alt || !p.imagens.length) return p
@@ -14,7 +14,6 @@ export const products = (raw.produtos as Product[]).map((p) => {
   return { ...p, imagens: [{ ...first, alt, revisado: revisados.has(p.slug) }, ...rest] }
 })
 export const categories = raw.categorias as Category[]
-export const catalogSyncedAt = raw.sincronizadoEm
 
 /** Descrições curtas de cada categoria (texto da equipe, revisado). */
 export const categoryInfo: Record<string, { resumo: string }> = {
@@ -33,12 +32,8 @@ export const getCategory = (slug: string) => categories.find((c) => c.slug === s
 export const productsIn = (slug: string) => products.filter((p) => p.categorias.includes(slug))
 
 export const minPrice = (p: Product) => Math.min(...p.variants.map((v) => v.preco))
-export const hasDiscount = (v: Variant) => v.precoOriginal !== null && v.precoOriginal > v.preco
-export const discountPercent = (v: Variant) =>
-  v.precoOriginal ? Math.round((1 - v.preco / v.precoOriginal) * 100) : 0
-export const totalStock = (p: Product) =>
-  p.variants.reduce((sum, v) => sum + (v.estoque ?? 0), 0)
-export const isAvailable = (p: Product) => p.variants.some((v) => v.disponivel)
+const hasDiscount = (v: Variant) => v.precoOriginal !== null && v.precoOriginal > v.preco
+export const discountPercent = (v: Variant) => (v.precoOriginal ? Math.round((1 - v.preco / v.precoOriginal) * 100) : 0)
 
 /** Nome das opções de variante: "Tamanho" para P/M/G/GG, "Modelo" para o resto. */
 export function optionLabel(values: string[]) {
@@ -50,7 +45,10 @@ export function sizesOf(p: Product) {
 }
 
 export function sideOf(p: Product): ('Direita' | 'Esquerda')[] {
-  const all = p.variants.flatMap((v) => v.opcoes).join(' ').toLowerCase()
+  const all = p.variants
+    .flatMap((v) => v.opcoes)
+    .join(' ')
+    .toLowerCase()
   const sides: ('Direita' | 'Esquerda')[] = []
   if (all.includes('direita')) sides.push('Direita')
   if (all.includes('esquerda')) sides.push('Esquerda')

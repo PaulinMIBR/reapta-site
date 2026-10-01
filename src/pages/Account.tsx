@@ -44,12 +44,23 @@ export default function Account() {
         <TextField name="nome" label="Nome completo" placeholder="Ex.: Maria Souza" autoComplete="name" error={errors.nome} />
         <TextField name="email" type="email" label="E-mail" placeholder="seuemail@email.com" autoComplete="email" error={errors.email} />
         <TextField name="telefone" type="tel" label="Telefone" placeholder="(61) 90000-0000" autoComplete="tel" optional />
-        <TextField name="senha" type="password" label="Senha" hint="Pelo menos 8 caracteres." autoComplete="new-password" error={errors.senha} />
+        <TextField
+          name="senha"
+          type="password"
+          label="Senha"
+          hint="Pelo menos 8 caracteres."
+          autoComplete="new-password"
+          error={errors.senha}
+        />
         <TextField name="confirmar" type="password" label="Confirmar senha" autoComplete="new-password" error={errors.confirmar} />
         <Button type="submit" className="w-full">
           Criar conta
         </Button>
-        {ok && <Alert tone="success" title="Tudo certo com os dados!">Nesta demonstração a conta não é criada de verdade.</Alert>}
+        {ok && (
+          <Alert tone="success" title="Tudo certo com os dados!">
+            Nesta demonstração a conta não é criada de verdade.
+          </Alert>
+        )}
       </form>
     </div>
   )

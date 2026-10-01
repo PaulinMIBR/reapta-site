@@ -34,11 +34,7 @@ class RouteErrorBoundary extends Component<{ children: ReactNode }, { error: boo
     if (this.state.error) {
       return (
         <div className="container-page py-12">
-          <EmptyState
-            icon={AlertTriangle}
-            title="Esta página não carregou"
-            actions={<ButtonLink to="/">Voltar ao início</ButtonLink>}
-          >
+          <EmptyState icon={AlertTriangle} title="Esta página não carregou" actions={<ButtonLink to="/">Voltar ao início</ButtonLink>}>
             Algo deu errado ao montar a página. Tente recarregar. Se continuar, fale com a Reapta pelo WhatsApp.
           </EmptyState>
         </div>

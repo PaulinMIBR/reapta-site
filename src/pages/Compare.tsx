@@ -20,7 +20,10 @@ const ROWS: { label: string; value: (p: Product) => string }[] = [
   { label: 'Para quem é', value: (p) => p.sections.indicacao?.join('; ') ?? 'Não informado' },
   { label: 'Medidas', value: (p) => (p.sections.tamanhos ?? p.sections.medidas)?.join('; ') ?? 'Não informado' },
   { label: 'Material', value: (p) => p.sections.material?.join('; ') ?? 'Não informado' },
-  { label: 'Estoque', value: (p) => (p.flags.sobEncomenda ? 'Sob encomenda' : p.variants.some((v) => v.disponivel) ? 'Disponível' : 'Esgotado') },
+  {
+    label: 'Estoque',
+    value: (p) => (p.flags.sobEncomenda ? 'Sob encomenda' : p.variants.some((v) => v.disponivel) ? 'Disponível' : 'Esgotado'),
+  },
 ]
 
 function budgetLink(list: Product[]) {
@@ -58,7 +61,12 @@ export default function Compare() {
           </EmptyState>
         </div>
       ) : (
-        <div className="mt-6 overflow-x-auto rounded-[var(--radius-card)] border border-line" tabIndex={0} role="region" aria-label="Tabela de comparação (role para os lados)">
+        <div
+          className="mt-6 overflow-x-auto rounded-[var(--radius-card)] border border-line"
+          tabIndex={0}
+          role="region"
+          aria-label="Tabela de comparação (role para os lados)"
+        >
           <table className="w-full min-w-[40rem] border-collapse text-left">
             <caption className="sr-only">Comparação entre {list.length} produtos</caption>
             <thead>
@@ -66,7 +74,15 @@ export default function Compare() {
                 <td className="w-40 bg-surface" />
                 {list.map((p) => (
                   <th key={p.id} scope="col" className="min-w-52 border-l border-line p-4 align-top font-normal">
-                    <SafeImage src={p.imagens[0]?.src} small={p.imagens[0]?.srcPequena} sizes="128px" alt="" width={160} height={160} className="mx-auto aspect-square w-32 object-contain" />
+                    <SafeImage
+                      src={p.imagens[0]?.src}
+                      small={p.imagens[0]?.srcPequena}
+                      sizes="128px"
+                      alt=""
+                      width={160}
+                      height={160}
+                      className="mx-auto aspect-square w-32 object-contain"
+                    />
                     <Link to={`/produto/${p.slug}`} className="mt-3 block font-semibold text-ink">
                       {p.name}
                     </Link>

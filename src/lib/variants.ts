@@ -12,5 +12,4 @@ export function optionGroups(p: Product) {
   })
 }
 
-export const findVariant = (p: Product, chosen: string[]) =>
-  p.variants.find((v) => v.opcoes.every((o, i) => o === chosen[i]))
+export const findVariant = (p: Product, chosen: string[]) => p.variants.find((v) => v.opcoes.every((o, i) => o === chosen[i]))

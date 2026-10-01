@@ -22,12 +22,7 @@ export function Button({
   ...rest
 }: Common & ButtonHTMLAttributes<HTMLButtonElement> & { loading?: boolean; loadingText?: string }) {
   return (
-    <button
-      {...rest}
-      disabled={disabled || loading}
-      aria-busy={loading || undefined}
-      className={buttonClass(variant, size, className)}
-    >
+    <button {...rest} disabled={disabled || loading} aria-busy={loading || undefined} className={buttonClass(variant, size, className)}>
       {loading ? <Loader2 aria-hidden className="size-5 animate-spin" /> : icon}
       {loading && loadingText ? loadingText : children}
     </button>

@@ -27,7 +27,11 @@ export function Toaster() {
             </p>
             {t.action &&
               ('to' in t.action ? (
-                <Link to={t.action.to} onClick={() => dismiss(t.id)} className="inline-flex min-h-11 items-center font-semibold whitespace-nowrap">
+                <Link
+                  to={t.action.to}
+                  onClick={() => dismiss(t.id)}
+                  className="inline-flex min-h-11 items-center font-semibold whitespace-nowrap"
+                >
                   {t.action.label}
                 </Link>
               ) : (

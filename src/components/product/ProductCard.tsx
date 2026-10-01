@@ -22,8 +22,14 @@ export function ProductCard({ product, headingLevel = 3 }: { product: Product; h
 
   const onCompare = () => {
     const ok = toggleCompare(product.id)
-    if (!ok) notify({ tone: 'warning', message: `Você pode comparar até ${MAX_COMPARE} produtos.`, action: { label: 'Ver comparação', to: '/comparar' } })
-    else if (!comparing) notify({ tone: 'info', message: 'Produto incluído na comparação.', action: { label: 'Comparar agora', to: '/comparar' } })
+    if (!ok)
+      notify({
+        tone: 'warning',
+        message: `Você pode comparar até ${MAX_COMPARE} produtos.`,
+        action: { label: 'Ver comparação', to: '/comparar' },
+      })
+    else if (!comparing)
+      notify({ tone: 'info', message: 'Produto incluído na comparação.', action: { label: 'Comparar agora', to: '/comparar' } })
   }
 
   return (
@@ -61,7 +67,10 @@ export function ProductCard({ product, headingLevel = 3 }: { product: Product; h
       <div className="flex flex-1 flex-col gap-1 px-1 pt-4">
         {category && <p className="text-sm text-muted">{category.name}</p>}
         <Heading className="text-base leading-snug font-semibold tracking-normal">
-          <Link to={`/produto/${product.slug}`} className="text-ink no-underline after:absolute after:inset-0 after:content-[''] hover:underline">
+          <Link
+            to={`/produto/${product.slug}`}
+            className="text-ink no-underline after:absolute after:inset-0 after:content-[''] hover:underline"
+          >
             {product.name}
           </Link>
         </Heading>

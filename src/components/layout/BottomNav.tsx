@@ -9,7 +9,7 @@ export function BottomNav() {
   const item =
     'flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-xs font-semibold text-muted no-underline aria-[current=page]:text-brand-ink'
   return (
-    <nav aria-label="Navegação rápida" className="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white lg:hidden">
+    <nav aria-label="Navegação rápida" className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white pb-safe lg:hidden">
       <div className="flex">
         <NavLink to="/" end className={item}>
           <Home aria-hidden className="size-6" /> Início

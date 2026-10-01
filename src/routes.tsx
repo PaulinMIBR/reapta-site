@@ -18,22 +18,22 @@ const NotFound = lazy(() => import('./pages/NotFound'))
 
 /** Rotas do site (exportadas para os testes montarem qualquer página). */
 export const routes: RouteObject[] = [
-    {
-      element: <Layout />,
-      children: [
-        { index: true, element: <Home /> },
-        { path: 'produtos', element: <Catalog /> },
-        { path: 'categoria/:slug', element: <Catalog /> },
-        { path: 'produto/:slug', element: <ProductPage /> },
-        { path: 'carrinho', element: <Cart /> },
-        { path: 'checkout', element: <Checkout /> },
-        { path: 'comparar', element: <Compare /> },
-        { path: 'quem-somos', element: <About /> },
-        { path: 'contato', element: <Contact /> },
-        { path: 'ajuda', element: <Help /> },
-        { path: 'ajuda/:slug', element: <Policy /> },
-        { path: 'conta', element: <Account /> },
-        { path: '*', element: <NotFound /> },
-      ],
-    },
+  {
+    element: <Layout />,
+    children: [
+      { index: true, element: <Home /> },
+      { path: 'produtos', element: <Catalog /> },
+      { path: 'categoria/:slug', element: <Catalog /> },
+      { path: 'produto/:slug', element: <ProductPage /> },
+      { path: 'carrinho', element: <Cart /> },
+      { path: 'checkout', element: <Checkout /> },
+      { path: 'comparar', element: <Compare /> },
+      { path: 'quem-somos', element: <About /> },
+      { path: 'contato', element: <Contact /> },
+      { path: 'ajuda', element: <Help /> },
+      { path: 'ajuda/:slug', element: <Policy /> },
+      { path: 'conta', element: <Account /> },
+      { path: '*', element: <NotFound /> },
+    ],
+  },
 ]

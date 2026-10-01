@@ -7,7 +7,7 @@ import { whatsappLink } from '../../lib/whatsapp'
 import { SafeImage } from '../ui/SafeImage'
 import { ASSISTANT_EVENT } from './events'
 
-type Message = { id: number; from: 'user' } & { text: string } | ({ id: number; from: 'bot' } & AssistantReply)
+type Message = ({ id: number; from: 'user' } & { text: string }) | ({ id: number; from: 'bot' } & AssistantReply)
 
 /**
  * Assistente Reapta — fluxo da seção 3 da documentação:
@@ -104,10 +104,20 @@ export function AssistantWidget() {
               </h2>
               <p className="text-sm">Responde só com produtos do catálogo</p>
             </div>
-            <button type="button" onClick={restart} className="grid size-11 place-items-center rounded-full hover:bg-black/10" aria-label="Recomeçar conversa">
+            <button
+              type="button"
+              onClick={restart}
+              className="grid size-11 place-items-center rounded-full hover:bg-black/10"
+              aria-label="Recomeçar conversa"
+            >
               <RotateCcw aria-hidden className="size-5" />
             </button>
-            <button type="button" onClick={() => dialog.current?.close()} className="grid size-11 place-items-center rounded-full hover:bg-black/10" aria-label="Fechar assistente">
+            <button
+              type="button"
+              onClick={() => dialog.current?.close()}
+              className="grid size-11 place-items-center rounded-full hover:bg-black/10"
+              aria-label="Fechar assistente"
+            >
               <X aria-hidden className="size-6" />
             </button>
           </div>
@@ -135,7 +145,10 @@ export function AssistantWidget() {
             )}
           </div>
 
-          <form onSubmit={onSubmit} className="flex items-center gap-2 border-t border-line bg-white px-4 pt-3 pb-[max(0.875rem,env(safe-area-inset-bottom))]">
+          <form
+            onSubmit={onSubmit}
+            className="flex items-center gap-2 border-t border-line bg-white px-4 pt-3 pb-[max(0.875rem,env(safe-area-inset-bottom))]"
+          >
             <label htmlFor="assistente-campo" className="sr-only">
               Escreva sua pergunta
             </label>
@@ -178,7 +191,15 @@ function BotMessage({ m, onChip }: { m: AssistantReply; onChip: (v: string) => v
                   to={`/produto/${p.slug}`}
                   className="flex items-center gap-3 rounded-[var(--radius-control)] border border-line p-2 text-ink no-underline hover:border-ink"
                 >
-                  <SafeImage src={p.imagens[0]?.src} small={p.imagens[0]?.srcPequena} sizes="64px" alt="" width={64} height={64} className="size-16 shrink-0 rounded-md object-contain" />
+                  <SafeImage
+                    src={p.imagens[0]?.src}
+                    small={p.imagens[0]?.srcPequena}
+                    sizes="64px"
+                    alt=""
+                    width={64}
+                    height={64}
+                    className="size-16 shrink-0 rounded-md object-contain"
+                  />
                   <span className="min-w-0">
                     <span className="line-clamp-2 font-medium">{p.name}</span>
                     <span className="text-sm text-muted">{formatPrice(Math.min(...p.variants.map((v) => v.preco)))}</span>

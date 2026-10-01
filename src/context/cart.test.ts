@@ -18,7 +18,12 @@ describe('carrinho', () => {
   })
 
   it('remove o item quando a quantidade vai a zero', () => {
-    const s = cartReducer([{ productId: p.id, variantId: v.id, quantidade: 2 }], { type: 'set', productId: p.id, variantId: v.id, quantidade: 0 })
+    const s = cartReducer([{ productId: p.id, variantId: v.id, quantidade: 2 }], {
+      type: 'set',
+      productId: p.id,
+      variantId: v.id,
+      quantidade: 0,
+    })
     expect(s).toEqual([])
   })
 

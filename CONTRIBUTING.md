@@ -20,7 +20,8 @@ git checkout main
 git pull                                  # pega o que os colegas já subiram
 git checkout -b feat/filtro-por-material  # cria sua branch
 # ... trabalha ...
-npm run check                             # lint + tipos + testes precisam passar
+npm run format                            # arruma a formatação
+npm run check                             # formatação + lint + tipos + testes precisam passar
 git add .
 git commit -m "feat: filtro por material no catálogo"
 git push -u origin feat/filtro-por-material
@@ -30,11 +31,11 @@ Depois abra um **Pull Request** no GitHub. Pelo menos 1 colega revisa antes de j
 
 ### Nome da branch
 
-| Prefixo | Quando usar | Exemplo |
-|---|---|---|
-| `feat/` | funcionalidade nova | `feat/avaliacoes` |
-| `fix/` | correção de erro | `fix/foco-menu-mobile` |
-| `docs/` | só documentação | `docs/atualiza-backlog` |
+| Prefixo  | Quando usar                     | Exemplo                   |
+| -------- | ------------------------------- | ------------------------- |
+| `feat/`  | funcionalidade nova             | `feat/avaliacoes`         |
+| `fix/`   | correção de erro                | `fix/foco-menu-mobile`    |
+| `docs/`  | só documentação                 | `docs/atualiza-backlog`   |
 | `style/` | ajuste visual, sem mudar lógica | `style/espacamento-cards` |
 
 ### Mensagem de commit
@@ -43,15 +44,15 @@ Mesmo prefixo + o que mudou, no presente: `fix: botão comprar sem nome acessív
 
 ## 3. Onde mexer
 
-| Quero... | Arquivo |
-|---|---|
-| Mudar um texto institucional, telefone, prazo | `src/data/company.ts` |
-| Adicionar pergunta no FAQ | `src/data/faq.ts` |
-| Adicionar avaliação real de cliente | `src/data/reviews.ts` |
-| Mudar cor ou fonte | `src/index.css` (bloco `@theme`) |
-| Criar componente reutilizável | `src/components/ui/` |
-| Criar página nova | `src/pages/` + rota em `src/App.tsx` |
-| Atualizar produtos | `npm run sync:catalog` (não edite `catalog.json` à mão) |
+| Quero...                                      | Arquivo                                                 |
+| --------------------------------------------- | ------------------------------------------------------- |
+| Mudar um texto institucional, telefone, prazo | `src/data/company.ts`                                   |
+| Adicionar pergunta no FAQ                     | `src/data/faq.ts`                                       |
+| Adicionar avaliação real de cliente           | `src/data/reviews.ts`                                   |
+| Mudar cor ou fonte                            | `src/index.css` (bloco `@theme`)                        |
+| Criar componente reutilizável                 | `src/components/ui/`                                    |
+| Criar página nova                             | `src/pages/` + rota em `src/routes.tsx`                 |
+| Atualizar produtos                            | `npm run sync:catalog` (não edite `catalog.json` à mão) |
 
 ## 4. Checklist antes do PR
 

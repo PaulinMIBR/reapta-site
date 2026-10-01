@@ -48,7 +48,15 @@ export function Gallery({ images, name }: { images: ProductImage[]; name: string
                 aria-label={`Ver foto ${i + 1} de ${images.length}`}
                 className={`block w-full overflow-hidden rounded-2xl border-2 bg-canvas transition ${i === index ? 'border-ink' : 'border-transparent hover:border-line-strong'}`}
               >
-                <SafeImage src={img.src} small={img.srcPequena} sizes="96px" alt="" width={120} height={120} className="aspect-square w-full object-contain p-1 mix-blend-multiply" />
+                <SafeImage
+                  src={img.src}
+                  small={img.srcPequena}
+                  sizes="96px"
+                  alt=""
+                  width={120}
+                  height={120}
+                  className="aspect-square w-full object-contain p-1 mix-blend-multiply"
+                />
               </button>
             </li>
           ))}
@@ -65,14 +73,22 @@ export function Gallery({ images, name }: { images: ProductImage[]; name: string
           <div className="flex h-full flex-col">
             <div className="flex items-center justify-between gap-4 border-b border-line p-3 pl-5">
               <p className="line-clamp-2 text-sm text-muted">{current.alt}</p>
-              <button type="button" onClick={() => zoom.current?.close()} className="grid size-12 shrink-0 place-items-center rounded-full bg-canvas hover:bg-ink hover:text-white">
+              <button
+                type="button"
+                onClick={() => zoom.current?.close()}
+                className="grid size-12 shrink-0 place-items-center rounded-full bg-canvas hover:bg-ink hover:text-white"
+              >
                 <X aria-hidden className="size-6" />
                 <span className="sr-only">Fechar foto ampliada</span>
               </button>
             </div>
             {/* touch-action: o celular permite dar zoom com dois dedos dentro da foto */}
-            <div className="flex-1 overflow-auto [touch-action:pinch-zoom_pan-x_pan-y]">
-              <img src={asset(current.src)} alt={current.alt} className="mx-auto h-full max-h-[calc(100dvh-5rem)] w-auto max-w-full object-contain p-4" />
+            <div className="flex-1 [touch-action:pinch-zoom_pan-x_pan-y] overflow-auto">
+              <img
+                src={asset(current.src)}
+                alt={current.alt}
+                className="mx-auto h-full max-h-[calc(100dvh-5rem)] w-auto max-w-full object-contain p-4"
+              />
             </div>
           </div>
         </dialog>

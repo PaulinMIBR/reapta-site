@@ -17,9 +17,7 @@ export function cartReducer(state: CartItem[], action: CartAction): CartItem[] {
     case 'add': {
       const existing = state.find((i) => same(i, action.productId, action.variantId))
       if (existing) {
-        return state.map((i) =>
-          i === existing ? { ...i, quantidade: Math.min(MAX_QTD, i.quantidade + action.quantidade) } : i,
-        )
+        return state.map((i) => (i === existing ? { ...i, quantidade: Math.min(MAX_QTD, i.quantidade + action.quantidade) } : i))
       }
       return [...state, { productId: action.productId, variantId: action.variantId, quantidade: Math.min(MAX_QTD, action.quantidade) }]
     }

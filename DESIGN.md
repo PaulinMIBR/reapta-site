@@ -8,27 +8,27 @@ Laranja saturado é dono de **áreas inteiras** (hero e uma faixa de chamada), n
 
 ## Cores
 
-| Token | HEX | Uso |
-|---|---|---|
-| `brand` | `#FF7A00` | Áreas de destaque, botão principal |
-| `brand-soft` | `#FFF0E0` | Fundo de chamadas |
-| `brand-ink` | `#A84A00` | **Texto** laranja sobre fundo claro |
-| `ink` | `#1F1F1F` | Texto, faixa escura, botão escuro |
-| `muted` | `#5F6368` | Texto secundário |
-| `canvas` | `#F4F4F6` | Seções cinza e fundo das fotos |
-| `line` | `#E6E6E6` | Bordas de campos e divisores |
-| `success` · `danger` · `warning` | `#16803C` · `#C62828` · `#A15C00` | Mensagens do sistema |
+| Token                            | HEX                               | Uso                                 |
+| -------------------------------- | --------------------------------- | ----------------------------------- |
+| `brand`                          | `#FF7A00`                         | Áreas de destaque, botão principal  |
+| `brand-soft`                     | `#FFF0E0`                         | Fundo de chamadas                   |
+| `brand-ink`                      | `#A84A00`                         | **Texto** laranja sobre fundo claro |
+| `ink`                            | `#1F1F1F`                         | Texto, faixa escura, botão escuro   |
+| `muted`                          | `#5F6368`                         | Texto secundário                    |
+| `canvas`                         | `#F4F4F6`                         | Seções cinza e fundo das fotos      |
+| `line`                           | `#E6E6E6`                         | Bordas de campos e divisores        |
+| `success` · `danger` · `warning` | `#16803C` · `#C62828` · `#A15C00` | Mensagens do sistema                |
 
 ### Decisão de acessibilidade
 
 A documentação pede WCAG 2.1 AA **e** botão laranja com texto branco. As duas coisas não cabem juntas:
 
-| Combinação | Contraste | AA |
-|---|---|---|
-| Branco sobre `#FF7A00` | 2,6:1 | ❌ (nem para texto grande, que exige 3:1) |
-| `#1F1F1F` sobre `#FF7A00` | 6,3:1 | ✅ |
-| `#CC5F00` sobre branco | 4,0:1 | ❌ |
-| `#A84A00` sobre branco | 5,8:1 | ✅ |
+| Combinação                | Contraste | AA                                        |
+| ------------------------- | --------- | ----------------------------------------- |
+| Branco sobre `#FF7A00`    | 2,6:1     | ❌ (nem para texto grande, que exige 3:1) |
+| `#1F1F1F` sobre `#FF7A00` | 6,3:1     | ✅                                        |
+| `#CC5F00` sobre branco    | 4,0:1     | ❌                                        |
+| `#A84A00` sobre branco    | 5,8:1     | ✅                                        |
 
 Por isso **todo texto sobre laranja é preto** e texto laranja usa `brand-ink`. A cor da marca não muda.
 
@@ -38,13 +38,13 @@ Inter (variável). Títulos 700–800 com tracking −0,03em. Escala: no hero, "
 
 ## Forma
 
-| Elemento | Regra |
-|---|---|
-| Botão | 48px de altura (56px no hero), raio 10px. `primary` laranja/texto preto, `dark` preto/texto branco, `secondary` contorno |
-| Card | Raio 24px, branco, sem borda; sombra `0 8px 24px -12px` |
-| Chip / filtro | Pílula, 44px de altura mínima |
-| Campo | 48px, raio 10px, label sempre visível |
-| Mensagem | Fundo suave + ícone + texto. Sem faixa colorida lateral |
+| Elemento      | Regra                                                                                                                    |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Botão         | 48px de altura (56px no hero), raio 10px. `primary` laranja/texto preto, `dark` preto/texto branco, `secondary` contorno |
+| Card          | Raio 24px, branco, sem borda; sombra `0 8px 24px -12px`                                                                  |
+| Chip / filtro | Pílula, 44px de altura mínima                                                                                            |
+| Campo         | 48px, raio 10px, label sempre visível                                                                                    |
+| Mensagem      | Fundo suave + ícone + texto. Sem faixa colorida lateral                                                                  |
 
 ## Movimento
 

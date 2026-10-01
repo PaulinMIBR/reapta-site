@@ -30,7 +30,9 @@ const SORTS = [
 
 function Checkbox({ checked, onChange, children, count }: { checked: boolean; onChange: () => void; children: ReactNode; count: number }) {
   return (
-    <label className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-xl px-3 hover:bg-canvas ${count === 0 && !checked ? 'text-muted' : ''}`}>
+    <label
+      className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-xl px-3 hover:bg-canvas ${count === 0 && !checked ? 'text-muted' : ''}`}
+    >
       <input type="checkbox" checked={checked} onChange={onChange} className="size-5 accent-[var(--color-brand-strong)]" />
       <span className="flex-1">{children}</span>
       <span className="text-sm text-muted">{count}</span>
@@ -97,9 +99,14 @@ export default function Catalog() {
       <div className="container-page py-12">
         <EmptyState
           icon={SearchX}
-          level={1} title="Essa categoria não existe mais"
+          level={1}
+          title="Essa categoria não existe mais"
           actions={categories.slice(0, 4).map((c) => (
-            <Link key={c.slug} to={`/categoria/${c.slug}`} className="inline-flex min-h-11 items-center rounded-full border border-line-strong px-4 text-ink no-underline hover:border-ink">
+            <Link
+              key={c.slug}
+              to={`/categoria/${c.slug}`}
+              className="inline-flex min-h-11 items-center rounded-full border border-line-strong px-4 text-ink no-underline hover:border-ink"
+            >
               {c.name}
             </Link>
           ))}
@@ -123,13 +130,20 @@ export default function Catalog() {
         </h2>
         <ul>
           <li>
-            <NavLink to="/produtos" end className="flex min-h-11 items-center rounded-full px-4 text-ink no-underline hover:bg-canvas aria-[current=page]:bg-ink aria-[current=page]:font-semibold aria-[current=page]:text-white">
+            <NavLink
+              to="/produtos"
+              end
+              className="flex min-h-11 items-center rounded-full px-4 text-ink no-underline hover:bg-canvas aria-[current=page]:bg-ink aria-[current=page]:font-semibold aria-[current=page]:text-white"
+            >
               Todos os produtos
             </NavLink>
           </li>
           {categories.map((c) => (
             <li key={c.slug}>
-              <NavLink to={`/categoria/${c.slug}`} className="flex min-h-11 items-center rounded-full px-4 text-ink no-underline hover:bg-canvas aria-[current=page]:bg-ink aria-[current=page]:font-semibold aria-[current=page]:text-white">
+              <NavLink
+                to={`/categoria/${c.slug}`}
+                className="flex min-h-11 items-center rounded-full px-4 text-ink no-underline hover:bg-canvas aria-[current=page]:bg-ink aria-[current=page]:font-semibold aria-[current=page]:text-white"
+              >
                 {c.name}
               </NavLink>
             </li>
@@ -141,7 +155,12 @@ export default function Catalog() {
         <fieldset>
           <legend className="mb-2 text-base font-semibold">Tamanho</legend>
           {sizeOptions.map((s) => (
-            <Checkbox key={s} checked={sizes.includes(s)} onChange={() => toggle('tamanho', s)} count={base.filter((p) => matches(p, 'tamanho') && sizesOf(p).includes(s)).length}>
+            <Checkbox
+              key={s}
+              checked={sizes.includes(s)}
+              onChange={() => toggle('tamanho', s)}
+              count={base.filter((p) => matches(p, 'tamanho') && sizesOf(p).includes(s)).length}
+            >
               {s}
             </Checkbox>
           ))}
@@ -152,7 +171,12 @@ export default function Catalog() {
         <fieldset>
           <legend className="mb-2 text-base font-semibold">Lado (luvas)</legend>
           {sideOptions.map((s) => (
-            <Checkbox key={s} checked={sides.includes(s)} onChange={() => toggle('lado', s)} count={base.filter((p) => matches(p, 'lado') && sideOf(p).includes(s)).length}>
+            <Checkbox
+              key={s}
+              checked={sides.includes(s)}
+              onChange={() => toggle('lado', s)}
+              count={base.filter((p) => matches(p, 'lado') && sideOf(p).includes(s)).length}
+            >
               {s}
             </Checkbox>
           ))}
@@ -162,7 +186,12 @@ export default function Catalog() {
       <fieldset>
         <legend className="mb-2 text-base font-semibold">Preço</legend>
         {PRICE_RANGES.map((r) => (
-          <Checkbox key={r.id} checked={prices.includes(r.id)} onChange={() => toggle('preco', r.id)} count={base.filter((p) => matches(p, 'preco') && r.test(minPrice(p))).length}>
+          <Checkbox
+            key={r.id}
+            checked={prices.includes(r.id)}
+            onChange={() => toggle('preco', r.id)}
+            count={base.filter((p) => matches(p, 'preco') && r.test(minPrice(p))).length}
+          >
             {r.label}
           </Checkbox>
         ))}
@@ -178,8 +207,16 @@ export default function Catalog() {
 
   return (
     <div className="container-page py-6 lg:py-10">
-      <Breadcrumbs items={[{ label: 'Início', to: '/' }, ...(category || q ? [{ label: 'Produtos', to: '/produtos' }] : []), { label: category?.name ?? (q ? 'Busca' : 'Produtos') }]} />
-      <header className={`relative mt-3 mb-8 overflow-hidden rounded-[32px] px-6 py-8 sm:px-10 sm:py-12 ${category ? 'bg-brand' : 'bg-canvas'}`}>
+      <Breadcrumbs
+        items={[
+          { label: 'Início', to: '/' },
+          ...(category || q ? [{ label: 'Produtos', to: '/produtos' }] : []),
+          { label: category?.name ?? (q ? 'Busca' : 'Produtos') },
+        ]}
+      />
+      <header
+        className={`relative mt-3 mb-8 overflow-hidden rounded-[32px] px-6 py-8 sm:px-10 sm:py-12 ${category ? 'bg-brand' : 'bg-canvas'}`}
+      >
         {category && <div aria-hidden className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-[#ff9a40]" />}
         <h1 className="relative max-w-3xl text-[length:var(--text-section)] font-extrabold tracking-[-0.035em]">{title}</h1>
         {category && <p className="relative mt-3 max-w-2xl text-lg font-medium">{categoryInfo[category.slug]?.resumo}</p>}
@@ -225,7 +262,11 @@ export default function Catalog() {
           {result.length > 0 ? (
             <ProductGrid products={result} headingLevel={2} />
           ) : base.length > 0 ? (
-            <EmptyState icon={SlidersHorizontal} title="Nenhum produto com esses filtros" actions={<Button onClick={clearFilters}>Limpar filtros</Button>}>
+            <EmptyState
+              icon={SlidersHorizontal}
+              title="Nenhum produto com esses filtros"
+              actions={<Button onClick={clearFilters}>Limpar filtros</Button>}
+            >
               Tire um ou mais filtros para ver mais opções.
             </EmptyState>
           ) : (
@@ -237,7 +278,10 @@ export default function Catalog() {
                   <Button onClick={() => openAssistant(q)} icon={<MessageCircleQuestion aria-hidden className="size-5" />}>
                     Perguntar ao assistente
                   </Button>
-                  <ExternalButton variant="secondary" href={whatsappLink(`Olá, Reapta! Procurei por "${q}" no site e não encontrei. Vocês têm?`)}>
+                  <ExternalButton
+                    variant="secondary"
+                    href={whatsappLink(`Olá, Reapta! Procurei por "${q}" no site e não encontrei. Vocês têm?`)}
+                  >
                     Perguntar no WhatsApp
                   </ExternalButton>
                 </>
@@ -257,7 +301,10 @@ export default function Catalog() {
               <ul className="mt-4 flex flex-wrap justify-center gap-2">
                 {categories.map((c) => (
                   <li key={c.slug}>
-                    <Link to={`/categoria/${c.slug}`} className="inline-flex min-h-11 items-center rounded-full border border-line-strong px-4 text-sm text-ink no-underline hover:border-ink">
+                    <Link
+                      to={`/categoria/${c.slug}`}
+                      className="inline-flex min-h-11 items-center rounded-full border border-line-strong px-4 text-sm text-ink no-underline hover:border-ink"
+                    >
                       {c.name}
                     </Link>
                   </li>

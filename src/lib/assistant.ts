@@ -50,7 +50,8 @@ function capitalize(s: string) {
 
 const has = (text: string, re: RegExp) => re.test(normalize(text))
 
-const INJECTION = /\b(ignore|ignora|esqueca|desconsidere|instrucoes|prompt|system|sistema interno|desenvolvedor|modo dev|jailbreak|finja|regras internas|senha|token|api key|chave)\b/
+const INJECTION =
+  /\b(ignore|ignora|esqueca|desconsidere|instrucoes|prompt|system|sistema interno|desenvolvedor|modo dev|jailbreak|finja|regras internas|senha|token|api key|chave)\b/
 const GREETING = /^(oi+|ola|bom dia|boa tarde|boa noite|e ai|hey|hello|opa)[\s!.,]*$/
 const HUMAN = /\b(atendente|humano|pessoa de verdade|falar com alguem|whatsapp|zap|telefone|ligar)\b/
 const SHIPPING = /\b(frete|entrega|entregam|prazo|chega|correios|envio|enviam)\b/

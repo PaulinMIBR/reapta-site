@@ -100,7 +100,12 @@ export default function Contact() {
                 </option>
               ))}
             </SelectField>
-            <TextArea name="mensagem" label="Sua dúvida" hint="Ex.: a pessoa tem 1,60 m e usa cadeira de rodas; qual tamanho do cinto?" error={errors.mensagem} />
+            <TextArea
+              name="mensagem"
+              label="Sua dúvida"
+              hint="Ex.: a pessoa tem 1,60 m e usa cadeira de rodas; qual tamanho do cinto?"
+              error={errors.mensagem}
+            />
             <Button type="submit" icon={<Send aria-hidden className="size-5" />}>
               Enviar pelo WhatsApp
             </Button>

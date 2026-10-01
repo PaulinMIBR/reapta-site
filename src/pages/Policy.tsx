@@ -9,11 +9,17 @@ import NotFound from './NotFound'
 const glossary: [string, string][] = [
   ['Acamado', 'Pessoa que passa a maior parte do tempo deitada na cama.'],
   ['Coletor de urina / sonda vesical', 'Tubo que leva a urina da bexiga para uma bolsa coletora.'],
-  ['Contenção mecânica', 'Uso de faixas ou cintos para limitar movimentos e evitar que a pessoa se machuque ou retire sondas. Deve ser indicada e acompanhada por um profissional de saúde.'],
+  [
+    'Contenção mecânica',
+    'Uso de faixas ou cintos para limitar movimentos e evitar que a pessoa se machuque ou retire sondas. Deve ser indicada e acompanhada por um profissional de saúde.',
+  ],
   ['Contensor', 'Peça que mantém uma parte do corpo (pés, pernas, quadril) na posição, dando estabilidade na cadeira.'],
   ['Home care', 'Cuidado de saúde feito em casa.'],
   ['Impermeável', 'Que não deixa líquido passar.'],
-  ['Preensão palmar', 'Capacidade de fechar a mão para segurar objetos. As luvas de preensão ajudam quem tem pouca força ou pouco movimento nas mãos.'],
+  [
+    'Preensão palmar',
+    'Capacidade de fechar a mão para segurar objetos. As luvas de preensão ajudam quem tem pouca força ou pouco movimento nas mãos.',
+  ],
   ['Tetraplegia', 'Paralisia que atinge braços e pernas.'],
   ['Transferência', 'Mudar a pessoa de lugar, por exemplo da cama para a cadeira de rodas.'],
 ]
@@ -84,8 +90,8 @@ export const policies: { slug: string; title: string; body: ReactNode }[] = [
         <p>Se o produto não atendeu ao que você esperava, você pode trocar ou pedir o dinheiro de volta.</p>
         <h2 className="mt-8">Troca</h2>
         <p className="mt-2">
-          Escreva para <a href={`mailto:${company.email}`}>{company.email}</a> e envie o produto pelos Correios com “Frete a
-          Cobrar”. Você pode trocar por outro produto. Se a troca for por defeito, enviamos o mesmo produto novo para você.
+          Escreva para <a href={`mailto:${company.email}`}>{company.email}</a> e envie o produto pelos Correios com “Frete a Cobrar”. Você
+          pode trocar por outro produto. Se a troca for por defeito, enviamos o mesmo produto novo para você.
         </p>
         <h2 className="mt-8">Dinheiro de volta</h2>
         <p className="mt-2">Você tem até {commerce.prazoArrependimento} dias, contados da compra, para pedir a devolução do valor.</p>

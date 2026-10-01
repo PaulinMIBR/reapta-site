@@ -107,7 +107,20 @@ async function get(url, { binary = false, tries = 3 } = {}) {
 }
 
 const ACCENTS = { acute: '́', grave: '̀', tilde: '̃', circ: '̂', uml: '̈', cedil: '̧' }
-const NAMED = { ordm: 'º', ordf: 'ª', deg: '°', ndash: '–', mdash: '—', hellip: '…', ldquo: '“', rdquo: '”', lsquo: '‘', rsquo: '’', times: '×', frac12: '½' }
+const NAMED = {
+  ordm: 'º',
+  ordf: 'ª',
+  deg: '°',
+  ndash: '–',
+  mdash: '—',
+  hellip: '…',
+  ldquo: '“',
+  rdquo: '”',
+  lsquo: '‘',
+  rsquo: '’',
+  times: '×',
+  frac12: '½',
+}
 
 const decode = (s) =>
   s
@@ -132,8 +145,9 @@ const htmlToLines = (html) =>
     .map((l) => l.replace(/\s+/g, ' ').trim())
     .filter(Boolean)
 
-const productLinks = (html) =>
-  [...new Set([...html.matchAll(/https:\/\/www\.reapta\.com\.br\/produtos\/([a-z0-9-]+)\//g)].map((m) => m[1]).filter((s) => s !== "page"))]
+const productLinks = (html) => [
+  ...new Set([...html.matchAll(/https:\/\/www\.reapta\.com\.br\/produtos\/([a-z0-9-]+)\//g)].map((m) => m[1]).filter((s) => s !== 'page')),
+]
 
 /** Separa a descrição livre da loja em seções (Indicação, Medidas, Material...). */
 function structure(lines) {
@@ -142,21 +156,38 @@ function structure(lines) {
   const flags = { sobEncomenda: false, entregaImediata: false, prazoEncomenda: null }
   let current = null
   for (let raw of lines) {
-    if (/^entrega imediata\.?$/i.test(raw)) { flags.entregaImediata = true; continue }
-    if (/por encomenda/i.test(raw)) { flags.sobEncomenda = true; continue }
+    if (/^entrega imediata\.?$/i.test(raw)) {
+      flags.entregaImediata = true
+      continue
+    }
+    if (/por encomenda/i.test(raw)) {
+      flags.sobEncomenda = true
+      continue
+    }
     const prazo = raw.match(/^prazo de (\d+) dias/i)
-    if (prazo) { flags.prazoEncomenda = Number(prazo[1]); continue }
+    if (prazo) {
+      flags.prazoEncomenda = Number(prazo[1])
+      continue
+    }
 
     const heading = SECTION_HEADINGS.find(([, re]) => re.test(raw))
     if (heading) {
       current = heading[0]
       sections[current] ??= []
       // "OBS: Tamanho único ajustável." -> conteúdo na mesma linha
-      const rest = raw.replace(heading[1], '').replace(/^[^:]*:\s*/, '').trim()
+      const rest = raw
+        .replace(heading[1], '')
+        .replace(/^[^:]*:\s*/, '')
+        .trim()
       if (rest && raw.includes(':')) sections[current].push(rest)
       continue
     }
-    const line = cleanText(raw.replace(/^[-•]\s*/, '').replace(/;$/, '').trim())
+    const line = cleanText(
+      raw
+        .replace(/^[-•]\s*/, '')
+        .replace(/;$/, '')
+        .trim(),
+    )
     if (!line || PRESSURE.test(line)) continue
     if (current) sections[current].push(line)
     else intro.push(line)
@@ -168,8 +199,10 @@ function structure(lines) {
     let q = null
     for (const l of sections.faq) {
       if (/^p\s*:/i.test(l)) q = l.replace(/^p\s*:\s*/i, '')
-      else if (/^r\s*:/i.test(l) && q) { faq.push({ pergunta: q, resposta: l.replace(/^r\s*:\s*/i, '') }); q = null }
-      else if (faq.length) faq[faq.length - 1].resposta += ' ' + l
+      else if (/^r\s*:/i.test(l) && q) {
+        faq.push({ pergunta: q, resposta: l.replace(/^r\s*:\s*/i, '') })
+        q = null
+      } else if (faq.length) faq[faq.length - 1].resposta += ' ' + l
     }
     delete sections.faq
   }
@@ -206,7 +239,9 @@ async function parseProduct(slug) {
   }
 
   const head = html.slice(0, cut)
-  let hashes = [...new Set([...head.matchAll(/\/stores\/001\/631\/980\/products\/([a-z0-9-]+?)-(?:1024-1024|640-0)\.webp/g)].map((m) => m[1]))]
+  let hashes = [
+    ...new Set([...head.matchAll(/\/stores\/001\/631\/980\/products\/([a-z0-9-]+?)-(?:1024-1024|640-0)\.webp/g)].map((m) => m[1])),
+  ]
   if (!hashes.length) {
     const og = html.match(/og:image" content="[^"]*\/products\/([a-z0-9-]+?)-\d+-\d+\.webp/)
     if (og) hashes = [og[1]]
@@ -216,7 +251,12 @@ async function parseProduct(slug) {
 }
 
 async function exists(p) {
-  try { await access(p); return true } catch { return false }
+  try {
+    await access(p)
+    return true
+  } catch {
+    return false
+  }
 }
 
 async function main() {
@@ -246,7 +286,10 @@ async function main() {
   for (const slug of [...allSlugs].sort()) {
     try {
       const p = await parseProduct(slug)
-      if (!p) { broken.push(slug); continue }
+      if (!p) {
+        broken.push(slug)
+        continue
+      }
       products.push(p)
     } catch (err) {
       broken.push(slug)

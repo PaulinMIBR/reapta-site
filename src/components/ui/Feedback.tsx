@@ -10,10 +10,7 @@ export function Alert({ tone, title, children, action }: { tone: Tone; title?: s
   const t = tones[tone]
   const Icon = t.icon
   return (
-    <div
-      role={tone === 'error' ? 'alert' : 'status'}
-      className={`flex gap-3 rounded-2xl p-4 text-ink ${t.box}`}
-    >
+    <div role={tone === 'error' ? 'alert' : 'status'} className={`flex gap-3 rounded-2xl p-4 text-ink ${t.box}`}>
       <Icon aria-hidden className={`mt-0.5 size-5 shrink-0 ${t.iconClass}`} />
       <div className="min-w-0 flex-1">
         <span className="sr-only">{t.label}: </span>

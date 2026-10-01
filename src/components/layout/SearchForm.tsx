@@ -22,7 +22,12 @@ export function SearchForm({ id, label = 'Buscar produtos' }: { id: string; labe
   const [active, setActive] = useState(-1)
 
   const suggestions = useMemo(
-    () => (value.trim().length >= 2 ? search(value).slice(0, MAX_SUGGESTIONS).map((r) => r.product) : []),
+    () =>
+      value.trim().length >= 2
+        ? search(value)
+            .slice(0, MAX_SUGGESTIONS)
+            .map((r) => r.product)
+        : [],
     [value],
   )
   const expanded = open && suggestions.length > 0
@@ -110,7 +115,15 @@ export function SearchForm({ id, label = 'Buscar produtos' }: { id: string; labe
             onClick={() => goTo(p.slug)}
             className={`flex cursor-pointer items-center gap-3 rounded-2xl p-2 ${i === active ? 'bg-brand-soft' : 'hover:bg-canvas'}`}
           >
-            <SafeImage src={p.imagens[0]?.src} small={p.imagens[0]?.srcPequena} sizes="48px" alt="" width={48} height={48} className="size-12 shrink-0 rounded-xl bg-canvas object-contain mix-blend-multiply" />
+            <SafeImage
+              src={p.imagens[0]?.src}
+              small={p.imagens[0]?.srcPequena}
+              sizes="48px"
+              alt=""
+              width={48}
+              height={48}
+              className="size-12 shrink-0 rounded-xl bg-canvas object-contain mix-blend-multiply"
+            />
             <span className="min-w-0 flex-1">
               <span className="line-clamp-2 leading-snug font-medium">{p.name}</span>
               <span className="text-sm text-muted">{formatPrice(Math.min(...p.variants.map((v) => v.preco)))}</span>

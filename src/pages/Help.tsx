@@ -31,7 +31,10 @@ export default function Help() {
       <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {policies.map((p) => (
           <li key={p.slug}>
-            <Link to={`/ajuda/${p.slug}`} className="card flex min-h-20 items-center justify-between gap-3 p-4 font-semibold text-ink no-underline hover:border-ink">
+            <Link
+              to={`/ajuda/${p.slug}`}
+              className="card flex min-h-20 items-center justify-between gap-3 p-4 font-semibold text-ink no-underline hover:border-ink"
+            >
               {p.title} <ArrowRight aria-hidden className="size-5 shrink-0" />
             </Link>
           </li>

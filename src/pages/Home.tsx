@@ -46,7 +46,16 @@ function FanCard({ product, i }: { product: Product; i: number }) {
         className="block animate-deal rounded-[28px] bg-white p-2.5 text-ink no-underline shadow-[var(--shadow-lift)] transition-[translate] duration-300 hover:-translate-y-2"
       >
         <span className="block overflow-hidden rounded-[20px] bg-canvas">
-          <SafeImage src={product.imagens[0].src} small={product.imagens[0].srcPequena} sizes="(max-width: 640px) 50vw, 280px" alt="" width={640} height={640} loading="eager" className="aspect-square w-full object-contain p-3 mix-blend-multiply" />
+          <SafeImage
+            src={product.imagens[0].src}
+            small={product.imagens[0].srcPequena}
+            sizes="(max-width: 640px) 50vw, 280px"
+            alt=""
+            width={640}
+            height={640}
+            loading="eager"
+            className="aspect-square w-full object-contain p-3 mix-blend-multiply"
+          />
         </span>
         <span className="flex items-end justify-between gap-2 px-1.5 pt-2.5 pb-1">
           <span className="line-clamp-2 text-xs leading-tight font-semibold sm:text-sm">{product.name}</span>
@@ -100,9 +109,12 @@ function NeedFinder() {
       />
       <div aria-hidden className="pointer-events-none absolute -right-48 -bottom-72 size-[46rem] rounded-full bg-[#ff8a1f]/60" />
 
-      <div className="relative container-page grid items-center gap-10 pt-10 pb-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:gap-12 lg:pt-16 lg:pb-28 xl:gap-16">
+      <div className="container-page relative grid items-center gap-10 pt-10 pb-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:gap-12 lg:pt-16 lg:pb-28 xl:gap-16">
         <div className="min-w-0 animate-rise">
-          <h1 id="hero-titulo" className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-1.5 text-sm font-semibold tracking-normal text-white">
+          <h1
+            id="hero-titulo"
+            className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-1.5 text-sm font-semibold tracking-normal text-white"
+          >
             <HeartHandshake aria-hidden className="size-4 text-brand" /> Reapta · roupas e acessórios adaptados
           </h1>
 
@@ -116,12 +128,15 @@ function NeedFinder() {
           {/* Cartão preto: único fundo com contraste alto sobre o laranja (branco 16:1, laranja 6,3:1).
               Todas as frases ficam empilhadas na mesma célula: a maior define o tamanho do
               cartão, então nada pula quando a frase troca. */}
-          <div aria-hidden className="mt-3 w-full max-w-[38rem] -rotate-1 rounded-[28px] bg-ink px-6 pt-5 pb-6 text-white shadow-[0_24px_40px_-20px_rgb(31_31_31/0.75)] sm:px-8 sm:pt-6 sm:pb-7">
+          <div
+            aria-hidden
+            className="mt-3 w-full max-w-[38rem] -rotate-1 rounded-[28px] bg-ink px-6 pt-5 pb-6 text-white shadow-[0_24px_40px_-20px_rgb(31_31_31/0.75)] sm:px-8 sm:pt-6 sm:pb-7"
+          >
             <div className="grid text-[length:var(--text-hero)] leading-[1.02] font-extrabold tracking-[-0.045em] text-balance">
               {needs.map((n, i) => {
                 const [antes, depois] = capitalize(n.frase).split(n.destaque)
                 return (
-                  <p key={n.id} className={`[grid-area:1/1] self-center ${i === index ? 'animate-swap' : 'invisible'}`}>
+                  <p key={n.id} className={`self-center [grid-area:1/1] ${i === index ? 'animate-swap' : 'invisible'}`}>
                     {antes}
                     <span className="text-brand">{n.destaque}</span>
                     {depois}
@@ -156,7 +171,6 @@ function NeedFinder() {
               <MessageCircleQuestion aria-hidden className="size-5" /> Prefiro descrever
             </button>
           </div>
-
         </div>
 
         <div aria-hidden className="relative mx-auto w-full max-w-[32rem] lg:mr-0">
@@ -182,7 +196,7 @@ const promises = [
 
 function Promises() {
   return (
-    <section aria-label="Por que comprar na Reapta" className="relative z-10 container-page -mt-10">
+    <section aria-label="Por que comprar na Reapta" className="container-page relative z-10 -mt-10">
       <ul className="grid gap-px overflow-hidden rounded-[var(--radius-card)] bg-line shadow-[var(--shadow-lift)] md:grid-cols-3">
         {promises.map(({ icon: Icon, title, text }) => (
           <li key={title} className="flex items-center gap-4 bg-white p-5">
@@ -233,16 +247,24 @@ function Categories() {
                 >
                   <span className="flex items-start justify-between gap-3">
                     <span>
-                      <span className={`block leading-tight font-bold tracking-[-0.02em] ${size === 'big' ? 'text-2xl text-white sm:text-3xl' : 'text-lg sm:text-xl'}`}>{c.name}</span>
+                      <span
+                        className={`block leading-tight font-bold tracking-[-0.02em] ${size === 'big' ? 'text-2xl text-white sm:text-3xl' : 'text-lg sm:text-xl'}`}
+                      >
+                        {c.name}
+                      </span>
                       <span className={`mt-1 block text-sm ${size === 'big' ? 'text-white/75' : 'text-muted'}`}>
                         {plural(productsIn(c.slug).length, 'produto', 'produtos')}
                       </span>
                     </span>
-                    <span className={`grid size-11 shrink-0 place-items-center rounded-full transition group-hover:bg-brand group-hover:text-ink ${size === 'big' ? 'bg-white/15' : 'bg-canvas'}`}>
+                    <span
+                      className={`grid size-11 shrink-0 place-items-center rounded-full transition group-hover:bg-brand group-hover:text-ink ${size === 'big' ? 'bg-white/15' : 'bg-canvas'}`}
+                    >
                       <ArrowRight aria-hidden className="size-5" />
                     </span>
                   </span>
-                  <span className={`mt-4 grid flex-1 items-end gap-2 ${size === 'big' ? 'grid-cols-2' : size === 'wide' ? 'grid-cols-3' : ''}`}>
+                  <span
+                    className={`mt-4 grid flex-1 items-end gap-2 ${size === 'big' ? 'grid-cols-2' : size === 'wide' ? 'grid-cols-3' : ''}`}
+                  >
                     {photos.map((p) => (
                       <span key={p.id} className={size === 'big' ? 'overflow-hidden rounded-2xl bg-white' : ''}>
                         <SafeImage
@@ -291,7 +313,11 @@ function FeaturedRail() {
           </button>
         </div>
       </div>
-      <ul ref={rail} className="container-page mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto pt-2 pb-4" aria-label="Produtos em destaque (role para o lado)">
+      <ul
+        ref={rail}
+        className="container-page mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto pt-2 pb-4"
+        aria-label="Produtos em destaque (role para o lado)"
+      >
         {featured.map((p) => (
           <li key={p.id} className="w-[min(16rem,70vw)] shrink-0 snap-start">
             <ProductCard product={p} />
@@ -307,7 +333,10 @@ function FeaturedRail() {
 /** Fita métrica desenhada em CSS: marca de 1 cm a cada 48px, meio centímetro e milímetros. */
 function TapeMeasure() {
   return (
-    <div aria-hidden className="relative -mx-8 h-20 -rotate-2 overflow-hidden border-y-2 border-ink bg-[#fff3c4] shadow-[0_16px_28px_-16px_rgb(31_31_31/0.6)]">
+    <div
+      aria-hidden
+      className="relative -mx-8 h-20 -rotate-2 overflow-hidden border-y-2 border-ink bg-[#fff3c4] shadow-[0_16px_28px_-16px_rgb(31_31_31/0.6)]"
+    >
       <div
         className="absolute inset-0"
         style={{
@@ -336,8 +365,8 @@ function SizeBand() {
             Medir antes evita trocar depois.
           </h2>
           <p className="mt-4 max-w-xl text-lg font-medium">
-            Tamanho errado é o motivo mais comum de troca. Toda página de produto tem a tabela de medidas. Ficou entre dois tamanhos?
-            Mande a medida e a equipe indica o certo.
+            Tamanho errado é o motivo mais comum de troca. Toda página de produto tem a tabela de medidas. Ficou entre dois tamanhos? Mande
+            a medida e a equipe indica o certo.
           </p>
         </div>
         <div className="flex flex-wrap gap-3 lg:justify-end">
@@ -378,8 +407,8 @@ function Story() {
             O mundo seria melhor se a inclusão não fosse um pedido, mas algo tão presente quanto o ar que respiramos.
           </p>
           <p className="mt-6 max-w-2xl text-lg text-white/80">
-            A Reapta nasceu da rotina de {company.fundadora}, técnica em enfermagem e cuidadora de idosos, para transformar os
-            desafios do cuidado em produtos de conforto e segurança.
+            A Reapta nasceu da rotina de {company.fundadora}, técnica em enfermagem e cuidadora de idosos, para transformar os desafios do
+            cuidado em produtos de conforto e segurança.
           </p>
           <Link to="/quem-somos" className="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-brand">
             Conheça a história <ArrowRight aria-hidden className="size-4" />
@@ -426,7 +455,15 @@ function AssistantProof() {
               <ul className="mt-3 space-y-2">
                 {answer.products?.slice(0, 2).map((p) => (
                   <li key={p.id} className="flex items-center gap-3 rounded-2xl bg-canvas p-2">
-                    <SafeImage src={p.imagens[0]?.src} small={p.imagens[0]?.srcPequena} sizes="56px" alt="" width={56} height={56} className="size-14 rounded-xl object-contain mix-blend-multiply" />
+                    <SafeImage
+                      src={p.imagens[0]?.src}
+                      small={p.imagens[0]?.srcPequena}
+                      sizes="56px"
+                      alt=""
+                      width={56}
+                      height={56}
+                      className="size-14 rounded-xl object-contain mix-blend-multiply"
+                    />
                     <span className="min-w-0 text-sm">
                       <span className="line-clamp-1 font-semibold">{p.name}</span>
                       <span className="text-muted">{formatPrice(minPrice(p))}</span>

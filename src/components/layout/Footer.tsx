@@ -23,10 +23,26 @@ export function Footer() {
             Institucional
           </h2>
           <ul className="mt-3">
-            <li><Link className={linkClass} to="/quem-somos">Quem somos</Link></li>
-            <li><Link className={linkClass} to="/produtos">Todos os produtos</Link></li>
-            <li><Link className={linkClass} to="/comparar">Comparar produtos</Link></li>
-            <li><Link className={linkClass} to="/conta">Minha conta</Link></li>
+            <li>
+              <Link className={linkClass} to="/quem-somos">
+                Quem somos
+              </Link>
+            </li>
+            <li>
+              <Link className={linkClass} to="/produtos">
+                Todos os produtos
+              </Link>
+            </li>
+            <li>
+              <Link className={linkClass} to="/comparar">
+                Comparar produtos
+              </Link>
+            </li>
+            <li>
+              <Link className={linkClass} to="/conta">
+                Minha conta
+              </Link>
+            </li>
           </ul>
         </nav>
 
@@ -35,12 +51,36 @@ export function Footer() {
             Ajuda
           </h2>
           <ul className="mt-3">
-            <li><Link className={linkClass} to="/ajuda">Perguntas frequentes</Link></li>
-            <li><Link className={linkClass} to="/ajuda/como-comprar">Como comprar</Link></li>
-            <li><Link className={linkClass} to="/ajuda/como-medir">Como medir</Link></li>
-            <li><Link className={linkClass} to="/ajuda/glossario">Glossário</Link></li>
-            <li><Link className={linkClass} to="/ajuda/trocas-e-devolucoes">Trocas e devoluções</Link></li>
-            <li><Link className={linkClass} to="/ajuda/politica-de-venda">Política de venda</Link></li>
+            <li>
+              <Link className={linkClass} to="/ajuda">
+                Perguntas frequentes
+              </Link>
+            </li>
+            <li>
+              <Link className={linkClass} to="/ajuda/como-comprar">
+                Como comprar
+              </Link>
+            </li>
+            <li>
+              <Link className={linkClass} to="/ajuda/como-medir">
+                Como medir
+              </Link>
+            </li>
+            <li>
+              <Link className={linkClass} to="/ajuda/glossario">
+                Glossário
+              </Link>
+            </li>
+            <li>
+              <Link className={linkClass} to="/ajuda/trocas-e-devolucoes">
+                Trocas e devoluções
+              </Link>
+            </li>
+            <li>
+              <Link className={linkClass} to="/ajuda/politica-de-venda">
+                Política de venda
+              </Link>
+            </li>
           </ul>
         </nav>
 
@@ -49,11 +89,20 @@ export function Footer() {
           <ul className="mt-3">
             <li>
               <a className={linkClass} href={whatsappLink()} target="_blank" rel="noopener noreferrer">
-                WhatsApp {company.whatsappLabel}<span className="sr-only"> (abre em nova aba)</span>
+                WhatsApp {company.whatsappLabel}
+                <span className="sr-only"> (abre em nova aba)</span>
               </a>
             </li>
-            <li><a className={linkClass} href={company.telefoneHref}>Telefone {company.telefone}</a></li>
-            <li><a className={`${linkClass} break-all`} href={`mailto:${company.email}`}>{company.email}</a></li>
+            <li>
+              <a className={linkClass} href={company.telefoneHref}>
+                Telefone {company.telefone}
+              </a>
+            </li>
+            <li>
+              <a className={`${linkClass} break-all`} href={`mailto:${company.email}`}>
+                {company.email}
+              </a>
+            </li>
             <li>
               <a className={linkClass} href={company.instagram} target="_blank" rel="noopener noreferrer">
                 Instagram @reaptainclusiva<span className="sr-only"> (abre em nova aba)</span>

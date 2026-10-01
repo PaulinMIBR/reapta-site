@@ -40,7 +40,12 @@ export default function Cart() {
   if (!lines.length) {
     return (
       <div className="container-page py-12">
-        <EmptyState icon={ShoppingBag} level={1} title="Seu carrinho está vazio" actions={<ButtonLink to="/produtos">Ver produtos</ButtonLink>}>
+        <EmptyState
+          icon={ShoppingBag}
+          level={1}
+          title="Seu carrinho está vazio"
+          actions={<ButtonLink to="/produtos">Ver produtos</ButtonLink>}
+        >
           Escolha um produto e toque em “Adicionar ao carrinho”.
         </EmptyState>
       </div>
@@ -61,14 +66,26 @@ export default function Cart() {
             const key = { productId: item.productId, variantId: item.variantId }
             return (
               <li key={item.productId + item.variantId} className="card flex gap-4 p-4">
-                <SafeImage src={product.imagens[0]?.src} small={product.imagens[0]?.srcPequena} sizes="128px" alt="" width={112} height={112} className="size-24 shrink-0 rounded-[var(--radius-control)] bg-surface object-contain p-1 sm:size-28" />
+                <SafeImage
+                  src={product.imagens[0]?.src}
+                  small={product.imagens[0]?.srcPequena}
+                  sizes="128px"
+                  alt=""
+                  width={112}
+                  height={112}
+                  className="size-24 shrink-0 rounded-[var(--radius-control)] bg-surface object-contain p-1 sm:size-28"
+                />
                 <div className="flex min-w-0 flex-1 flex-col gap-2">
                   <Link to={`/produto/${product.slug}`} className="font-semibold text-ink">
                     {product.name}
                   </Link>
                   {variant.opcoes.length > 0 && <p className="text-sm text-muted">{variant.opcoes.join(' · ')}</p>}
                   <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
-                    <div role="group" aria-label={`Quantidade de ${product.name}`} className="flex items-center rounded-[var(--radius-control)] border border-line-strong">
+                    <div
+                      role="group"
+                      aria-label={`Quantidade de ${product.name}`}
+                      className="flex items-center rounded-[var(--radius-control)] border border-line-strong"
+                    >
                       <button
                         type="button"
                         onClick={() => dispatch({ type: 'set', ...key, quantidade: item.quantidade - 1 })}

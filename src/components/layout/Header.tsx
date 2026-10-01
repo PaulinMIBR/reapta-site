@@ -37,12 +37,7 @@ function TopBar() {
           </span>
         </p>
         <div className="flex items-center gap-1">
-          <a
-            href={whatsappLink()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`${btn} mr-2 no-underline max-lg:hidden`}
-          >
+          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={`${btn} mr-2 no-underline max-lg:hidden`}>
             <Headset aria-hidden className="size-4 text-brand" /> Atendimento {company.whatsappLabel}
             <span className="sr-only"> pelo WhatsApp (abre em nova aba)</span>
           </a>
@@ -105,7 +100,11 @@ function MobileMenu() {
       >
         <div className="flex items-center justify-between bg-brand p-4">
           <p className="text-xl font-bold">Menu</p>
-          <button type="button" onClick={() => ref.current?.close()} className="grid size-12 place-items-center rounded-full hover:bg-black/10">
+          <button
+            type="button"
+            onClick={() => ref.current?.close()}
+            className="grid size-12 place-items-center rounded-full hover:bg-black/10"
+          >
             <X aria-hidden className="size-6" />
             <span className="sr-only">Fechar menu</span>
           </button>
@@ -124,7 +123,10 @@ function MobileMenu() {
               </li>
             ))}
             <li>
-              <NavLink to="/conta" className="flex min-h-14 items-center rounded-2xl px-4 text-xl font-bold text-ink no-underline hover:bg-canvas">
+              <NavLink
+                to="/conta"
+                className="flex min-h-14 items-center rounded-2xl px-4 text-xl font-bold text-ink no-underline hover:bg-canvas"
+              >
                 Minha conta
               </NavLink>
             </li>
@@ -133,7 +135,10 @@ function MobileMenu() {
           <ul>
             {categories.map((c) => (
               <li key={c.slug}>
-                <Link to={`/categoria/${c.slug}`} className="flex min-h-12 items-center rounded-xl px-4 text-ink no-underline hover:bg-canvas">
+                <Link
+                  to={`/categoria/${c.slug}`}
+                  className="flex min-h-12 items-center rounded-xl px-4 text-ink no-underline hover:bg-canvas"
+                >
                   {c.name}
                 </Link>
               </li>
@@ -150,7 +155,8 @@ export function Header() {
   const { pathname, search } = useLocation()
   // key muda a cada página: o campo de busca reinicia com o termo da URL
   const searchKey = pathname + search
-  const icon = 'relative grid size-12 place-items-center rounded-full text-ink no-underline transition hover:bg-canvas aria-[current=page]:bg-brand-soft'
+  const icon =
+    'relative grid size-12 place-items-center rounded-full text-ink no-underline transition hover:bg-canvas aria-[current=page]:bg-brand-soft'
 
   return (
     <header className="sticky top-0 z-40 bg-white shadow-[0_1px_0_var(--color-line)]">
@@ -185,10 +191,17 @@ export function Header() {
           <NavLink to="/conta" className={`${icon} hidden lg:grid`} aria-label="Minha conta">
             <User aria-hidden className="size-6" />
           </NavLink>
-          <NavLink to="/carrinho" className={icon} aria-label={count ? `Meu carrinho, ${count} ${count === 1 ? 'item' : 'itens'}` : 'Meu carrinho'}>
+          <NavLink
+            to="/carrinho"
+            className={icon}
+            aria-label={count ? `Meu carrinho, ${count} ${count === 1 ? 'item' : 'itens'}` : 'Meu carrinho'}
+          >
             <ShoppingBag aria-hidden className="size-6" />
             {count > 0 && (
-              <span aria-hidden className="absolute -top-0.5 -right-0.5 grid min-w-6 place-items-center rounded-full border-2 border-white bg-brand px-1 text-xs font-bold text-ink">
+              <span
+                aria-hidden
+                className="absolute -top-0.5 -right-0.5 grid min-w-6 place-items-center rounded-full border-2 border-white bg-brand px-1 text-xs font-bold text-ink"
+              >
                 {count}
               </span>
             )}

@@ -25,14 +25,20 @@ function SectionBody({ lines, table }: { lines: string[]; table?: { caption: str
           <caption className="sr-only">{table.caption}</caption>
           <thead>
             <tr className="border-b-2 border-ink">
-              <th scope="col" className="py-2 pr-4 font-semibold">{table.head[0]}</th>
-              <th scope="col" className="py-2 font-semibold">{table.head[1]}</th>
+              <th scope="col" className="py-2 pr-4 font-semibold">
+                {table.head[0]}
+              </th>
+              <th scope="col" className="py-2 font-semibold">
+                {table.head[1]}
+              </th>
             </tr>
           </thead>
           <tbody>
             {pairs.map((m, i) => (
               <tr key={i} className="border-b border-line">
-                <th scope="row" className="py-3 pr-4 font-semibold">{m![1].trim()}</th>
+                <th scope="row" className="py-3 pr-4 font-semibold">
+                  {m![1].trim()}
+                </th>
                 <td className="py-3">{m![2].replace(/\.$/, '')}</td>
               </tr>
             ))}
@@ -71,7 +77,13 @@ export function ProductInfo({ product }: { product: Product }) {
           <section
             key={k}
             aria-labelledby={`sec-${k}`}
-            className={k === 'indicacao' ? 'rounded-[var(--radius-card)] bg-brand-soft p-6' : k === 'tamanhos' || k === 'medidas' ? 'rounded-[var(--radius-card)] bg-canvas p-6' : ''}
+            className={
+              k === 'indicacao'
+                ? 'rounded-[var(--radius-card)] bg-brand-soft p-6'
+                : k === 'tamanhos' || k === 'medidas'
+                  ? 'rounded-[var(--radius-card)] bg-canvas p-6'
+                  : ''
+            }
           >
             <h3 id={`sec-${k}`} className="mb-3 text-xl font-bold">
               {LABELS[k]}
@@ -96,9 +108,7 @@ export function ProductInfo({ product }: { product: Product }) {
       {missing.length > 0 && (
         <p className="flex gap-2 rounded-[var(--radius-card)] border-2 border-dashed border-line p-5 text-muted">
           <Info aria-hidden className="mt-0.5 size-5 shrink-0" />
-          <span>
-            A Reapta ainda não publicou {missing.join(' e ')} deste produto. Pergunte à equipe antes de comprar.
-          </span>
+          <span>A Reapta ainda não publicou {missing.join(' e ')} deste produto. Pergunte à equipe antes de comprar.</span>
         </p>
       )}
     </div>

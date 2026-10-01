@@ -47,9 +47,14 @@ export default function Checkout() {
   if (done) {
     return (
       <div className="container-page py-12">
-        <EmptyState icon={CheckCircle2} level={1} title="Pedido recebido!" actions={<ButtonLink to="/produtos">Continuar navegando</ButtonLink>}>
-          Esta é uma demonstração: nenhum pagamento foi feito. Na loja real, você receberia a confirmação por e-mail e
-          poderia acompanhar o pedido.
+        <EmptyState
+          icon={CheckCircle2}
+          level={1}
+          title="Pedido recebido!"
+          actions={<ButtonLink to="/produtos">Continuar navegando</ButtonLink>}
+        >
+          Esta é uma demonstração: nenhum pagamento foi feito. Na loja real, você receberia a confirmação por e-mail e poderia acompanhar o
+          pedido.
         </EmptyState>
       </div>
     )
@@ -58,7 +63,12 @@ export default function Checkout() {
   if (!lines.length) {
     return (
       <div className="container-page py-12">
-        <EmptyState icon={ShoppingBag} level={1} title="Não há itens para finalizar" actions={<ButtonLink to="/produtos">Ver produtos</ButtonLink>} />
+        <EmptyState
+          icon={ShoppingBag}
+          level={1}
+          title="Não há itens para finalizar"
+          actions={<ButtonLink to="/produtos">Ver produtos</ButtonLink>}
+        />
       </div>
     )
   }
@@ -101,7 +111,14 @@ export default function Checkout() {
             <legend className="px-1 text-xl font-semibold">1. Seus dados</legend>
             <TextField name="nome" label="Nome completo" autoComplete="name" error={errors.nome} />
             <div className="grid gap-4 sm:grid-cols-2">
-              <TextField name="email" type="email" label="E-mail" autoComplete="email" hint="Para enviar a confirmação." error={errors.email} />
+              <TextField
+                name="email"
+                type="email"
+                label="E-mail"
+                autoComplete="email"
+                hint="Para enviar a confirmação."
+                error={errors.email}
+              />
               <TextField name="telefone" type="tel" label="Telefone (WhatsApp)" autoComplete="tel" error={errors.telefone} />
             </div>
           </fieldset>
@@ -109,7 +126,15 @@ export default function Checkout() {
           <fieldset className="card space-y-4 p-5">
             <legend className="px-1 text-xl font-semibold">2. Entrega</legend>
             <div className="grid gap-4 sm:grid-cols-[12rem_1fr]">
-              <TextField name="cep" label="CEP" inputMode="numeric" autoComplete="postal-code" value={cep} onChange={(e) => setCep(formatCep(e.target.value))} error={errors.cep} />
+              <TextField
+                name="cep"
+                label="CEP"
+                inputMode="numeric"
+                autoComplete="postal-code"
+                value={cep}
+                onChange={(e) => setCep(formatCep(e.target.value))}
+                error={errors.cep}
+              />
               <TextField name="rua" label="Rua / avenida" autoComplete="address-line1" optional />
             </div>
             <div className="grid gap-4 sm:grid-cols-[8rem_1fr]">
