@@ -1,11 +1,18 @@
 import type { Category, Product, Variant } from '../types'
 import raw from './catalog.json'
+import { altPrincipal, revisados } from './alt-text'
 
 /**
  * Catálogo gerado por `npm run sync:catalog` a partir de reapta.com.br.
  * Não edite catalog.json à mão: ajuste o script ou crie overrides aqui.
  */
-export const products = raw.produtos as Product[]
+/** Foto principal recebe o texto alternativo descritivo de alt-text.ts. */
+export const products = (raw.produtos as Product[]).map((p) => {
+  const alt = altPrincipal[p.slug]
+  if (!alt || !p.imagens.length) return p
+  const [first, ...rest] = p.imagens
+  return { ...p, imagens: [{ ...first, alt, revisado: revisados.has(p.slug) }, ...rest] }
+})
 export const categories = raw.categorias as Category[]
 export const catalogSyncedAt = raw.sincronizadoEm
 
