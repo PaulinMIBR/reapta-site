@@ -20,7 +20,7 @@ import { categories, featured, minPrice, products, productsIn } from '../data/ca
 import { commerce, company } from '../data/company'
 import { needs } from '../data/needs'
 import { reply } from '../lib/assistant'
-import { formatPrice, plural } from '../lib/format'
+import { asset, formatPrice, plural } from '../lib/format'
 import { useTitle } from '../lib/useTitle'
 import { whatsappLink } from '../lib/whatsapp'
 import type { Product } from '../types'
@@ -29,9 +29,9 @@ import type { Product } from '../types'
 
 /** Posição de cada carta do leque: duas atrás inclinadas, uma na frente. */
 const FAN = [
-  { tilt: '-2deg', pos: 'left-1/2 top-0 z-20 w-[54%] -translate-x-1/2', delay: '40ms' },
-  { tilt: '-10deg', pos: 'left-0 top-12 z-10 w-[44%]', delay: '140ms' },
-  { tilt: '8deg', pos: 'right-0 top-16 z-10 w-[44%]', delay: '220ms' },
+  { tilt: '-2deg', pos: 'left-1/2 top-2 z-20 w-[52%] -translate-x-1/2', delay: '40ms' },
+  { tilt: '-8deg', pos: 'left-0 top-16 z-10 w-[40%]', delay: '140ms' },
+  { tilt: '8deg', pos: 'right-0 top-20 z-10 w-[40%]', delay: '220ms' },
 ]
 
 function FanCard({ product, i }: { product: Product; i: number }) {
@@ -91,11 +91,16 @@ function NeedFinder() {
       onFocus={() => setFocused(true)}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setFocused(false)}
     >
-      {/* círculos de fundo: profundidade sem competir com o conteúdo */}
-      <div aria-hidden className="pointer-events-none absolute -right-48 -bottom-72 size-[46rem] rounded-full bg-[#ff8a1f]" />
-      <div aria-hidden className="pointer-events-none absolute top-24 right-[8%] size-56 rounded-full bg-[#ff9a40]" />
+      {/* Foto real de cuidado em 15%: textura sem roubar contraste (texto preto continua acima de 4,5:1). */}
+      <img
+        src={asset('brand/hero-cuidado.webp')}
+        alt=""
+        aria-hidden
+        className="pointer-events-none absolute inset-0 size-full object-cover opacity-15 mix-blend-multiply blur-[2px] grayscale"
+      />
+      <div aria-hidden className="pointer-events-none absolute -right-48 -bottom-72 size-[46rem] rounded-full bg-[#ff8a1f]/60" />
 
-      <div className="relative container-page grid items-center gap-8 pt-10 pb-20 lg:grid-cols-[1.15fr_1fr] lg:gap-6 lg:pt-16 lg:pb-28">
+      <div className="relative container-page grid items-center gap-10 pt-10 pb-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:gap-12 lg:pt-16 lg:pb-28 xl:gap-16">
         <div className="min-w-0 animate-rise">
           <h1 id="hero-titulo" className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-1.5 text-sm font-semibold tracking-normal text-white">
             <HeartHandshake aria-hidden className="size-4 text-brand" /> Reapta · roupas e acessórios adaptados
@@ -111,7 +116,7 @@ function NeedFinder() {
           {/* Cartão preto: único fundo com contraste alto sobre o laranja (branco 16:1, laranja 6,3:1).
               Todas as frases ficam empilhadas na mesma célula: a maior define o tamanho do
               cartão, então nada pula quando a frase troca. */}
-          <div aria-hidden className="mt-3 w-fit max-w-full -rotate-1 rounded-[28px] bg-ink px-6 pt-5 pb-6 text-white shadow-[0_24px_40px_-20px_rgb(31_31_31/0.75)] sm:px-8 sm:pt-6 sm:pb-7">
+          <div aria-hidden className="mt-3 w-full max-w-[38rem] -rotate-1 rounded-[28px] bg-ink px-6 pt-5 pb-6 text-white shadow-[0_24px_40px_-20px_rgb(31_31_31/0.75)] sm:px-8 sm:pt-6 sm:pb-7">
             <div className="grid text-[length:var(--text-hero)] leading-[1.02] font-extrabold tracking-[-0.045em] text-balance">
               {needs.map((n, i) => {
                 const [antes, depois] = capitalize(n.frase).split(n.destaque)
@@ -154,9 +159,9 @@ function NeedFinder() {
 
         </div>
 
-        <div aria-hidden className="relative mx-auto w-full max-w-[34rem]">
+        <div aria-hidden className="relative mx-auto w-full max-w-[32rem] lg:mr-0">
           {/* key: cada troca de frase "redistribui" as cartas e a animação roda de novo */}
-          <ul key={need.id} className="relative h-[17rem] sm:h-[26rem] lg:h-[30rem]">
+          <ul key={need.id} className="relative h-[18rem] sm:h-[24rem] lg:h-[26rem]">
             {fan.map((p, i) => (
               <FanCard key={p.id} product={p} i={i} />
             ))}
