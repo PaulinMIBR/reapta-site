@@ -109,12 +109,39 @@
 :root[data-fonte='maior'] {
   font-size: 125%;
 }
+/*
+ * Alto contraste: preto puro sobre branco (21:1), bordas pretas grossas no lugar
+ * de sombras e áreas laranja viram brancas. O laranja fica só como detalhe.
+ */
 :root[data-contraste='alto'] {
-  --color-muted: #1f1f1f;
-  --color-line: #5f6368;
-  --color-line-strong: #1f1f1f;
-  --color-brand-ink: #7a3500;
+  --color-ink: #000000;
+  --color-muted: #000000;
+  --color-line: #000000;
+  --color-line-strong: #000000;
+  --color-brand: #ffffff;
+  --color-brand-soft: #ffffff;
+  --color-brand-ink: #000000;
+  --color-canvas: #ffffff;
   --color-surface: #ffffff;
+  --color-success-soft: #ffffff;
+  --color-danger-soft: #ffffff;
+  --color-warning-soft: #ffffff;
+  --shadow-card: 0 0 0 2px #000000;
+  --shadow-lift: 0 0 0 3px #000000;
+}
+:root[data-contraste='alto'] .hero-fundo {
+  display: none;
+}
+:root[data-contraste='alto'] :focus-visible {
+  outline-width: 4px;
+}
+/* Branco sobre branco perde o limite: cartões e botões claros ganham contorno preto. */
+:root[data-contraste='alto'] [class*='radius-card'],
+:root[data-contraste='alto'] [class*='rounded-[28px]'],
+:root[data-contraste='alto'] [class*='rounded-[32px]'],
+:root[data-contraste='alto'] a[class*='bg-white'],
+:root[data-contraste='alto'] button[class*='bg-white'] {
+  box-shadow: 0 0 0 2px #000000;
 }
 
 /*

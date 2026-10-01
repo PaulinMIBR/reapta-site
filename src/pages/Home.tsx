@@ -28,15 +28,23 @@ import type { Product } from '../types'
 
 /* ---------------- Hero: "Procuro algo para ___" ---------------- */
 
-/** Posição de cada carta do leque: duas atrás inclinadas, uma na frente. */
-const FAN = [
-  { tilt: '-2deg', pos: 'left-1/2 top-2 z-20 w-[52%] -translate-x-1/2', delay: '40ms' },
-  { tilt: '-8deg', pos: 'left-0 top-16 z-10 w-[40%]', delay: '140ms' },
-  { tilt: '8deg', pos: 'right-0 top-20 z-10 w-[40%]', delay: '220ms' },
-]
+type Slot = { tilt: string; pos: string; delay: string }
 
-function FanCard({ product, i }: { product: Product; i: number }) {
-  const f = FAN[i]
+/** Posição das cartas conforme a quantidade de produtos da situação (algumas categorias têm só 2). */
+const FAN: Record<number, Slot[]> = {
+  3: [
+    { tilt: '-2deg', pos: 'left-1/2 top-2 z-20 w-[52%] -translate-x-1/2', delay: '40ms' },
+    { tilt: '-8deg', pos: 'left-0 top-16 z-10 w-[40%]', delay: '140ms' },
+    { tilt: '8deg', pos: 'right-0 top-20 z-10 w-[40%]', delay: '220ms' },
+  ],
+  2: [
+    { tilt: '-5deg', pos: 'left-[4%] top-8 z-10 w-[48%]', delay: '40ms' },
+    { tilt: '5deg', pos: 'right-[4%] top-4 z-20 w-[48%]', delay: '140ms' },
+  ],
+  1: [{ tilt: '-2deg', pos: 'left-1/2 top-2 z-20 w-[56%] -translate-x-1/2', delay: '40ms' }],
+}
+
+function FanCard({ product, slot: f }: { product: Product; slot: Slot }) {
   return (
     <li className={`absolute ${f.pos}`}>
       <Link
@@ -181,7 +189,7 @@ function NeedFinder() {
           {/* key: cada troca de frase "redistribui" as cartas e a animação roda de novo */}
           <ul key={need.id} className="relative h-[18rem] sm:h-[24rem] lg:h-[26rem]">
             {fan.map((p, i) => (
-              <FanCard key={p.id} product={p} i={i} />
+              <FanCard key={p.id} product={p} slot={FAN[fan.length][i]} />
             ))}
           </ul>
         </div>
