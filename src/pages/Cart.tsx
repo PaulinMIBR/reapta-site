@@ -61,7 +61,7 @@ export default function Cart() {
             const key = { productId: item.productId, variantId: item.variantId }
             return (
               <li key={item.productId + item.variantId} className="card flex gap-4 p-4">
-                <SafeImage src={product.imagens[0]?.src} alt="" width={112} height={112} className="size-24 shrink-0 rounded-[var(--radius-control)] bg-surface object-contain p-1 sm:size-28" />
+                <SafeImage src={product.imagens[0]?.src} small={product.imagens[0]?.srcPequena} sizes="128px" alt="" width={112} height={112} className="size-24 shrink-0 rounded-[var(--radius-control)] bg-surface object-contain p-1 sm:size-28" />
                 <div className="flex min-w-0 flex-1 flex-col gap-2">
                   <Link to={`/produto/${product.slug}`} className="font-semibold text-ink">
                     {product.name}

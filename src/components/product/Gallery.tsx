@@ -31,7 +31,7 @@ export function Gallery({ images, name }: { images: ProductImage[]; name: string
                 aria-label={`Ver foto ${i + 1} de ${images.length}`}
                 className={`block w-full overflow-hidden rounded-2xl border-2 bg-canvas transition ${i === index ? 'border-ink' : 'border-transparent hover:border-line-strong'}`}
               >
-                <SafeImage src={img.src} alt="" width={120} height={120} className="aspect-square w-full object-contain p-1 mix-blend-multiply" />
+                <SafeImage src={img.src} small={img.srcPequena} sizes="96px" alt="" width={120} height={120} className="aspect-square w-full object-contain p-1 mix-blend-multiply" />
               </button>
             </li>
           ))}

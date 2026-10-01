@@ -46,7 +46,7 @@ function FanCard({ product, i }: { product: Product; i: number }) {
         className="block animate-deal rounded-[28px] bg-white p-2.5 text-ink no-underline shadow-[var(--shadow-lift)] transition-[translate] duration-300 hover:-translate-y-2"
       >
         <span className="block overflow-hidden rounded-[20px] bg-canvas">
-          <SafeImage src={product.imagens[0].src} alt="" width={640} height={640} loading="eager" className="aspect-square w-full object-contain p-3 mix-blend-multiply" />
+          <SafeImage src={product.imagens[0].src} small={product.imagens[0].srcPequena} sizes="(max-width: 640px) 50vw, 280px" alt="" width={640} height={640} loading="eager" className="aspect-square w-full object-contain p-3 mix-blend-multiply" />
         </span>
         <span className="flex items-end justify-between gap-2 px-1.5 pt-2.5 pb-1">
           <span className="line-clamp-2 text-xs leading-tight font-semibold sm:text-sm">{product.name}</span>
@@ -121,7 +121,7 @@ function NeedFinder() {
               {needs.map((n, i) => {
                 const [antes, depois] = capitalize(n.frase).split(n.destaque)
                 return (
-                  <p key={n.id} className={`[grid-area:1/1] self-start ${i === index ? 'animate-swap' : 'invisible'}`}>
+                  <p key={n.id} className={`[grid-area:1/1] self-center ${i === index ? 'animate-swap' : 'invisible'}`}>
                     {antes}
                     <span className="text-brand">{n.destaque}</span>
                     {depois}
@@ -247,6 +247,7 @@ function Categories() {
                       <span key={p.id} className={size === 'big' ? 'overflow-hidden rounded-2xl bg-white' : ''}>
                         <SafeImage
                           src={p.imagens[0].src}
+                          small={p.imagens[0].srcPequena}
                           alt=""
                           width={320}
                           height={320}
@@ -425,7 +426,7 @@ function AssistantProof() {
               <ul className="mt-3 space-y-2">
                 {answer.products?.slice(0, 2).map((p) => (
                   <li key={p.id} className="flex items-center gap-3 rounded-2xl bg-canvas p-2">
-                    <SafeImage src={p.imagens[0]?.src} alt="" width={56} height={56} className="size-14 rounded-xl object-contain mix-blend-multiply" />
+                    <SafeImage src={p.imagens[0]?.src} small={p.imagens[0]?.srcPequena} sizes="56px" alt="" width={56} height={56} className="size-14 rounded-xl object-contain mix-blend-multiply" />
                     <span className="min-w-0 text-sm">
                       <span className="line-clamp-1 font-semibold">{p.name}</span>
                       <span className="text-muted">{formatPrice(minPrice(p))}</span>

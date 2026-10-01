@@ -2,6 +2,8 @@ export type SectionKey = 'caracteristicas' | 'indicacao' | 'material' | 'medidas
 
 export interface ProductImage {
   src: string
+  /** versão de 320px para telas pequenas (srcset) */
+  srcPequena?: string
   alt: string
   /** true quando a equipe de acessibilidade revisou o texto alternativo */
   revisado: boolean

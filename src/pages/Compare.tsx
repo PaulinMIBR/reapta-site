@@ -54,7 +54,7 @@ export default function Compare() {
                 <td className="w-40 bg-surface" />
                 {list.map((p) => (
                   <th key={p.id} scope="col" className="min-w-52 border-l border-line p-4 align-top font-normal">
-                    <SafeImage src={p.imagens[0]?.src} alt="" width={160} height={160} className="mx-auto aspect-square w-32 object-contain" />
+                    <SafeImage src={p.imagens[0]?.src} small={p.imagens[0]?.srcPequena} sizes="128px" alt="" width={160} height={160} className="mx-auto aspect-square w-32 object-contain" />
                     <Link to={`/produto/${p.slug}`} className="mt-3 block font-semibold text-ink">
                       {p.name}
                     </Link>

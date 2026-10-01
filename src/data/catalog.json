@@ -1,6 +1,6 @@
 {
   "fonte": "https://www.reapta.com.br",
-  "sincronizadoEm": "2026-10-01T03:48:23.966Z",
+  "sincronizadoEm": "2026-10-01T04:46:25.512Z",
   "categorias": [
     {
       "slug": "bolsas-inclusivas",
@@ -93,11 +93,13 @@
       "imagens": [
         {
           "src": "images/produtos/babador-protecao-da-roupa-para-alimentacaoimpermeravel-1.webp",
+          "srcPequena": "images/produtos/babador-protecao-da-roupa-para-alimentacaoimpermeravel-1-320.webp",
           "alt": "Avental branco com bolso impermeável — foto 1",
           "revisado": false
         },
         {
           "src": "images/produtos/babador-protecao-da-roupa-para-alimentacaoimpermeravel-2.webp",
+          "srcPequena": "images/produtos/babador-protecao-da-roupa-para-alimentacaoimpermeravel-2-320.webp",
           "alt": "Avental branco com bolso impermeável — foto 2",
           "revisado": false
         }
@@ -145,11 +147,13 @@
       "imagens": [
         {
           "src": "images/produtos/avental-protetor-imperveavel-beanco-1.webp",
+          "srcPequena": "images/produtos/avental-protetor-imperveavel-beanco-1-320.webp",
           "alt": "Avental branco impermeável — foto 1",
           "revisado": false
         },
         {
           "src": "images/produtos/avental-protetor-imperveavel-beanco-2.webp",
+          "srcPequena": "images/produtos/avental-protetor-imperveavel-beanco-2-320.webp",
           "alt": "Avental branco impermeável — foto 2",
           "revisado": false
         }
@@ -197,16 +201,19 @@
       "imagens": [
         {
           "src": "images/produtos/avental-protetor-imperveavel-1.webp",
+          "srcPequena": "images/produtos/avental-protetor-imperveavel-1-320.webp",
           "alt": "Avental estampado impermeável — foto 1",
           "revisado": false
         },
         {
           "src": "images/produtos/avental-protetor-imperveavel-2.webp",
+          "srcPequena": "images/produtos/avental-protetor-imperveavel-2-320.webp",
           "alt": "Avental estampado impermeável — foto 2",
           "revisado": false
         },
         {
           "src": "images/produtos/avental-protetor-imperveavel-3.webp",
+          "srcPequena": "images/produtos/avental-protetor-imperveavel-3-320.webp",
           "alt": "Avental estampado impermeável — foto 3",
           "revisado": false
         }
@@ -220,7 +227,7 @@
       "intro": [
         "Bolsa para cadeira de rodas com presilhas ajustáveis.",
         "Essa bolsa é especialmente desenhada para cadeiras de rodas. Tem um aspecto bonito, atual e uma grande capacidade, o que vai facilitar a sua vida.",
-        "Não precisa mais se preocupar em como irá carregar o seu celular, garrafinha de água e seus obejtos costumeiros, a Reapta trouxe uma solução prática, moderna e fácil de levar para qualquer lugar.",
+        "Não precisa mais se preocupar em como irá carregar o seu celular, garrafinha de água e seus objetos costumeiros, a Reapta trouxe uma solução prática, moderna e fácil de levar para qualquer lugar.",
         "Caracteísticas e especificações:",
         "Excelente para carregar o material para cateterismo",
         "Bolso externo para colocar documentos, celular e etc",
@@ -266,32 +273,36 @@
         }
       ],
       "categorias": [
-        "bolsas-inclusivas",
-        "cadeira-de-rodas"
+        "bolsas-inclusivas"
       ],
       "imagens": [
         {
           "src": "images/produtos/bolsa-para-cadeira-de-rodas-com-presilha-1.webp",
+          "srcPequena": "images/produtos/bolsa-para-cadeira-de-rodas-com-presilha-1-320.webp",
           "alt": "Bolsa para cadeira de rodas com presilhas — foto 1",
           "revisado": false
         },
         {
           "src": "images/produtos/bolsa-para-cadeira-de-rodas-com-presilha-2.webp",
+          "srcPequena": "images/produtos/bolsa-para-cadeira-de-rodas-com-presilha-2-320.webp",
           "alt": "Bolsa para cadeira de rodas com presilhas — foto 2",
           "revisado": false
         },
         {
           "src": "images/produtos/bolsa-para-cadeira-de-rodas-com-presilha-3.webp",
+          "srcPequena": "images/produtos/bolsa-para-cadeira-de-rodas-com-presilha-3-320.webp",
           "alt": "Bolsa para cadeira de rodas com presilhas — foto 3",
           "revisado": false
         },
         {
           "src": "images/produtos/bolsa-para-cadeira-de-rodas-com-presilha-4.webp",
+          "srcPequena": "images/produtos/bolsa-para-cadeira-de-rodas-com-presilha-4-320.webp",
           "alt": "Bolsa para cadeira de rodas com presilhas — foto 4",
           "revisado": false
         },
         {
           "src": "images/produtos/bolsa-para-cadeira-de-rodas-com-presilha-5.webp",
+          "srcPequena": "images/produtos/bolsa-para-cadeira-de-rodas-com-presilha-5-320.webp",
           "alt": "Bolsa para cadeira de rodas com presilhas — foto 5",
           "revisado": false
         }
@@ -356,36 +367,43 @@
       "imagens": [
         {
           "src": "images/produtos/bolsa-para-coletor-de-urina-sonda-vesical-na-cor-preta-incontinencia-urinaria-1.webp",
+          "srcPequena": "images/produtos/bolsa-para-coletor-de-urina-sonda-vesical-na-cor-preta-incontinencia-urinaria-1-320.webp",
           "alt": "Bolsa para coletor de urina/sonda vesical na cor preta (incontinência urinária) — foto 1",
           "revisado": false
         },
         {
           "src": "images/produtos/bolsa-para-coletor-de-urina-sonda-vesical-na-cor-preta-incontinencia-urinaria-2.webp",
+          "srcPequena": "images/produtos/bolsa-para-coletor-de-urina-sonda-vesical-na-cor-preta-incontinencia-urinaria-2-320.webp",
           "alt": "Bolsa para coletor de urina/sonda vesical na cor preta (incontinência urinária) — foto 2",
           "revisado": false
         },
         {
           "src": "images/produtos/bolsa-para-coletor-de-urina-sonda-vesical-na-cor-preta-incontinencia-urinaria-3.webp",
+          "srcPequena": "images/produtos/bolsa-para-coletor-de-urina-sonda-vesical-na-cor-preta-incontinencia-urinaria-3-320.webp",
           "alt": "Bolsa para coletor de urina/sonda vesical na cor preta (incontinência urinária) — foto 3",
           "revisado": false
         },
         {
           "src": "images/produtos/bolsa-para-coletor-de-urina-sonda-vesical-na-cor-preta-incontinencia-urinaria-4.webp",
+          "srcPequena": "images/produtos/bolsa-para-coletor-de-urina-sonda-vesical-na-cor-preta-incontinencia-urinaria-4-320.webp",
           "alt": "Bolsa para coletor de urina/sonda vesical na cor preta (incontinência urinária) — foto 4",
           "revisado": false
         },
         {
           "src": "images/produtos/bolsa-para-coletor-de-urina-sonda-vesical-na-cor-preta-incontinencia-urinaria-5.webp",
+          "srcPequena": "images/produtos/bolsa-para-coletor-de-urina-sonda-vesical-na-cor-preta-incontinencia-urinaria-5-320.webp",
           "alt": "Bolsa para coletor de urina/sonda vesical na cor preta (incontinência urinária) — foto 5",
           "revisado": false
         },
         {
           "src": "images/produtos/bolsa-para-coletor-de-urina-sonda-vesical-na-cor-preta-incontinencia-urinaria-6.webp",
+          "srcPequena": "images/produtos/bolsa-para-coletor-de-urina-sonda-vesical-na-cor-preta-incontinencia-urinaria-6-320.webp",
           "alt": "Bolsa para coletor de urina/sonda vesical na cor preta (incontinência urinária) — foto 6",
           "revisado": false
         },
         {
           "src": "images/produtos/bolsa-para-coletor-de-urina-sonda-vesical-na-cor-preta-incontinencia-urinaria-7.webp",
+          "srcPequena": "images/produtos/bolsa-para-coletor-de-urina-sonda-vesical-na-cor-preta-incontinencia-urinaria-7-320.webp",
           "alt": "Bolsa para coletor de urina/sonda vesical na cor preta (incontinência urinária) — foto 7",
           "revisado": false
         }
@@ -446,21 +464,25 @@
       "imagens": [
         {
           "src": "images/produtos/cadeira-de-transferencia-1.webp",
+          "srcPequena": "images/produtos/cadeira-de-transferencia-1-320.webp",
           "alt": "Cadeira de transferência — foto 1",
           "revisado": false
         },
         {
           "src": "images/produtos/cadeira-de-transferencia-2.webp",
+          "srcPequena": "images/produtos/cadeira-de-transferencia-2-320.webp",
           "alt": "Cadeira de transferência — foto 2",
           "revisado": false
         },
         {
           "src": "images/produtos/cadeira-de-transferencia-3.webp",
+          "srcPequena": "images/produtos/cadeira-de-transferencia-3-320.webp",
           "alt": "Cadeira de transferência — foto 3",
           "revisado": false
         },
         {
           "src": "images/produtos/cadeira-de-transferencia-4.webp",
+          "srcPequena": "images/produtos/cadeira-de-transferencia-4-320.webp",
           "alt": "Cadeira de transferência — foto 4",
           "revisado": false
         }
@@ -506,26 +528,30 @@
         }
       ],
       "categorias": [
-        "cadeira-de-rodas"
+        "transferencia-e-apoio"
       ],
       "imagens": [
         {
           "src": "images/produtos/capa-para-tabua-de-transferencia-sob-encomenda-1.webp",
+          "srcPequena": "images/produtos/capa-para-tabua-de-transferencia-sob-encomenda-1-320.webp",
           "alt": "Capa para tábua de transferência — foto 1",
           "revisado": false
         },
         {
           "src": "images/produtos/capa-para-tabua-de-transferencia-sob-encomenda-2.webp",
+          "srcPequena": "images/produtos/capa-para-tabua-de-transferencia-sob-encomenda-2-320.webp",
           "alt": "Capa para tábua de transferência — foto 2",
           "revisado": false
         },
         {
           "src": "images/produtos/capa-para-tabua-de-transferencia-sob-encomenda-3.webp",
+          "srcPequena": "images/produtos/capa-para-tabua-de-transferencia-sob-encomenda-3-320.webp",
           "alt": "Capa para tábua de transferência — foto 3",
           "revisado": false
         },
         {
           "src": "images/produtos/capa-para-tabua-de-transferencia-sob-encomenda-4.webp",
+          "srcPequena": "images/produtos/capa-para-tabua-de-transferencia-sob-encomenda-4-320.webp",
           "alt": "Capa para tábua de transferência — foto 4",
           "revisado": false
         }
@@ -608,26 +634,31 @@
       "imagens": [
         {
           "src": "images/produtos/cinto-abdominal-com-presilha-seguranca-na-cadeira-de-rodas-e-poltronas-1.webp",
+          "srcPequena": "images/produtos/cinto-abdominal-com-presilha-seguranca-na-cadeira-de-rodas-e-poltronas-1-320.webp",
           "alt": "Cinto abdominal com presilha (para segurança na cadeira de rodas e poltronas) — foto 1",
           "revisado": false
         },
         {
           "src": "images/produtos/cinto-abdominal-com-presilha-seguranca-na-cadeira-de-rodas-e-poltronas-2.webp",
+          "srcPequena": "images/produtos/cinto-abdominal-com-presilha-seguranca-na-cadeira-de-rodas-e-poltronas-2-320.webp",
           "alt": "Cinto abdominal com presilha (para segurança na cadeira de rodas e poltronas) — foto 2",
           "revisado": false
         },
         {
           "src": "images/produtos/cinto-abdominal-com-presilha-seguranca-na-cadeira-de-rodas-e-poltronas-3.webp",
+          "srcPequena": "images/produtos/cinto-abdominal-com-presilha-seguranca-na-cadeira-de-rodas-e-poltronas-3-320.webp",
           "alt": "Cinto abdominal com presilha (para segurança na cadeira de rodas e poltronas) — foto 3",
           "revisado": false
         },
         {
           "src": "images/produtos/cinto-abdominal-com-presilha-seguranca-na-cadeira-de-rodas-e-poltronas-4.webp",
+          "srcPequena": "images/produtos/cinto-abdominal-com-presilha-seguranca-na-cadeira-de-rodas-e-poltronas-4-320.webp",
           "alt": "Cinto abdominal com presilha (para segurança na cadeira de rodas e poltronas) — foto 4",
           "revisado": false
         },
         {
           "src": "images/produtos/cinto-abdominal-com-presilha-seguranca-na-cadeira-de-rodas-e-poltronas-5.webp",
+          "srcPequena": "images/produtos/cinto-abdominal-com-presilha-seguranca-na-cadeira-de-rodas-e-poltronas-5-320.webp",
           "alt": "Cinto abdominal com presilha (para segurança na cadeira de rodas e poltronas) — foto 5",
           "revisado": false
         }
@@ -719,31 +750,37 @@
       "imagens": [
         {
           "src": "images/produtos/cinto-abdominal-com-velcro-para-academia-cadeira-de-rodas-e-outros-1.webp",
+          "srcPequena": "images/produtos/cinto-abdominal-com-velcro-para-academia-cadeira-de-rodas-e-outros-1-320.webp",
           "alt": "Cinto abdominal com velcro (para academia, cadeira de rodas e outros) — foto 1",
           "revisado": false
         },
         {
           "src": "images/produtos/cinto-abdominal-com-velcro-para-academia-cadeira-de-rodas-e-outros-2.webp",
+          "srcPequena": "images/produtos/cinto-abdominal-com-velcro-para-academia-cadeira-de-rodas-e-outros-2-320.webp",
           "alt": "Cinto abdominal com velcro (para academia, cadeira de rodas e outros) — foto 2",
           "revisado": false
         },
         {
           "src": "images/produtos/cinto-abdominal-com-velcro-para-academia-cadeira-de-rodas-e-outros-3.webp",
+          "srcPequena": "images/produtos/cinto-abdominal-com-velcro-para-academia-cadeira-de-rodas-e-outros-3-320.webp",
           "alt": "Cinto abdominal com velcro (para academia, cadeira de rodas e outros) — foto 3",
           "revisado": false
         },
         {
           "src": "images/produtos/cinto-abdominal-com-velcro-para-academia-cadeira-de-rodas-e-outros-4.webp",
+          "srcPequena": "images/produtos/cinto-abdominal-com-velcro-para-academia-cadeira-de-rodas-e-outros-4-320.webp",
           "alt": "Cinto abdominal com velcro (para academia, cadeira de rodas e outros) — foto 4",
           "revisado": false
         },
         {
           "src": "images/produtos/cinto-abdominal-com-velcro-para-academia-cadeira-de-rodas-e-outros-5.webp",
+          "srcPequena": "images/produtos/cinto-abdominal-com-velcro-para-academia-cadeira-de-rodas-e-outros-5-320.webp",
           "alt": "Cinto abdominal com velcro (para academia, cadeira de rodas e outros) — foto 5",
           "revisado": false
         },
         {
           "src": "images/produtos/cinto-abdominal-com-velcro-para-academia-cadeira-de-rodas-e-outros-6.webp",
+          "srcPequena": "images/produtos/cinto-abdominal-com-velcro-para-academia-cadeira-de-rodas-e-outros-6-320.webp",
           "alt": "Cinto abdominal com velcro (para academia, cadeira de rodas e outros) — foto 6",
           "revisado": false
         }
@@ -802,31 +839,37 @@
       "imagens": [
         {
           "src": "images/produtos/cinto-colete-infantil-1.webp",
+          "srcPequena": "images/produtos/cinto-colete-infantil-1-320.webp",
           "alt": "Cinto colete infantil — foto 1",
           "revisado": false
         },
         {
           "src": "images/produtos/cinto-colete-infantil-2.webp",
+          "srcPequena": "images/produtos/cinto-colete-infantil-2-320.webp",
           "alt": "Cinto colete infantil — foto 2",
           "revisado": false
         },
         {
           "src": "images/produtos/cinto-colete-infantil-3.webp",
+          "srcPequena": "images/produtos/cinto-colete-infantil-3-320.webp",
           "alt": "Cinto colete infantil — foto 3",
           "revisado": false
         },
         {
           "src": "images/produtos/cinto-colete-infantil-4.webp",
+          "srcPequena": "images/produtos/cinto-colete-infantil-4-320.webp",
           "alt": "Cinto colete infantil — foto 4",
           "revisado": false
         },
         {
           "src": "images/produtos/cinto-colete-infantil-5.webp",
+          "srcPequena": "images/produtos/cinto-colete-infantil-5-320.webp",
           "alt": "Cinto colete infantil — foto 5",
           "revisado": false
         },
         {
           "src": "images/produtos/cinto-colete-infantil-6.webp",
+          "srcPequena": "images/produtos/cinto-colete-infantil-6-320.webp",
           "alt": "Cinto colete infantil — foto 6",
           "revisado": false
         }
@@ -878,16 +921,19 @@
       "imagens": [
         {
           "src": "images/produtos/cinto-contensor-abdominal-para-acamados-1.webp",
+          "srcPequena": "images/produtos/cinto-contensor-abdominal-para-acamados-1-320.webp",
           "alt": "Cinto contensor abdominal para acamados — foto 1",
           "revisado": false
         },
         {
           "src": "images/produtos/cinto-contensor-abdominal-para-acamados-2.webp",
+          "srcPequena": "images/produtos/cinto-contensor-abdominal-para-acamados-2-320.webp",
           "alt": "Cinto contensor abdominal para acamados — foto 2",
           "revisado": false
         },
         {
           "src": "images/produtos/cinto-contensor-abdominal-para-acamados-3.webp",
+          "srcPequena": "images/produtos/cinto-contensor-abdominal-para-acamados-3-320.webp",
           "alt": "Cinto contensor abdominal para acamados — foto 3",
           "revisado": false
         }
@@ -953,11 +999,13 @@
       "imagens": [
         {
           "src": "images/produtos/cinto-peitoral-em-v-cinto-de-seguranca-para-cadeira-de-rodas-1.webp",
+          "srcPequena": "images/produtos/cinto-peitoral-em-v-cinto-de-seguranca-para-cadeira-de-rodas-1-320.webp",
           "alt": "Cinto peitoral em V - Cinto de segurança para cadeira de rodas — foto 1",
           "revisado": false
         },
         {
           "src": "images/produtos/cinto-peitoral-em-v-cinto-de-seguranca-para-cadeira-de-rodas-2.webp",
+          "srcPequena": "images/produtos/cinto-peitoral-em-v-cinto-de-seguranca-para-cadeira-de-rodas-2-320.webp",
           "alt": "Cinto peitoral em V - Cinto de segurança para cadeira de rodas — foto 2",
           "revisado": false
         }
@@ -987,8 +1035,8 @@
         "indicacao": [
           "Pessoas com doença neurodegenerativa como o Alzheimer entre outras",
           "Idosos",
-          "Pessoas com defiência",
-          "O CINTO CONTENSOR PÉLVICO POSSUI DEZENHO INDUSTRIAL REGISTRADO NO INPI"
+          "Pessoas com deficiência",
+          "O cinto contensor pélvico possui desenho industrial registrado no INPI"
         ],
         "tamanhos": [
           "Infantil: ajusta até 100 cm",
@@ -1008,7 +1056,7 @@
         },
         {
           "pergunta": "O cinto é resistente?",
-          "resposta": "Nossos produtos são feitos com material específico para sustentar qualquer peso. Portanto, o cinto tem alta resistência. Garanta o Cinto de Segurança Pélvico Contensor para cadeira de rodas enquanto você pode. Os estoques são limitados!"
+          "resposta": "Nossos produtos são feitos com material específico para sustentar qualquer peso. Portanto, o cinto tem alta resistência."
         }
       ],
       "flags": {
@@ -1054,26 +1102,31 @@
       "imagens": [
         {
           "src": "images/produtos/cinto-pelvico-contensor-adulto-cinto-de-seguranca-para-cadeira-de-rodas-impermeavel-1.webp",
+          "srcPequena": "images/produtos/cinto-pelvico-contensor-adulto-cinto-de-seguranca-para-cadeira-de-rodas-impermeavel-1-320.webp",
           "alt": "Cinto pélvico contensor adulto - Cinto de segurança para cadeira de rodas (impermeável) — foto 1",
           "revisado": false
         },
         {
           "src": "images/produtos/cinto-pelvico-contensor-adulto-cinto-de-seguranca-para-cadeira-de-rodas-impermeavel-2.webp",
+          "srcPequena": "images/produtos/cinto-pelvico-contensor-adulto-cinto-de-seguranca-para-cadeira-de-rodas-impermeavel-2-320.webp",
           "alt": "Cinto pélvico contensor adulto - Cinto de segurança para cadeira de rodas (impermeável) — foto 2",
           "revisado": false
         },
         {
           "src": "images/produtos/cinto-pelvico-contensor-adulto-cinto-de-seguranca-para-cadeira-de-rodas-impermeavel-3.webp",
+          "srcPequena": "images/produtos/cinto-pelvico-contensor-adulto-cinto-de-seguranca-para-cadeira-de-rodas-impermeavel-3-320.webp",
           "alt": "Cinto pélvico contensor adulto - Cinto de segurança para cadeira de rodas (impermeável) — foto 3",
           "revisado": false
         },
         {
           "src": "images/produtos/cinto-pelvico-contensor-adulto-cinto-de-seguranca-para-cadeira-de-rodas-impermeavel-4.webp",
+          "srcPequena": "images/produtos/cinto-pelvico-contensor-adulto-cinto-de-seguranca-para-cadeira-de-rodas-impermeavel-4-320.webp",
           "alt": "Cinto pélvico contensor adulto - Cinto de segurança para cadeira de rodas (impermeável) — foto 4",
           "revisado": false
         },
         {
           "src": "images/produtos/cinto-pelvico-contensor-adulto-cinto-de-seguranca-para-cadeira-de-rodas-impermeavel-5.webp",
+          "srcPequena": "images/produtos/cinto-pelvico-contensor-adulto-cinto-de-seguranca-para-cadeira-de-rodas-impermeavel-5-320.webp",
           "alt": "Cinto pélvico contensor adulto - Cinto de segurança para cadeira de rodas (impermeável) — foto 5",
           "revisado": false
         }
@@ -1127,31 +1180,37 @@
       "imagens": [
         {
           "src": "images/produtos/cinto-pelvico-contensor-infantil-cinto-de-seguranca-para-cadeira-de-rodas-1.webp",
+          "srcPequena": "images/produtos/cinto-pelvico-contensor-infantil-cinto-de-seguranca-para-cadeira-de-rodas-1-320.webp",
           "alt": "Cinto pélvico contensor infantil - Cinto de segurança para cadeira de rodas — foto 1",
           "revisado": false
         },
         {
           "src": "images/produtos/cinto-pelvico-contensor-infantil-cinto-de-seguranca-para-cadeira-de-rodas-2.webp",
+          "srcPequena": "images/produtos/cinto-pelvico-contensor-infantil-cinto-de-seguranca-para-cadeira-de-rodas-2-320.webp",
           "alt": "Cinto pélvico contensor infantil - Cinto de segurança para cadeira de rodas — foto 2",
           "revisado": false
         },
         {
           "src": "images/produtos/cinto-pelvico-contensor-infantil-cinto-de-seguranca-para-cadeira-de-rodas-3.webp",
+          "srcPequena": "images/produtos/cinto-pelvico-contensor-infantil-cinto-de-seguranca-para-cadeira-de-rodas-3-320.webp",
           "alt": "Cinto pélvico contensor infantil - Cinto de segurança para cadeira de rodas — foto 3",
           "revisado": false
         },
         {
           "src": "images/produtos/cinto-pelvico-contensor-infantil-cinto-de-seguranca-para-cadeira-de-rodas-4.webp",
+          "srcPequena": "images/produtos/cinto-pelvico-contensor-infantil-cinto-de-seguranca-para-cadeira-de-rodas-4-320.webp",
           "alt": "Cinto pélvico contensor infantil - Cinto de segurança para cadeira de rodas — foto 4",
           "revisado": false
         },
         {
           "src": "images/produtos/cinto-pelvico-contensor-infantil-cinto-de-seguranca-para-cadeira-de-rodas-5.webp",
+          "srcPequena": "images/produtos/cinto-pelvico-contensor-infantil-cinto-de-seguranca-para-cadeira-de-rodas-5-320.webp",
           "alt": "Cinto pélvico contensor infantil - Cinto de segurança para cadeira de rodas — foto 5",
           "revisado": false
         },
         {
           "src": "images/produtos/cinto-pelvico-contensor-infantil-cinto-de-seguranca-para-cadeira-de-rodas-6.webp",
+          "srcPequena": "images/produtos/cinto-pelvico-contensor-infantil-cinto-de-seguranca-para-cadeira-de-rodas-6-320.webp",
           "alt": "Cinto pélvico contensor infantil - Cinto de segurança para cadeira de rodas — foto 6",
           "revisado": false
         }
@@ -1210,16 +1269,19 @@
       "imagens": [
         {
           "src": "images/produtos/cinto-de-seguranca-idoso-cadeirante-colete-em-v-3em-1-1.webp",
+          "srcPequena": "images/produtos/cinto-de-seguranca-idoso-cadeirante-colete-em-v-3em-1-1-320.webp",
           "alt": "Colete de contenção idoso cadeirante (colete em V -3em 1) — foto 1",
           "revisado": false
         },
         {
           "src": "images/produtos/cinto-de-seguranca-idoso-cadeirante-colete-em-v-3em-1-2.webp",
+          "srcPequena": "images/produtos/cinto-de-seguranca-idoso-cadeirante-colete-em-v-3em-1-2-320.webp",
           "alt": "Colete de contenção idoso cadeirante (colete em V -3em 1) — foto 2",
           "revisado": false
         },
         {
           "src": "images/produtos/cinto-de-seguranca-idoso-cadeirante-colete-em-v-3em-1-3.webp",
+          "srcPequena": "images/produtos/cinto-de-seguranca-idoso-cadeirante-colete-em-v-3em-1-3-320.webp",
           "alt": "Colete de contenção idoso cadeirante (colete em V -3em 1) — foto 3",
           "revisado": false
         }
@@ -1228,7 +1290,7 @@
     {
       "id": "354330364",
       "slug": "contencao-mecancia-faixa-de-torax-28qx6",
-      "name": "Contenção mecância - faixa de tórax",
+      "name": "Contenção mecânica - faixa de tórax",
       "codigo": "335",
       "intro": [
         "Faixa desenvolvida especialmente para restringir movimentos de pacientes agitados, prevenir e impedir que sofram quedas oferecendo conforto e segurança.",
@@ -1266,12 +1328,14 @@
       "imagens": [
         {
           "src": "images/produtos/contencao-mecancia-faixa-de-torax-28qx6-1.webp",
-          "alt": "Contenção mecância - faixa de tórax — foto 1",
+          "srcPequena": "images/produtos/contencao-mecancia-faixa-de-torax-28qx6-1-320.webp",
+          "alt": "Contenção mecânica - faixa de tórax — foto 1",
           "revisado": false
         },
         {
           "src": "images/produtos/contencao-mecancia-faixa-de-torax-28qx6-2.webp",
-          "alt": "Contenção mecância - faixa de tórax — foto 2",
+          "srcPequena": "images/produtos/contencao-mecancia-faixa-de-torax-28qx6-2-320.webp",
+          "alt": "Contenção mecânica - faixa de tórax — foto 2",
           "revisado": false
         }
       ]
@@ -1319,11 +1383,13 @@
       "imagens": [
         {
           "src": "images/produtos/contencao-mecanica-faixas-de-torax-punhos-e-pernas-5yyuq-1.webp",
+          "srcPequena": "images/produtos/contencao-mecanica-faixas-de-torax-punhos-e-pernas-5yyuq-1-320.webp",
           "alt": "Contenção mecânica - faixas de torax, punhos e pernas — foto 1",
           "revisado": false
         },
         {
           "src": "images/produtos/contencao-mecanica-faixas-de-torax-punhos-e-pernas-5yyuq-2.webp",
+          "srcPequena": "images/produtos/contencao-mecanica-faixas-de-torax-punhos-e-pernas-5yyuq-2-320.webp",
           "alt": "Contenção mecânica - faixas de torax, punhos e pernas — foto 2",
           "revisado": false
         }
@@ -1373,6 +1439,7 @@
       "imagens": [
         {
           "src": "images/produtos/contencao-mecanica-com-restritores-independentes-tecido-nylon-emborrachado-lrpz6-1.webp",
+          "srcPequena": "images/produtos/contencao-mecanica-com-restritores-independentes-tecido-nylon-emborrachado-lrpz6-1-320.webp",
           "alt": "Contenção mecânica com restritores independentes - Tecido nylon emborrachado — foto 1",
           "revisado": false
         }
@@ -1422,11 +1489,13 @@
       "imagens": [
         {
           "src": "images/produtos/contencao-mecanica-psq-2-1pxry-1.webp",
+          "srcPequena": "images/produtos/contencao-mecanica-psq-2-1pxry-1-320.webp",
           "alt": "Contenção mecânica PSQ — foto 1",
           "revisado": false
         },
         {
           "src": "images/produtos/contencao-mecanica-psq-2-1pxry-2.webp",
+          "srcPequena": "images/produtos/contencao-mecanica-psq-2-1pxry-2-320.webp",
           "alt": "Contenção mecânica PSQ — foto 2",
           "revisado": false
         }
@@ -1453,7 +1522,7 @@
           "Faixa de torax: 65 cm de compirmento por 57 cm de largura",
           "Faixas de membros superiores: 2,80 cm de comprimento por 16 cm de largura",
           "Faixas de membros inferiores: 2,80 cm de comprimento por 16 cm de largura.",
-          "INFANTIL (SOB ENCOMENDA)",
+          "Infantil (sob encomenda)",
           "Faixa de torax: 38 cm de compirmento por 34 cm de largura",
           "Faixas de membros superiores: 1,18 cm de comprimento por 7,5 cm de largura",
           "Faixas de membros inferiores: 1,18 cm de comprimento por 7,5 cm de largura."
@@ -1481,11 +1550,13 @@
       "imagens": [
         {
           "src": "images/produtos/contencao-mecanica-psq-1u9ah-1.webp",
+          "srcPequena": "images/produtos/contencao-mecanica-psq-1u9ah-1-320.webp",
           "alt": "Contenção mecânica PSQ 2 — foto 1",
           "revisado": false
         },
         {
           "src": "images/produtos/contencao-mecanica-psq-1u9ah-2.webp",
+          "srcPequena": "images/produtos/contencao-mecanica-psq-1u9ah-2-320.webp",
           "alt": "Contenção mecânica PSQ 2 — foto 2",
           "revisado": false
         }
@@ -1542,21 +1613,25 @@
       "imagens": [
         {
           "src": "images/produtos/contensor-de-pe-para-cadeira-monobloco-1.webp",
+          "srcPequena": "images/produtos/contensor-de-pe-para-cadeira-monobloco-1-320.webp",
           "alt": "Contensor de pé para cadeira monobloco — foto 1",
           "revisado": false
         },
         {
           "src": "images/produtos/contensor-de-pe-para-cadeira-monobloco-2.webp",
+          "srcPequena": "images/produtos/contensor-de-pe-para-cadeira-monobloco-2-320.webp",
           "alt": "Contensor de pé para cadeira monobloco — foto 2",
           "revisado": false
         },
         {
           "src": "images/produtos/contensor-de-pe-para-cadeira-monobloco-3.webp",
+          "srcPequena": "images/produtos/contensor-de-pe-para-cadeira-monobloco-3-320.webp",
           "alt": "Contensor de pé para cadeira monobloco — foto 3",
           "revisado": false
         },
         {
           "src": "images/produtos/contensor-de-pe-para-cadeira-monobloco-4.webp",
+          "srcPequena": "images/produtos/contensor-de-pe-para-cadeira-monobloco-4-320.webp",
           "alt": "Contensor de pé para cadeira monobloco — foto 4",
           "revisado": false
         }
@@ -1620,11 +1695,13 @@
       "imagens": [
         {
           "src": "images/produtos/contensor-de-perna-e-tornozelo-duplo-1.webp",
+          "srcPequena": "images/produtos/contensor-de-perna-e-tornozelo-duplo-1-320.webp",
           "alt": "Contensor de pernas e tornozelos duplo — foto 1",
           "revisado": false
         },
         {
           "src": "images/produtos/contensor-de-perna-e-tornozelo-duplo-2.webp",
+          "srcPequena": "images/produtos/contensor-de-perna-e-tornozelo-duplo-2-320.webp",
           "alt": "Contensor de pernas e tornozelos duplo — foto 2",
           "revisado": false
         }
@@ -1704,36 +1781,43 @@
       "imagens": [
         {
           "src": "images/produtos/contensor-de-perna-e-tornozelo-slim-1.webp",
+          "srcPequena": "images/produtos/contensor-de-perna-e-tornozelo-slim-1-320.webp",
           "alt": "Contensor de pernas e tornozelos slim — foto 1",
           "revisado": false
         },
         {
           "src": "images/produtos/contensor-de-perna-e-tornozelo-slim-2.webp",
+          "srcPequena": "images/produtos/contensor-de-perna-e-tornozelo-slim-2-320.webp",
           "alt": "Contensor de pernas e tornozelos slim — foto 2",
           "revisado": false
         },
         {
           "src": "images/produtos/contensor-de-perna-e-tornozelo-slim-3.webp",
+          "srcPequena": "images/produtos/contensor-de-perna-e-tornozelo-slim-3-320.webp",
           "alt": "Contensor de pernas e tornozelos slim — foto 3",
           "revisado": false
         },
         {
           "src": "images/produtos/contensor-de-perna-e-tornozelo-slim-4.webp",
+          "srcPequena": "images/produtos/contensor-de-perna-e-tornozelo-slim-4-320.webp",
           "alt": "Contensor de pernas e tornozelos slim — foto 4",
           "revisado": false
         },
         {
           "src": "images/produtos/contensor-de-perna-e-tornozelo-slim-5.webp",
+          "srcPequena": "images/produtos/contensor-de-perna-e-tornozelo-slim-5-320.webp",
           "alt": "Contensor de pernas e tornozelos slim — foto 5",
           "revisado": false
         },
         {
           "src": "images/produtos/contensor-de-perna-e-tornozelo-slim-6.webp",
+          "srcPequena": "images/produtos/contensor-de-perna-e-tornozelo-slim-6-320.webp",
           "alt": "Contensor de pernas e tornozelos slim — foto 6",
           "revisado": false
         },
         {
           "src": "images/produtos/contensor-de-perna-e-tornozelo-slim-7.webp",
+          "srcPequena": "images/produtos/contensor-de-perna-e-tornozelo-slim-7-320.webp",
           "alt": "Contensor de pernas e tornozelos slim — foto 7",
           "revisado": false
         }
@@ -1814,16 +1898,19 @@
       "imagens": [
         {
           "src": "images/produtos/faixa-de-joelho-1.webp",
+          "srcPequena": "images/produtos/faixa-de-joelho-1-320.webp",
           "alt": "Faixa de joelho — foto 1",
           "revisado": false
         },
         {
           "src": "images/produtos/faixa-de-joelho-2.webp",
+          "srcPequena": "images/produtos/faixa-de-joelho-2-320.webp",
           "alt": "Faixa de joelho — foto 2",
           "revisado": false
         },
         {
           "src": "images/produtos/faixa-de-joelho-3.webp",
+          "srcPequena": "images/produtos/faixa-de-joelho-3-320.webp",
           "alt": "Faixa de joelho — foto 3",
           "revisado": false
         }
@@ -1883,6 +1970,7 @@
       "imagens": [
         {
           "src": "images/produtos/faixa-de-panturrilha-1.webp",
+          "srcPequena": "images/produtos/faixa-de-panturrilha-1-320.webp",
           "alt": "Faixa de panturrilha — foto 1",
           "revisado": false
         }
@@ -1910,7 +1998,7 @@
           "Algodão e nylon",
           "Referência: CTA.",
           "Para tamanhos diferentes favor informar por mensagem qual tamanho deseja encomendar.",
-          "INFORMAÇÕES IMPORTANTES",
+          "Informações importantes",
           "Mande uma mensagem informando o tamanho da circunferência da cintura da pessoa que irá usar para podermos escolher o tamanho que melhor o atenda."
         ]
       },
@@ -1948,41 +2036,49 @@
       "imagens": [
         {
           "src": "images/produtos/faixa-de-transferencia-com-alcas-para-pernas-1.webp",
+          "srcPequena": "images/produtos/faixa-de-transferencia-com-alcas-para-pernas-1-320.webp",
           "alt": "Faixa de transferência com alças para pernas — foto 1",
           "revisado": false
         },
         {
           "src": "images/produtos/faixa-de-transferencia-com-alcas-para-pernas-2.webp",
+          "srcPequena": "images/produtos/faixa-de-transferencia-com-alcas-para-pernas-2-320.webp",
           "alt": "Faixa de transferência com alças para pernas — foto 2",
           "revisado": false
         },
         {
           "src": "images/produtos/faixa-de-transferencia-com-alcas-para-pernas-3.webp",
+          "srcPequena": "images/produtos/faixa-de-transferencia-com-alcas-para-pernas-3-320.webp",
           "alt": "Faixa de transferência com alças para pernas — foto 3",
           "revisado": false
         },
         {
           "src": "images/produtos/faixa-de-transferencia-com-alcas-para-pernas-4.webp",
+          "srcPequena": "images/produtos/faixa-de-transferencia-com-alcas-para-pernas-4-320.webp",
           "alt": "Faixa de transferência com alças para pernas — foto 4",
           "revisado": false
         },
         {
           "src": "images/produtos/faixa-de-transferencia-com-alcas-para-pernas-5.webp",
+          "srcPequena": "images/produtos/faixa-de-transferencia-com-alcas-para-pernas-5-320.webp",
           "alt": "Faixa de transferência com alças para pernas — foto 5",
           "revisado": false
         },
         {
           "src": "images/produtos/faixa-de-transferencia-com-alcas-para-pernas-6.webp",
+          "srcPequena": "images/produtos/faixa-de-transferencia-com-alcas-para-pernas-6-320.webp",
           "alt": "Faixa de transferência com alças para pernas — foto 6",
           "revisado": false
         },
         {
           "src": "images/produtos/faixa-de-transferencia-com-alcas-para-pernas-7.webp",
+          "srcPequena": "images/produtos/faixa-de-transferencia-com-alcas-para-pernas-7-320.webp",
           "alt": "Faixa de transferência com alças para pernas — foto 7",
           "revisado": false
         },
         {
           "src": "images/produtos/faixa-de-transferencia-com-alcas-para-pernas-8.webp",
+          "srcPequena": "images/produtos/faixa-de-transferencia-com-alcas-para-pernas-8-320.webp",
           "alt": "Faixa de transferência com alças para pernas — foto 8",
           "revisado": false
         }
@@ -2020,7 +2116,7 @@
         ],
         "indicacao": [
           "Pessoas com dificuldade de se movimentar e que necessitem de auxílio de outras pessoas para realizar suas transferências. Pode ser colocado tanto no paciente quanto no profissional da saúde, como por exemplo, no fisioterapeuta, terapeuta ocupacional ou cuidador, como forma de apoio ao caminhar.",
-          "INFORMAÇÕES IMPORTANTES:",
+          "Informações importantes:",
           "Para escolher qual tamanho melhor para você, meça o quadril com uma fita métrica, ou mande uma mensagem para nós informando o tamanho da circunferência do abdômen da pessoa que irá usar que poderemos escolher o tamanho que melhor o atenda."
         ]
       },
@@ -2058,31 +2154,37 @@
       "imagens": [
         {
           "src": "images/produtos/faixa-de-transferencia-sem-alca-nas-pernas-apoio-para-os-cuidadores-1.webp",
+          "srcPequena": "images/produtos/faixa-de-transferencia-sem-alca-nas-pernas-apoio-para-os-cuidadores-1-320.webp",
           "alt": "Faixa de transferência sem alça nas pernas (apoio para os cuidadores) — foto 1",
           "revisado": false
         },
         {
           "src": "images/produtos/faixa-de-transferencia-sem-alca-nas-pernas-apoio-para-os-cuidadores-2.webp",
+          "srcPequena": "images/produtos/faixa-de-transferencia-sem-alca-nas-pernas-apoio-para-os-cuidadores-2-320.webp",
           "alt": "Faixa de transferência sem alça nas pernas (apoio para os cuidadores) — foto 2",
           "revisado": false
         },
         {
           "src": "images/produtos/faixa-de-transferencia-sem-alca-nas-pernas-apoio-para-os-cuidadores-3.webp",
+          "srcPequena": "images/produtos/faixa-de-transferencia-sem-alca-nas-pernas-apoio-para-os-cuidadores-3-320.webp",
           "alt": "Faixa de transferência sem alça nas pernas (apoio para os cuidadores) — foto 3",
           "revisado": false
         },
         {
           "src": "images/produtos/faixa-de-transferencia-sem-alca-nas-pernas-apoio-para-os-cuidadores-4.webp",
+          "srcPequena": "images/produtos/faixa-de-transferencia-sem-alca-nas-pernas-apoio-para-os-cuidadores-4-320.webp",
           "alt": "Faixa de transferência sem alça nas pernas (apoio para os cuidadores) — foto 4",
           "revisado": false
         },
         {
           "src": "images/produtos/faixa-de-transferencia-sem-alca-nas-pernas-apoio-para-os-cuidadores-5.webp",
+          "srcPequena": "images/produtos/faixa-de-transferencia-sem-alca-nas-pernas-apoio-para-os-cuidadores-5-320.webp",
           "alt": "Faixa de transferência sem alça nas pernas (apoio para os cuidadores) — foto 5",
           "revisado": false
         },
         {
           "src": "images/produtos/faixa-de-transferencia-sem-alca-nas-pernas-apoio-para-os-cuidadores-6.webp",
+          "srcPequena": "images/produtos/faixa-de-transferencia-sem-alca-nas-pernas-apoio-para-os-cuidadores-6-320.webp",
           "alt": "Faixa de transferência sem alça nas pernas (apoio para os cuidadores) — foto 6",
           "revisado": false
         }
@@ -2139,6 +2241,7 @@
       "imagens": [
         {
           "src": "images/produtos/kit-de-contencao-mecanica-para-cama-hospitalar-tecido-automotivo-1.webp",
+          "srcPequena": "images/produtos/kit-de-contencao-mecanica-para-cama-hospitalar-tecido-automotivo-1-320.webp",
           "alt": "Kit de contenção mecânica para cama hospitalar (Tecido Automotivo) — foto 1",
           "revisado": false
         }
@@ -2283,11 +2386,13 @@
       "imagens": [
         {
           "src": "images/produtos/kit-de-contencao-mecanica-para-prancha-tecido-nylon-emborrachado-1.webp",
+          "srcPequena": "images/produtos/kit-de-contencao-mecanica-para-prancha-tecido-nylon-emborrachado-1-320.webp",
           "alt": "Kit de contenção mecânica para maca (Tecido Nylon Emborrachado ) — foto 1",
           "revisado": false
         },
         {
           "src": "images/produtos/kit-de-contencao-mecanica-para-prancha-tecido-nylon-emborrachado-2.webp",
+          "srcPequena": "images/produtos/kit-de-contencao-mecanica-para-prancha-tecido-nylon-emborrachado-2-320.webp",
           "alt": "Kit de contenção mecânica para maca (Tecido Nylon Emborrachado ) — foto 2",
           "revisado": false
         }
@@ -2338,21 +2443,25 @@
       "imagens": [
         {
           "src": "images/produtos/kit-de-contencao-mecanica-tecido-automotivo-dupla-face-1.webp",
+          "srcPequena": "images/produtos/kit-de-contencao-mecanica-tecido-automotivo-dupla-face-1-320.webp",
           "alt": "Kit de contenção mecânica para prancha (tecido automotivo) — foto 1",
           "revisado": false
         },
         {
           "src": "images/produtos/kit-de-contencao-mecanica-tecido-automotivo-dupla-face-2.webp",
+          "srcPequena": "images/produtos/kit-de-contencao-mecanica-tecido-automotivo-dupla-face-2-320.webp",
           "alt": "Kit de contenção mecânica para prancha (tecido automotivo) — foto 2",
           "revisado": false
         },
         {
           "src": "images/produtos/kit-de-contencao-mecanica-tecido-automotivo-dupla-face-3.webp",
+          "srcPequena": "images/produtos/kit-de-contencao-mecanica-tecido-automotivo-dupla-face-3-320.webp",
           "alt": "Kit de contenção mecânica para prancha (tecido automotivo) — foto 3",
           "revisado": false
         },
         {
           "src": "images/produtos/kit-de-contencao-mecanica-tecido-automotivo-dupla-face-4.webp",
+          "srcPequena": "images/produtos/kit-de-contencao-mecanica-tecido-automotivo-dupla-face-4-320.webp",
           "alt": "Kit de contenção mecânica para prancha (tecido automotivo) — foto 4",
           "revisado": false
         }
@@ -2390,41 +2499,49 @@
       "imagens": [
         {
           "src": "images/produtos/luva-adaptada-modelo-sob-encomenda-1.webp",
+          "srcPequena": "images/produtos/luva-adaptada-modelo-sob-encomenda-1-320.webp",
           "alt": "Luva adaptada - modelo antiderrapante (agenesia de membros) — foto 1",
           "revisado": false
         },
         {
           "src": "images/produtos/luva-adaptada-modelo-sob-encomenda-2.webp",
+          "srcPequena": "images/produtos/luva-adaptada-modelo-sob-encomenda-2-320.webp",
           "alt": "Luva adaptada - modelo antiderrapante (agenesia de membros) — foto 2",
           "revisado": false
         },
         {
           "src": "images/produtos/luva-adaptada-modelo-sob-encomenda-3.webp",
+          "srcPequena": "images/produtos/luva-adaptada-modelo-sob-encomenda-3-320.webp",
           "alt": "Luva adaptada - modelo antiderrapante (agenesia de membros) — foto 3",
           "revisado": false
         },
         {
           "src": "images/produtos/luva-adaptada-modelo-sob-encomenda-4.webp",
+          "srcPequena": "images/produtos/luva-adaptada-modelo-sob-encomenda-4-320.webp",
           "alt": "Luva adaptada - modelo antiderrapante (agenesia de membros) — foto 4",
           "revisado": false
         },
         {
           "src": "images/produtos/luva-adaptada-modelo-sob-encomenda-5.webp",
+          "srcPequena": "images/produtos/luva-adaptada-modelo-sob-encomenda-5-320.webp",
           "alt": "Luva adaptada - modelo antiderrapante (agenesia de membros) — foto 5",
           "revisado": false
         },
         {
           "src": "images/produtos/luva-adaptada-modelo-sob-encomenda-6.webp",
+          "srcPequena": "images/produtos/luva-adaptada-modelo-sob-encomenda-6-320.webp",
           "alt": "Luva adaptada - modelo antiderrapante (agenesia de membros) — foto 6",
           "revisado": false
         },
         {
           "src": "images/produtos/luva-adaptada-modelo-sob-encomenda-7.webp",
+          "srcPequena": "images/produtos/luva-adaptada-modelo-sob-encomenda-7-320.webp",
           "alt": "Luva adaptada - modelo antiderrapante (agenesia de membros) — foto 7",
           "revisado": false
         },
         {
           "src": "images/produtos/luva-adaptada-modelo-sob-encomenda-8.webp",
+          "srcPequena": "images/produtos/luva-adaptada-modelo-sob-encomenda-8-320.webp",
           "alt": "Luva adaptada - modelo antiderrapante (agenesia de membros) — foto 8",
           "revisado": false
         }
@@ -2461,7 +2578,7 @@
           "Pessoas que possuem fraqueza muscular",
           "Para tetraplégicos",
           "Usuários de academia que têm dificuldade em segurar barras devido a falta de preensão palmar.",
-          "A luva Reapta possui dezenho industrial registrado no INPI."
+          "A luva Reapta possui desenho industrial registrado no INPI."
         ],
         "material": [
           "Neoprene e nylon.",
@@ -2536,31 +2653,37 @@
       "imagens": [
         {
           "src": "images/produtos/luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-par-1.webp",
+          "srcPequena": "images/produtos/luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-par-1-320.webp",
           "alt": "Luva inclusiva para tetraplégicos ou pessoa com mobilidade reduzida - par — foto 1",
           "revisado": false
         },
         {
           "src": "images/produtos/luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-par-2.webp",
+          "srcPequena": "images/produtos/luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-par-2-320.webp",
           "alt": "Luva inclusiva para tetraplégicos ou pessoa com mobilidade reduzida - par — foto 2",
           "revisado": false
         },
         {
           "src": "images/produtos/luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-par-3.webp",
+          "srcPequena": "images/produtos/luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-par-3-320.webp",
           "alt": "Luva inclusiva para tetraplégicos ou pessoa com mobilidade reduzida - par — foto 3",
           "revisado": false
         },
         {
           "src": "images/produtos/luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-par-4.webp",
+          "srcPequena": "images/produtos/luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-par-4-320.webp",
           "alt": "Luva inclusiva para tetraplégicos ou pessoa com mobilidade reduzida - par — foto 4",
           "revisado": false
         },
         {
           "src": "images/produtos/luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-par-5.webp",
+          "srcPequena": "images/produtos/luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-par-5-320.webp",
           "alt": "Luva inclusiva para tetraplégicos ou pessoa com mobilidade reduzida - par — foto 5",
           "revisado": false
         },
         {
           "src": "images/produtos/luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-par-6.webp",
+          "srcPequena": "images/produtos/luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-par-6-320.webp",
           "alt": "Luva inclusiva para tetraplégicos ou pessoa com mobilidade reduzida - par — foto 6",
           "revisado": false
         }
@@ -2708,31 +2831,37 @@
       "imagens": [
         {
           "src": "images/produtos/luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-unidade-atividade-fisica-1.webp",
+          "srcPequena": "images/produtos/luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-unidade-atividade-fisica-1-320.webp",
           "alt": "Luva inclusiva para tetraplégicos ou pessoa com mobilidade reduzida - unidade (atividade física) — foto 1",
           "revisado": false
         },
         {
           "src": "images/produtos/luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-unidade-atividade-fisica-2.webp",
+          "srcPequena": "images/produtos/luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-unidade-atividade-fisica-2-320.webp",
           "alt": "Luva inclusiva para tetraplégicos ou pessoa com mobilidade reduzida - unidade (atividade física) — foto 2",
           "revisado": false
         },
         {
           "src": "images/produtos/luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-unidade-atividade-fisica-3.webp",
+          "srcPequena": "images/produtos/luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-unidade-atividade-fisica-3-320.webp",
           "alt": "Luva inclusiva para tetraplégicos ou pessoa com mobilidade reduzida - unidade (atividade física) — foto 3",
           "revisado": false
         },
         {
           "src": "images/produtos/luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-unidade-atividade-fisica-4.webp",
+          "srcPequena": "images/produtos/luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-unidade-atividade-fisica-4-320.webp",
           "alt": "Luva inclusiva para tetraplégicos ou pessoa com mobilidade reduzida - unidade (atividade física) — foto 4",
           "revisado": false
         },
         {
           "src": "images/produtos/luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-unidade-atividade-fisica-5.webp",
+          "srcPequena": "images/produtos/luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-unidade-atividade-fisica-5-320.webp",
           "alt": "Luva inclusiva para tetraplégicos ou pessoa com mobilidade reduzida - unidade (atividade física) — foto 5",
           "revisado": false
         },
         {
           "src": "images/produtos/luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-unidade-atividade-fisica-6.webp",
+          "srcPequena": "images/produtos/luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-unidade-atividade-fisica-6-320.webp",
           "alt": "Luva inclusiva para tetraplégicos ou pessoa com mobilidade reduzida - unidade (atividade física) — foto 6",
           "revisado": false
         }
@@ -2741,10 +2870,10 @@
     {
       "id": "102382777",
       "slug": "luva-para-contensao-e-protecao-das-maos-par",
-      "name": "Luva para contensão e proteção das mãos - Adulto - Par",
+      "name": "Luva para contenção e proteção das mãos - Adulto - Par",
       "codigo": "84",
       "intro": [
-        "Confeccionada em um tecido respirável, a Luva para contensão e proteção das mãos é um acessório de segurança utilizado em pessoas geralmente acamadas, para evitar que as mesmas arranquem sondas e cateteres ou, ainda, se machuquem.",
+        "Confeccionada em um tecido respirável, a Luva para contenção e proteção das mãos é um acessório de segurança utilizado em pessoas geralmente acamadas, para evitar que as mesmas arranquem sondas e cateteres ou, ainda, se machuquem.",
         "A Luva é um produto muito utilizado por cuidadores e familiares que cuidam de acamados.",
         "Por ser um produto versátil, pode ser usado em casa, mas também em clínicas, hospitais, centros de reabilitação entre outros."
       ],
@@ -2792,22 +2921,26 @@
       "imagens": [
         {
           "src": "images/produtos/luva-para-contensao-e-protecao-das-maos-par-1.webp",
-          "alt": "Luva para contensão e proteção das mãos - Adulto - Par — foto 1",
+          "srcPequena": "images/produtos/luva-para-contensao-e-protecao-das-maos-par-1-320.webp",
+          "alt": "Luva para contenção e proteção das mãos - Adulto - Par — foto 1",
           "revisado": false
         },
         {
           "src": "images/produtos/luva-para-contensao-e-protecao-das-maos-par-2.webp",
-          "alt": "Luva para contensão e proteção das mãos - Adulto - Par — foto 2",
+          "srcPequena": "images/produtos/luva-para-contensao-e-protecao-das-maos-par-2-320.webp",
+          "alt": "Luva para contenção e proteção das mãos - Adulto - Par — foto 2",
           "revisado": false
         },
         {
           "src": "images/produtos/luva-para-contensao-e-protecao-das-maos-par-3.webp",
-          "alt": "Luva para contensão e proteção das mãos - Adulto - Par — foto 3",
+          "srcPequena": "images/produtos/luva-para-contensao-e-protecao-das-maos-par-3-320.webp",
+          "alt": "Luva para contenção e proteção das mãos - Adulto - Par — foto 3",
           "revisado": false
         },
         {
           "src": "images/produtos/luva-para-contensao-e-protecao-das-maos-par-4.webp",
-          "alt": "Luva para contensão e proteção das mãos - Adulto - Par — foto 4",
+          "srcPequena": "images/produtos/luva-para-contensao-e-protecao-das-maos-par-4-320.webp",
+          "alt": "Luva para contenção e proteção das mãos - Adulto - Par — foto 4",
           "revisado": false
         }
       ]
@@ -2815,10 +2948,10 @@
     {
       "id": "229104265",
       "slug": "luva-para-contensao-e-protecao-das-maos-par-infantil",
-      "name": "Luva para contensão e proteção das mãos - Infantil - Par",
+      "name": "Luva para contenção e proteção das mãos - Infantil - Par",
       "codigo": "245",
       "intro": [
-        "Confeccionada em um tecido respirável, a Luva para contensão e proteção das mãos é um acessório de segurança utilizado em pessoas geralmente acamadas, para evitar que as mesmas arranquem sondas e cateteres ou, ainda, se machuquem.",
+        "Confeccionada em um tecido respirável, a Luva para contenção e proteção das mãos é um acessório de segurança utilizado em pessoas geralmente acamadas, para evitar que as mesmas arranquem sondas e cateteres ou, ainda, se machuquem.",
         "A Luva é um produto muito utilizado por cuidadores e familiares que cuidam de acamados. Por ser um produto versátil, pode ser usado em casa, mas também em clínicas, hospitais, centros de reabilitação entre outros."
       ],
       "sections": {
@@ -2864,12 +2997,14 @@
       "imagens": [
         {
           "src": "images/produtos/luva-para-contensao-e-protecao-das-maos-par-infantil-1.webp",
-          "alt": "Luva para contensão e proteção das mãos - Infantil - Par — foto 1",
+          "srcPequena": "images/produtos/luva-para-contensao-e-protecao-das-maos-par-infantil-1-320.webp",
+          "alt": "Luva para contenção e proteção das mãos - Infantil - Par — foto 1",
           "revisado": false
         },
         {
           "src": "images/produtos/luva-para-contensao-e-protecao-das-maos-par-infantil-2.webp",
-          "alt": "Luva para contensão e proteção das mãos - Infantil - Par — foto 2",
+          "srcPequena": "images/produtos/luva-para-contensao-e-protecao-das-maos-par-infantil-2-320.webp",
+          "alt": "Luva para contenção e proteção das mãos - Infantil - Par — foto 2",
           "revisado": false
         }
       ]
@@ -2921,16 +3056,19 @@
       "imagens": [
         {
           "src": "images/produtos/pulseira-restritora-par-para-tornozelos-bvga2-1.webp",
+          "srcPequena": "images/produtos/pulseira-restritora-par-para-tornozelos-bvga2-1-320.webp",
           "alt": "Restritor humanizado para membros inferiores — foto 1",
           "revisado": false
         },
         {
           "src": "images/produtos/pulseira-restritora-par-para-tornozelos-bvga2-2.webp",
+          "srcPequena": "images/produtos/pulseira-restritora-par-para-tornozelos-bvga2-2-320.webp",
           "alt": "Restritor humanizado para membros inferiores — foto 2",
           "revisado": false
         },
         {
           "src": "images/produtos/pulseira-restritora-par-para-tornozelos-bvga2-3.webp",
+          "srcPequena": "images/produtos/pulseira-restritora-par-para-tornozelos-bvga2-3-320.webp",
           "alt": "Restritor humanizado para membros inferiores — foto 3",
           "revisado": false
         }
@@ -2983,11 +3121,13 @@
       "imagens": [
         {
           "src": "images/produtos/pulseira-restritora-tornozelos-e-punhos-acamados-o-par-1.webp",
+          "srcPequena": "images/produtos/pulseira-restritora-tornozelos-e-punhos-acamados-o-par-1-320.webp",
           "alt": "Restritor humanizado para membros superiores — foto 1",
           "revisado": false
         },
         {
           "src": "images/produtos/pulseira-restritora-tornozelos-e-punhos-acamados-o-par-2.webp",
+          "srcPequena": "images/produtos/pulseira-restritora-tornozelos-e-punhos-acamados-o-par-2-320.webp",
           "alt": "Restritor humanizado para membros superiores — foto 2",
           "revisado": false
         }
@@ -3009,7 +3149,7 @@
           "Resistente."
         ],
         "indicacao": [
-          "Para aqueles que querem praticidade e independência para realizar suas tranferências."
+          "Para aqueles que querem praticidade e independência para realizar suas transferências."
         ],
         "material": [
           "Madeira."
@@ -3039,22 +3179,24 @@
       ],
       "categorias": [
         "transferencia-e-apoio",
-        "home-care",
-        "cadeira-de-rodas"
+        "home-care"
       ],
       "imagens": [
         {
           "src": "images/produtos/tabua-de-transferencia-1.webp",
+          "srcPequena": "images/produtos/tabua-de-transferencia-1-320.webp",
           "alt": "Tábua de transferência — foto 1",
           "revisado": false
         },
         {
           "src": "images/produtos/tabua-de-transferencia-2.webp",
+          "srcPequena": "images/produtos/tabua-de-transferencia-2-320.webp",
           "alt": "Tábua de transferência — foto 2",
           "revisado": false
         },
         {
           "src": "images/produtos/tabua-de-transferencia-3.webp",
+          "srcPequena": "images/produtos/tabua-de-transferencia-3-320.webp",
           "alt": "Tábua de transferência — foto 3",
           "revisado": false
         }
@@ -3066,7 +3208,7 @@
       "name": "Trocador 3 em 1",
       "codigo": "88",
       "intro": [
-        "O Trocador 3 em 1 possui múltiplas funções. além de ser um trocador de fraldas, é também perfeito para fazer tranferências e ótimo para proteger o lençol."
+        "O Trocador 3 em 1 possui múltiplas funções. além de ser um trocador de fraldas, é também perfeito para fazer transferências e ótimo para proteger o lençol."
       ],
       "sections": {
         "caracteristicas": [
@@ -3081,7 +3223,7 @@
         ],
         "indicacao": [
           "Ótimo para quem deseja praticidade e múltiplas funções em um só produto",
-          "Indicado para quem precisa fazer tranferências, trocar fraldas e proteger lençol."
+          "Indicado para quem precisa fazer transferências, trocar fraldas e proteger lençol."
         ],
         "material": [
           "Primeira camada feita de tecido 100% de algodão",
@@ -3116,31 +3258,37 @@
       "imagens": [
         {
           "src": "images/produtos/trocador-3-em-1-1.webp",
+          "srcPequena": "images/produtos/trocador-3-em-1-1-320.webp",
           "alt": "Trocador 3 em 1 — foto 1",
           "revisado": false
         },
         {
           "src": "images/produtos/trocador-3-em-1-2.webp",
+          "srcPequena": "images/produtos/trocador-3-em-1-2-320.webp",
           "alt": "Trocador 3 em 1 — foto 2",
           "revisado": false
         },
         {
           "src": "images/produtos/trocador-3-em-1-3.webp",
+          "srcPequena": "images/produtos/trocador-3-em-1-3-320.webp",
           "alt": "Trocador 3 em 1 — foto 3",
           "revisado": false
         },
         {
           "src": "images/produtos/trocador-3-em-1-4.webp",
+          "srcPequena": "images/produtos/trocador-3-em-1-4-320.webp",
           "alt": "Trocador 3 em 1 — foto 4",
           "revisado": false
         },
         {
           "src": "images/produtos/trocador-3-em-1-5.webp",
+          "srcPequena": "images/produtos/trocador-3-em-1-5-320.webp",
           "alt": "Trocador 3 em 1 — foto 5",
           "revisado": false
         },
         {
           "src": "images/produtos/trocador-3-em-1-6.webp",
+          "srcPequena": "images/produtos/trocador-3-em-1-6-320.webp",
           "alt": "Trocador 3 em 1 — foto 6",
           "revisado": false
         }
@@ -3198,11 +3346,13 @@
       "imagens": [
         {
           "src": "images/produtos/trocador-de-fraldas-para-adultoimpermeavel-1.webp",
+          "srcPequena": "images/produtos/trocador-de-fraldas-para-adultoimpermeavel-1-320.webp",
           "alt": "Trocador de fraldas para adulto (impermeável) — foto 1",
           "revisado": false
         },
         {
           "src": "images/produtos/trocador-de-fraldas-para-adultoimpermeavel-2.webp",
+          "srcPequena": "images/produtos/trocador-de-fraldas-para-adultoimpermeavel-2-320.webp",
           "alt": "Trocador de fraldas para adulto (impermeável) — foto 2",
           "revisado": false
         }

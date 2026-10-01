@@ -48,6 +48,37 @@ const ORPHAN_FALLBACK = [
   [/bolsa/i, 'bolsas-inclusivas'],
 ]
 
+/** Ajustes de categoria: a categoria "colete" da loja mistura itens que não são de cadeira de rodas. */
+const CATEGORY_FIX = [
+  { match: /t[aá]bua|bolsa/i, remove: 'cadeira-de-rodas' },
+  { match: /capa para t[aá]bua/i, remove: 'cadeira-de-rodas', add: 'transferencia-e-apoio' },
+]
+
+/**
+ * Revisão de texto (auditoria, docs/04): corrige erros de digitação da loja,
+ * tira CAIXA ALTA e frases de pressão. Não muda o sentido de nada.
+ */
+const TYPOS = [
+  [/\bdefi[eê]ncia\b/gi, 'deficiência'],
+  [/\bdezenho\b/gi, 'desenho'],
+  [/\bobejtos\b/gi, 'objetos'],
+  [/\btranfer[eê]ncias\b/gi, 'transferências'],
+  [/\bmec[aâ]ncia\b/gi, 'mecânica'],
+  [/\bimperve[aá]vel\b/gi, 'impermeável'],
+  [/\bimpermer[aá]vel\b/gi, 'impermeável'],
+  [/\bcontens[aã]o\b/gi, 'contenção'],
+  [/\balimenta[cç][aã]oimperme/gi, 'alimentação impermeá'],
+]
+const PRESSURE = /(estoques? (s[aã]o )?limitados?|enquanto voc[eê] pode|n[aã]o perca|[uú]ltimas unidades)/i
+
+function cleanText(text) {
+  let t = text
+  const letters = t.replace(/[^A-Za-zÀ-ÿ]/g, '')
+  if (letters.length > 12 && letters === letters.toUpperCase()) t = t.charAt(0) + t.slice(1).toLowerCase()
+  for (const [re, fix] of TYPOS) t = t.replace(re, (m) => (m[0] === m[0].toUpperCase() ? fix[0].toUpperCase() + fix.slice(1) : fix))
+  return t.replace(/\binpi\b/gi, 'INPI')
+}
+
 const SECTION_HEADINGS = [
   ['caracteristicas', /^caracter[ií]sticas( e especifica[cç][oõ]es)?|^especifica[cç][oõ]es/i],
   ['indicacao', /^indica[cç](ão|ões|ao|oes)/i],
@@ -125,8 +156,8 @@ function structure(lines) {
       if (rest && raw.includes(':')) sections[current].push(rest)
       continue
     }
-    const line = raw.replace(/^[-•]\s*/, '').replace(/;$/, '').trim()
-    if (!line) continue
+    const line = cleanText(raw.replace(/^[-•]\s*/, '').replace(/;$/, '').trim())
+    if (!line || PRESSURE.test(line)) continue
     if (current) sections[current].push(line)
     else intro.push(line)
   }
@@ -181,7 +212,7 @@ async function parseProduct(slug) {
     if (og) hashes = [og[1]]
   }
 
-  return { id, slug, name: name.trim(), codigo: codRaw?.trim() ?? null, intro, sections, faq, flags, variants, hashes }
+  return { id, slug, name: cleanText(name.trim()), codigo: codRaw?.trim() ?? null, intro, sections, faq, flags, variants, hashes }
 }
 
 async function exists(p) {
@@ -235,19 +266,32 @@ async function main() {
       const hit = ORPHAN_FALLBACK.find(([re]) => re.test(p.name))
       cats = hit ? [hit[1]] : []
     }
+    for (const fix of CATEGORY_FIX) {
+      if (!fix.match.test(p.name)) continue
+      cats = cats.filter((c) => c !== fix.remove)
+      if (fix.add && !cats.includes(fix.add)) cats.push(fix.add)
+    }
     const imagens = []
     for (const [i, hash] of p.hashes.slice(0, 8).entries()) {
       const file = `${p.slug}-${i + 1}.webp`
-      if (DOWNLOAD_IMAGES && !(await exists(join(IMG_DIR, file)))) {
+      const small = `${p.slug}-${i + 1}-320.webp` // versão leve para celular (srcset)
+      const cdn = (size) => `https://acdn-us.mitiendanube.com/stores/001/631/980/products/${hash}-${size}-0.webp`
+      if (DOWNLOAD_IMAGES) {
         try {
-          await writeFile(join(IMG_DIR, file), await get(`https://acdn-us.mitiendanube.com/stores/001/631/980/products/${hash}-640-0.webp`, { binary: true }))
+          if (!(await exists(join(IMG_DIR, file)))) await writeFile(join(IMG_DIR, file), await get(cdn(640), { binary: true }))
         } catch (err) {
           console.warn('  ! imagem falhou:', err.message)
           continue
         }
+        try {
+          if (!(await exists(join(IMG_DIR, small)))) await writeFile(join(IMG_DIR, small), await get(cdn(320), { binary: true }))
+        } catch {
+          /* sem versão pequena: o site usa a de 640px */
+        }
       }
       imagens.push({
         src: `images/produtos/${file}`,
+        ...((await exists(join(IMG_DIR, small))) ? { srcPequena: `images/produtos/${small}` } : {}),
         // Texto alternativo provisório: a equipe de QA/Acessibilidade deve trocar
         // por uma descrição real da foto e marcar revisado = true (História 2.2).
         alt: `${p.name} — foto ${i + 1}`,

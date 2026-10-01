@@ -6,7 +6,15 @@ import { asset } from '../../lib/format'
  * Imagem que não deixa buraco na página (edge case 5):
  * se a foto não carregar, mostra um quadro com o texto alternativo visível.
  */
-export function SafeImage({ src, alt, className = '', ...rest }: ImgHTMLAttributes<HTMLImageElement> & { src?: string; alt: string }) {
+export function SafeImage({
+  src,
+  small,
+  sizes = '(max-width: 640px) 50vw, 320px',
+  alt,
+  className = '',
+  ...rest
+}: ImgHTMLAttributes<HTMLImageElement> & { src?: string; small?: string; alt: string }) {
+  const url = (path: string) => (path.startsWith('http') ? path : asset(path))
   const [failed, setFailed] = useState(!src)
 
   if (failed) {
@@ -27,7 +35,9 @@ export function SafeImage({ src, alt, className = '', ...rest }: ImgHTMLAttribut
       loading="lazy"
       decoding="async"
       {...rest}
-      src={src!.startsWith('http') ? src : asset(src!)}
+      src={url(src!)}
+      // Celular baixa a foto de 320px; tela grande ou retina baixa a de 640px.
+      {...(small ? { srcSet: `${url(small)} 320w, ${url(src!)} 640w`, sizes } : {})}
       alt={alt}
       onError={() => setFailed(true)}
       className={className}

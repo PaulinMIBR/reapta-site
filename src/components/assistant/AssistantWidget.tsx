@@ -178,7 +178,7 @@ function BotMessage({ m, onChip }: { m: AssistantReply; onChip: (v: string) => v
                   to={`/produto/${p.slug}`}
                   className="flex items-center gap-3 rounded-[var(--radius-control)] border border-line p-2 text-ink no-underline hover:border-ink"
                 >
-                  <SafeImage src={p.imagens[0]?.src} alt="" width={64} height={64} className="size-16 shrink-0 rounded-md object-contain" />
+                  <SafeImage src={p.imagens[0]?.src} small={p.imagens[0]?.srcPequena} sizes="64px" alt="" width={64} height={64} className="size-16 shrink-0 rounded-md object-contain" />
                   <span className="min-w-0">
                     <span className="line-clamp-2 font-medium">{p.name}</span>
                     <span className="text-sm text-muted">{formatPrice(Math.min(...p.variants.map((v) => v.preco)))}</span>

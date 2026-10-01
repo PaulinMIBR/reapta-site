@@ -31,6 +31,8 @@ export function ProductCard({ product, headingLevel = 3 }: { product: Product; h
       <div className="relative overflow-hidden rounded-[var(--radius-card)] bg-canvas transition duration-300 ease-[var(--ease-out-expo)] group-hover:-translate-y-1 group-hover:shadow-[var(--shadow-lift)]">
         <SafeImage
           src={product.imagens[0]?.src}
+          small={product.imagens[0]?.srcPequena}
+          sizes="(max-width: 768px) 45vw, 300px"
           alt=""
           width={640}
           height={640}
