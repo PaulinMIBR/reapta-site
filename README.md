@@ -39,7 +39,7 @@ npm run dev      # abre o site em http://localhost:5173
 reapta-site/
 ├── PRODUCT.md               Quem usa, para quê, o que não pode ser inventado
 ├── DESIGN.md                Design System: cores, tipografia, forma, movimento
-├── docs/                    Problema/personas, backlog e arquitetura
+├── docs/                    Problema/personas, backlog, arquitetura e auditoria
 │   └── referencias/         PDFs originais entregues pelo grupo
 ├── public/
 │   ├── brand/               Logos da Reapta
