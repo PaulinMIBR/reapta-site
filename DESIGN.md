@@ -48,7 +48,7 @@ Inter (variável). Títulos 700–800 com tracking −0,03em. Escala: no hero, "
 
 ## Movimento
 
-- **Momento principal:** a frase do hero ("Procuro algo para ___") troca de situação sozinha a cada 4,2s (`swap`, desfocado → nítido); uma barra de progresso preta embaixo mostra quando vem a próxima e é ela que dispara a troca e os produtos daquela situação entram em leque (`deal`, 640ms, ease-out exponencial). Pausa só com o foco do teclado no hero (passar o mouse não pausa). Com "reduzir movimento" ligado, a frase troca sem animação. Nada no hero é clicável para trocar a frase.
+- **Momento principal:** a frase do hero ("Procuro algo para ___") troca de situação sozinha a cada 4,2s (`swap`, desfocado → nítido); uma barra de progresso preta embaixo mostra quando vem a próxima e é ela que dispara a troca e os produtos daquela situação entram em leque (`deal`, 640ms, ease-out exponencial). Pausa com o foco do teclado no hero e para de vez com "Pausar animações" no painel de Acessibilidade. Com "reduzir movimento" ligado, a frase troca sem animação. Nada no hero é clicável para trocar a frase.
 - **Feedback:** hover dos cards (sobe 4px, foto aumenta 4%), aviso flutuante desliza de baixo, painel do assistente sobe.
 - Nada de animação de entrada repetida em toda seção. `prefers-reduced-motion` desliga tudo.
 

@@ -13,6 +13,7 @@ import { ArrowLeft, ArrowRight, HeartHandshake, MessageCircle, MessageCircleQues
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { openAssistant } from '../components/assistant/events'
+import { useStore } from '../context/StoreContext'
 import { ProductCard } from '../components/product/ProductCard'
 import { ExternalButton } from '../components/ui/Button'
 import { SafeImage } from '../components/ui/SafeImage'
@@ -76,7 +77,10 @@ function NeedFinder() {
   const [index, setIndex] = useState(0)
   // A troca só pausa enquanto o foco do teclado está dentro do hero.
   const [focused, setFocused] = useState(false)
-  const running = !focused
+  // "Pausar animações" no painel de acessibilidade para a troca de vez (WCAG 2.2.2).
+  const { prefs } = useStore()
+  const stopped = prefs.pausarAnimacoes
+  const running = !focused && !stopped
   const [reduced] = useState(prefersReducedMotion)
   const next = () => setIndex((i) => (i + 1) % needs.length)
 
@@ -105,7 +109,7 @@ function NeedFinder() {
         src={asset('brand/hero-cuidado.webp')}
         alt=""
         aria-hidden
-        className="pointer-events-none absolute inset-0 size-full object-cover opacity-15 mix-blend-multiply blur-[2px] grayscale"
+        className="hero-fundo pointer-events-none absolute inset-0 size-full object-cover opacity-15 mix-blend-multiply blur-[2px] grayscale"
       />
       <div aria-hidden className="pointer-events-none absolute -right-48 -bottom-72 size-[46rem] rounded-full bg-[#ff8a1f]/60" />
 
@@ -144,7 +148,7 @@ function NeedFinder() {
                 )
               })}
             </div>
-            {!reduced && (
+            {!reduced && !stopped && (
               <div className="mt-5 h-1.5 w-24 overflow-hidden rounded-full bg-white/15">
                 <span
                   key={index}

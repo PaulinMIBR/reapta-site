@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from 'react'
 import type { CartItem } from '../types'
 import { load, save } from '../lib/storage'
+import { DEFAULT_PREFS, type A11yPrefs } from './preferences'
 import { cartReducer, countOf, resolveLines, subtotalOf, type CartAction, type CartLine } from './cart'
 
 /* ---------- Avisos (toasts) — feedback do sistema, item 6 do Design System ---------- */
@@ -11,13 +12,6 @@ export interface Toast {
   message: string
   /** link (`to`) ou ação na hora (`onClick`, ex.: Desfazer) */
   action?: { label: string; to: string } | { label: string; onClick: () => void }
-}
-
-/* ---------- Preferências de acessibilidade ---------- */
-export type FontSize = 'normal' | 'grande' | 'maior'
-export interface A11yPrefs {
-  fonte: FontSize
-  contraste: 'normal' | 'alto'
 }
 
 interface StoreValue {
@@ -46,7 +40,8 @@ const StoreContext = createContext<StoreValue | null>(null)
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [cart, dispatch] = useReducer(cartReducer, undefined, () => load<CartItem[]>('reapta:carrinho', []))
   const [compare, setCompare] = useState<string[]>(() => load('reapta:comparar', []))
-  const [prefs, setPrefs] = useState<A11yPrefs>(() => load('reapta:acessibilidade', { fonte: 'normal', contraste: 'normal' }))
+  // Junta com o padrão: quem salvou uma versão antiga das preferências não perde nada.
+  const [prefs, setPrefs] = useState<A11yPrefs>(() => ({ ...DEFAULT_PREFS, ...load<Partial<A11yPrefs>>('reapta:acessibilidade', {}) }))
   const [toasts, setToasts] = useState<Toast[]>([])
   const nextId = useRef(1)
 
@@ -55,8 +50,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     save('reapta:acessibilidade', prefs)
     const root = document.documentElement
+    // Cada preferência vira um atributo no <html>; o CSS (index.css) faz o resto.
     root.dataset.fonte = prefs.fonte
     root.dataset.contraste = prefs.contraste
+    root.dataset.leitura = prefs.leituraFacil ? 'facil' : 'normal'
+    root.dataset.espacamento = prefs.espacamento ? 'amplo' : 'normal'
+    root.dataset.links = prefs.destacarLinks ? 'destaque' : 'normal'
+    root.dataset.animacoes = prefs.pausarAnimacoes ? 'pausadas' : 'normal'
   }, [prefs])
 
   const dismiss = useCallback((id: number) => setToasts((t) => t.filter((x) => x.id !== id)), [])

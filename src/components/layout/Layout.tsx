@@ -8,6 +8,7 @@ import { Toaster } from '../ui/Toaster'
 import { BottomNav } from './BottomNav'
 import { Footer } from './Footer'
 import { Header } from './Header'
+import { SkipLinks } from './SkipLinks'
 import { VLibras } from './VLibras'
 
 /** Leva o foco e a rolagem para o topo a cada troca de página (leitor de tela percebe a mudança). */
@@ -62,12 +63,7 @@ export function Layout() {
   const { pathname } = useLocation()
   return (
     <>
-      <a
-        href="#conteudo"
-        className="sr-only z-50 rounded-md bg-ink px-4 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
-      >
-        Pular para o conteúdo
-      </a>
+      <SkipLinks />
       <Header />
       <RouteFocus />
       <main id="conteudo" tabIndex={-1} className="outline-none">

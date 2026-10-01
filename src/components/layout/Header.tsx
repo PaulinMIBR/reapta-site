@@ -1,11 +1,13 @@
-import { Contrast, Headset, Menu, Minus, Plus, ShoppingBag, Truck, User, X } from 'lucide-react'
+import { Headset, Menu, Minus, Plus, ShoppingBag, Truck, User, X } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { categories } from '../../data/catalog'
 import { commerce, company } from '../../data/company'
-import { useStore, type FontSize } from '../../context/StoreContext'
+import { type FontSize } from '../../context/preferences'
+import { useStore } from '../../context/StoreContext'
 import { asset, formatPrice } from '../../lib/format'
 import { whatsappLink } from '../../lib/whatsapp'
+import { AccessibilityPanel } from './AccessibilityPanel'
 import { SearchForm } from './SearchForm'
 
 const mainNav = [
@@ -60,15 +62,7 @@ function TopBar() {
             >
               <Plus aria-hidden className="size-3" />A
             </button>
-            <button
-              type="button"
-              className={`${btn} aria-pressed:bg-white aria-pressed:text-ink`}
-              aria-pressed={prefs.contraste === 'alto'}
-              onClick={() => setPrefs({ ...prefs, contraste: prefs.contraste === 'alto' ? 'normal' : 'alto' })}
-            >
-              <Contrast aria-hidden className="size-4" />
-              <span className="sr-only lg:not-sr-only">Alto contraste</span>
-            </button>
+            <AccessibilityPanel buttonClass={`${btn} ml-1 px-3`} />
           </div>
         </div>
       </div>
@@ -86,6 +80,7 @@ function MobileMenu() {
       <button
         type="button"
         onClick={() => ref.current?.showModal()}
+        id="menu-botao"
         className="grid size-12 place-items-center rounded-full transition hover:bg-canvas lg:hidden"
         aria-haspopup="dialog"
       >
@@ -166,7 +161,7 @@ export function Header() {
           <img src={asset('brand/logo-reapta.png')} alt="" width={576} height={240} className="h-11 w-auto lg:h-14" />
         </Link>
 
-        <nav aria-label="Menu principal" className="hidden lg:block">
+        <nav id="menu-principal" aria-label="Menu principal" className="hidden lg:block">
           <ul className="flex items-center gap-1">
             {mainNav.map((item) => (
               <li key={item.to}>

@@ -21,3 +21,4 @@ HTMLDialogElement.prototype.close ??= function (this: HTMLDialogElement) {
 }
 Element.prototype.scrollTo ??= function () {}
 Element.prototype.scrollBy ??= function () {}
+Element.prototype.scrollIntoView ??= function () {}

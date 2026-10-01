@@ -20,7 +20,7 @@ Protótipo do novo site da **Reapta Soluções Inclusivas** (Brasília-DF), loja
 
 ## Destaques
 
-- **Acessibilidade:** leitor de tela, teclado, ajuste de fonte, alto contraste, VLibras, textos alternativos descritivos e axe-core em todas as páginas no CI.
+- **Acessibilidade:** painel com tamanho do texto, alto contraste, amarelo no preto, fonte de leitura fácil, espaçamento e pausa de animações; VLibras; botão "Ouvir" nos produtos; atalhos do padrão eMAG (Alt+1 a Alt+4); textos alternativos descritivos; axe-core em todas as páginas no CI. Detalhes em [/acessibilidade](https://reapta.netlify.app/acessibilidade).
 - **Busca que entende o cliente:** tolera erro de digitação ("cadera de rodas"), entende sinônimos ("cadeirante", "acamado") e sugere produtos enquanto digita.
 - **Assistente Reapta:** recomenda só produtos do catálogo, admite quando não sabe, recusa assunto fora do escopo e passa para o WhatsApp.
 - **Catálogo real:** 42 produtos sincronizados de reapta.com.br por script, com descrições separadas em seções e erros de digitação corrigidos.

@@ -14,6 +14,7 @@ const Contact = lazy(() => import('./pages/Contact'))
 const Help = lazy(() => import('./pages/Help'))
 const Policy = lazy(() => import('./pages/Policy'))
 const Account = lazy(() => import('./pages/Account'))
+const AccessibilityStatement = lazy(() => import('./pages/AccessibilityStatement'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 /** Rotas do site (exportadas para os testes montarem qualquer página). */
@@ -33,6 +34,7 @@ export const routes: RouteObject[] = [
       { path: 'ajuda', element: <Help /> },
       { path: 'ajuda/:slug', element: <Policy /> },
       { path: 'conta', element: <Account /> },
+      { path: 'acessibilidade', element: <AccessibilityStatement /> },
       { path: '*', element: <NotFound /> },
     ],
   },

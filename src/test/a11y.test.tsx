@@ -18,6 +18,7 @@ const ROUTES = [
   '/ajuda/como-medir',
   '/ajuda/glossario',
   '/conta',
+  '/acessibilidade',
   '/pagina-que-nao-existe',
 ]
 

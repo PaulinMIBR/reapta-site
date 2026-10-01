@@ -1,4 +1,7 @@
 @import '@fontsource-variable/inter';
+/* Só é baixada quando a pessoa liga "Fonte de leitura fácil" no painel. */
+@import '@fontsource/atkinson-hyperlegible/400.css';
+@import '@fontsource/atkinson-hyperlegible/700.css';
 @import 'tailwindcss';
 
 /*
@@ -112,6 +115,77 @@
   --color-line-strong: #1f1f1f;
   --color-brand-ink: #7a3500;
   --color-surface: #ffffff;
+}
+
+/*
+ * Amarelo no preto (preferido por muitas pessoas com baixa visão).
+ * Inverte os próprios tokens: tudo que era branco vira preto e o texto vira amarelo
+ * (contraste 19:1), sem mexer em nenhum componente.
+ */
+:root[data-contraste='amarelo'] {
+  --color-white: #000000;
+  --color-ink: #ffff00;
+  --color-muted: #ffff00;
+  --color-canvas: #000000;
+  --color-surface: #000000;
+  --color-line: #ffff00;
+  --color-line-strong: #ffff00;
+  --color-brand: #000000;
+  --color-brand-soft: #000000;
+  --color-brand-ink: #ffff00;
+  --color-success: #7cff7c;
+  --color-success-soft: #000000;
+  --color-danger: #ff8a8a;
+  --color-danger-soft: #000000;
+  --color-warning: #ffd060;
+  --color-warning-soft: #000000;
+  --shadow-card: 0 0 0 2px #ffff00;
+  --shadow-lift: 0 0 0 2px #ffff00;
+  color-scheme: dark;
+}
+/* Fotos com fundo branco "somem" com multiply sobre preto: volta ao normal. */
+:root[data-contraste='amarelo'] img {
+  mix-blend-mode: normal !important;
+}
+:root[data-contraste='amarelo'] .hero-fundo {
+  display: none;
+}
+:root[data-contraste='amarelo'] footer img {
+  filter: brightness(0);
+}
+
+/* Fonte de leitura fácil: Atkinson Hyperlegible (Braille Institute, baixa visão). */
+:root[data-leitura='facil'] body {
+  font-family: 'Atkinson Hyperlegible', system-ui, sans-serif;
+}
+
+/* Espaçamento de texto da WCAG 1.4.12: ajuda dislexia e baixa visão. */
+:root[data-espacamento='amplo'] body *:not(svg, svg *) {
+  line-height: 1.6 !important;
+  letter-spacing: 0.12em !important;
+  word-spacing: 0.16em !important;
+}
+:root[data-espacamento='amplo'] main p {
+  margin-bottom: 1em;
+}
+
+/* Destacar links: sublinhado grosso e fundo, fácil de achar na página. */
+:root[data-links='destaque'] a:not(.no-underline) {
+  background: #fff3a0;
+  color: #1f1f1f !important;
+  text-decoration-thickness: 3px !important;
+  border-radius: 2px;
+  outline: 1px solid #1f1f1f;
+}
+
+/* Pausar animações: mesmo efeito de "reduzir movimento" do sistema. */
+:root[data-animacoes='pausadas'] *,
+:root[data-animacoes='pausadas'] *::before,
+:root[data-animacoes='pausadas'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }
 
 @layer base {

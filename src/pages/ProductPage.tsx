@@ -2,6 +2,7 @@ import { Check, Clock, MessageCircle, PackageCheck, Plus, SearchX, Share2, Shiel
 import { useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Gallery } from '../components/product/Gallery'
+import { ListenButton } from '../components/product/ListenButton'
 import { DiscountBadge, Price } from '../components/product/Price'
 import { ProductGrid } from '../components/product/ProductCard'
 import { ProductInfo } from '../components/product/ProductInfo'
@@ -15,6 +16,7 @@ import { getCategory, getProduct, products } from '../data/catalog'
 import { commerce } from '../data/company'
 import { reviewsFor } from '../data/reviews'
 import { MAX_COMPARE, useStore } from '../context/StoreContext'
+import { formatPrice } from '../lib/format'
 import { useTitle } from '../lib/useTitle'
 import { productQuestion, whatsappLink } from '../lib/whatsapp'
 
@@ -58,6 +60,18 @@ function ProductView({ slug }: { slug: string }) {
   const reviews = reviewsFor(product.slug)
   const related = products.filter((p) => p.id !== product.id && p.categorias.some((c) => product.categorias.includes(c))).slice(0, 4)
   const comparing = compare.includes(product.id)
+  /** O que o botão "Ouvir" lê: o essencial para decidir, na ordem em que a pessoa precisa. */
+  const spokenSummary = [
+    product.name,
+    `Preço: ${formatPrice(display.preco)}`,
+    product.intro[0],
+    product.sections.indicacao && `Para quem é indicado: ${product.sections.indicacao.join('. ')}`,
+    product.sections.tamanhos && `Tamanhos: ${product.sections.tamanhos.join('. ')}`,
+    product.sections.medidas && `Medidas: ${product.sections.medidas.join('. ')}`,
+    product.sections.material && `Material: ${product.sections.material.join('. ')}`,
+  ]
+    .filter(Boolean)
+    .join('. ')
   const lowStock = variant?.estoque != null && variant.estoque > 0 && variant.estoque <= commerce.limiteEstoqueBaixo
 
   /** Sem tamanho/modelo escolhido: mostra o erro e leva o foco até a primeira opção pendente. */
@@ -131,6 +145,10 @@ function ProductView({ slug }: { slug: string }) {
           <div className="mt-5">
             <Price variant={display} from={!variant && product.variants.some((v) => v.preco !== display.preco)} size="lg" />
             <p className="mt-1 text-sm text-muted">Pix, boleto ou cartão de crédito</p>
+          </div>
+
+          <div className="mt-4">
+            <ListenButton text={spokenSummary} />
           </div>
 
           {product.intro[0] && <p className="mt-5 text-lg">{product.intro[0]}</p>}

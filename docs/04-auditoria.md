@@ -7,7 +7,7 @@ Revisão do site inteiro feita em 01/10/2026. Prioridade: 🔴 corrigir já · �
 | Item                                                                           | Status                                                               |
 | ------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
 | Erros 1, 2, 3, 5 e 6                                                           | ✅ corrigidos                                                        |
-| Erro 4 (pausa da frase do topo)                                                | ⚠️ decisão do grupo: sem botão de pausa                              |
+| Erro 4 (pausa da frase do topo)                                                | ✅ "Pausar animações" no painel de Acessibilidade                    |
 | Texto alternativo das 40 fotos principais                                      | ✅ escrito pela IA (`src/data/alt-text.ts`), **falta revisão do QA** |
 | Foto ampliada, VLibras, Comprar agora, Desfazer, Compartilhar                  | ✅                                                                   |
 | Glossário e guia Como medir                                                    | ✅ `/ajuda/glossario` e `/ajuda/como-medir`                          |
