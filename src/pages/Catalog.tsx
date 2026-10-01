@@ -97,7 +97,7 @@ export default function Catalog() {
       <div className="container-page py-12">
         <EmptyState
           icon={SearchX}
-          title="Essa categoria não existe mais"
+          level={1} title="Essa categoria não existe mais"
           actions={categories.slice(0, 4).map((c) => (
             <Link key={c.slug} to={`/categoria/${c.slug}`} className="inline-flex min-h-11 items-center rounded-full border border-line-strong px-4 text-ink no-underline hover:border-ink">
               {c.name}

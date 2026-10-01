@@ -10,6 +10,14 @@ import { useTitle } from '../lib/useTitle'
 import { whatsappLink } from '../lib/whatsapp'
 import { policies } from './Policy'
 
+/** "Trocas e devoluções" -> "trocas-e-devolucoes": id válido para aria-labelledby (sem espaço). */
+const slugify = (s: string) =>
+  s
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+
 /** Central de ajuda / FAQ (História 3.3): perguntas agrupadas por assunto. */
 export default function Help() {
   useTitle('Ajuda e perguntas frequentes')
@@ -33,8 +41,8 @@ export default function Help() {
       <div className="mt-12 grid gap-10 lg:grid-cols-[1fr_20rem]">
         <div className="space-y-10">
           {faqGroups.map((g) => (
-            <section key={g.titulo} aria-labelledby={`faq-${g.titulo}`}>
-              <h2 id={`faq-${g.titulo}`} className="mb-2">
+            <section key={g.titulo} aria-labelledby={`faq-${slugify(g.titulo)}`}>
+              <h2 id={`faq-${slugify(g.titulo)}`} className="mb-2">
                 {g.titulo}
               </h2>
               <div className="card px-5">

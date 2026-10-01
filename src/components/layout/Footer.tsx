@@ -9,7 +9,7 @@ const linkClass = 'inline-flex min-h-11 items-center text-white/85 no-underline 
 
 export function Footer() {
   return (
-    <footer className="mt-16 bg-ink pb-24 text-white lg:pb-0">
+    <footer className="mt-16 bg-ink pb-24 text-white">
       <div className="container-page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <img src={asset('brand/logo-reapta-branco.png')} alt="Reapta" width={576} height={240} className="h-14 w-auto" />

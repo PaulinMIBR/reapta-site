@@ -23,6 +23,14 @@ export function AssistantWidget() {
   const [text, setText] = useState('')
   const [thinking, setThinking] = useState(false)
   const { pathname } = useLocation()
+  // Rolou a página: o botão flutuante encolhe para só o ícone e cobre menos conteúdo.
+  const [compact, setCompact] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setCompact(window.scrollY > 320)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   const send = (value: string) => {
     const clean = value.trim().slice(0, 300)
@@ -73,11 +81,12 @@ export function AssistantWidget() {
           dialog.current?.showModal()
           window.setTimeout(() => input.current?.focus(), 50)
         }}
-        className="fixed right-6 bottom-6 z-30 hidden min-h-14 items-center gap-2 rounded-full bg-ink pr-5 pl-4 font-semibold text-white shadow-lg transition hover:bg-black active:scale-[0.98] lg:flex"
         aria-haspopup="dialog"
+        aria-label="Abrir o Assistente Reapta"
+        className={`fixed right-6 bottom-6 z-30 hidden min-h-14 items-center gap-2 rounded-full bg-ink font-semibold text-white shadow-[var(--shadow-lift)] transition-all duration-300 ease-[var(--ease-out-expo)] hover:bg-black active:scale-[0.98] lg:flex ${compact ? 'w-14 justify-center px-0' : 'pr-5 pl-4'}`}
       >
-        <MessageCircleQuestion aria-hidden className="size-6 text-brand" />
-        Assistente Reapta
+        <MessageCircleQuestion aria-hidden className="size-6 shrink-0 text-brand" />
+        {!compact && <span aria-hidden>Assistente Reapta</span>}
       </button>
 
       <dialog

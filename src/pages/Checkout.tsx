@@ -47,7 +47,7 @@ export default function Checkout() {
   if (done) {
     return (
       <div className="container-page py-12">
-        <EmptyState icon={CheckCircle2} title="Pedido recebido!" actions={<ButtonLink to="/produtos">Continuar navegando</ButtonLink>}>
+        <EmptyState icon={CheckCircle2} level={1} title="Pedido recebido!" actions={<ButtonLink to="/produtos">Continuar navegando</ButtonLink>}>
           Esta é uma demonstração: nenhum pagamento foi feito. Na loja real, você receberia a confirmação por e-mail e
           poderia acompanhar o pedido.
         </EmptyState>
@@ -58,7 +58,7 @@ export default function Checkout() {
   if (!lines.length) {
     return (
       <div className="container-page py-12">
-        <EmptyState icon={ShoppingBag} title="Não há itens para finalizar" actions={<ButtonLink to="/produtos">Ver produtos</ButtonLink>} />
+        <EmptyState icon={ShoppingBag} level={1} title="Não há itens para finalizar" actions={<ButtonLink to="/produtos">Ver produtos</ButtonLink>} />
       </div>
     )
   }

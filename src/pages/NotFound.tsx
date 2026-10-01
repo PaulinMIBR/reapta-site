@@ -11,6 +11,7 @@ export default function NotFound() {
     <div className="container-page py-12">
       <EmptyState
         icon={Compass}
+        level={1}
         title="Não encontramos esta página"
         actions={
           <>

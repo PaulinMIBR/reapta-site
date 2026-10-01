@@ -1,6 +1,6 @@
-import { Check, Clock, MessageCircle, PackageCheck, Plus, SearchX, ShieldCheck, ShoppingBag, Star } from 'lucide-react'
-import { useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { Check, Clock, MessageCircle, PackageCheck, Plus, SearchX, Share2, ShieldCheck, ShoppingBag, Star, Zap } from 'lucide-react'
+import { useRef, useState } from 'react'
+import { useNavigate, useParams } from 'react-router-dom'
 import { Gallery } from '../components/product/Gallery'
 import { DiscountBadge, Price } from '../components/product/Price'
 import { ProductGrid } from '../components/product/ProductCard'
@@ -26,7 +26,7 @@ export default function ProductPage() {
   if (!product) {
     return (
       <div className="container-page py-12">
-        <EmptyState icon={SearchX} title="Produto não encontrado" actions={<ButtonLink to="/produtos">Ver todos os produtos</ButtonLink>}>
+        <EmptyState icon={SearchX} level={1} title="Produto não encontrado" actions={<ButtonLink to="/produtos">Ver todos os produtos</ButtonLink>}>
           Este produto saiu do catálogo ou o link mudou.
         </EmptyState>
       </div>
@@ -44,6 +44,8 @@ function ProductView({ slug }: { slug: string }) {
   const [chosen, setChosen] = useState<string[]>(product.variants.length === 1 ? product.variants[0].opcoes : [])
   const [adding, setAdding] = useState(false)
   const [error, setError] = useState('')
+  const picker = useRef<HTMLDivElement>(null)
+  const navigate = useNavigate()
 
   const variant = findVariant(product, chosen) ?? (product.variants.length === 1 ? product.variants[0] : undefined)
   const display = variant ?? product.variants.reduce((a, b) => (b.preco < a.preco ? b : a))
@@ -53,18 +55,47 @@ function ProductView({ slug }: { slug: string }) {
   const comparing = compare.includes(product.id)
   const lowStock = variant?.estoque != null && variant.estoque > 0 && variant.estoque <= commerce.limiteEstoqueBaixo
 
+  /** Sem tamanho/modelo escolhido: mostra o erro e leva o foco até a primeira opção pendente. */
+  const requireVariant = () => {
+    if (variant) return variant
+    setError(`Escolha ${groups.map((g) => g.label.toLowerCase()).join(' e ')} antes de continuar.`)
+    const pending = [...(picker.current?.querySelectorAll('fieldset') ?? [])].find((f) => !f.querySelector('input:checked'))
+    pending?.querySelector<HTMLInputElement>('input')?.focus()
+    return null
+  }
+
   const addToCart = () => {
-    if (!variant) {
-      setError(`Escolha ${groups.map((g) => g.label.toLowerCase()).join(' e ')} antes de adicionar.`)
-      return
-    }
+    const v = requireVariant()
+    if (!v) return
     setError('')
     setAdding(true)
     window.setTimeout(() => {
-      dispatch({ type: 'add', productId: product.id, variantId: variant.id, quantidade: 1 })
+      dispatch({ type: 'add', productId: product.id, variantId: v.id, quantidade: 1 })
       setAdding(false)
       notify({ tone: 'success', message: 'Produto adicionado ao carrinho!', action: { label: 'Ver carrinho', to: '/carrinho' } })
     }, 350)
+  }
+
+  /** Menos passos (persona com mobilidade reduzida): adiciona e já abre o fechamento. */
+  const buyNow = () => {
+    const v = requireVariant()
+    if (!v) return
+    dispatch({ type: 'add', productId: product.id, variantId: v.id, quantidade: 1 })
+    navigate('/checkout')
+  }
+
+  /** O familiar costuma mandar o produto para quem decide: usa o menu do celular ou cai no WhatsApp. */
+  const share = async () => {
+    const url = window.location.href
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: product.name, text: `Olha este produto da Reapta: ${product.name}`, url })
+      } catch {
+        /* pessoa cancelou o compartilhamento */
+      }
+      return
+    }
+    window.open(`https://wa.me/?text=${encodeURIComponent(`Olha este produto da Reapta: ${product.name} ${url}`)}`, '_blank', 'noopener')
   }
 
   return (
@@ -99,7 +130,7 @@ function ProductView({ slug }: { slug: string }) {
 
           {product.intro[0] && <p className="mt-5 text-lg">{product.intro[0]}</p>}
 
-          <div className="mt-6">
+          <div ref={picker} className="mt-6">
             <VariantPicker product={product} chosen={chosen} onChange={(next) => (setChosen(next), setError(''))} />
           </div>
 
@@ -121,9 +152,11 @@ function ProductView({ slug }: { slug: string }) {
               loadingText="Adicionando…"
               disabled={variant ? !variant.disponivel : false}
               icon={<ShoppingBag aria-hidden className="size-5" />}
-              className="sm:col-span-2"
             >
               Adicionar ao carrinho
+            </Button>
+            <Button variant="dark" onClick={buyNow} disabled={variant ? !variant.disponivel : false} icon={<Zap aria-hidden className="size-5" />}>
+              Comprar agora
             </Button>
             <ExternalButton href={productQuestion(product.name, variant?.opcoes)} variant="secondary" icon={<MessageCircle aria-hidden className="size-5" />}>
               Tirar dúvida no WhatsApp
@@ -137,6 +170,9 @@ function ProductView({ slug }: { slug: string }) {
               icon={comparing ? <Check aria-hidden className="size-5" /> : <Plus aria-hidden className="size-5" />}
             >
               {comparing ? 'Na comparação' : 'Comparar'}
+            </Button>
+            <Button variant="quiet" onClick={share} icon={<Share2 aria-hidden className="size-5" />} className="justify-self-start sm:col-span-2">
+              Compartilhar este produto
             </Button>
           </div>
 

@@ -141,8 +141,9 @@
   p {
     text-wrap: pretty;
   }
+  /* Link de texto sempre sublinhado: não depender só da cor (WCAG 1.4.1). */
   a {
-    @apply text-brand-ink underline-offset-4;
+    @apply text-brand-ink underline decoration-1 underline-offset-4 hover:decoration-2;
   }
 
   /* Foco visível de 2px em tudo que é interativo (Design System, item 7) */

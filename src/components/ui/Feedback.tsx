@@ -26,13 +26,27 @@ export function Alert({ tone, title, children, action }: { tone: Tone; title?: s
 }
 
 /** Estado vazio: explica o que aconteceu e oferece o próximo passo (edge case 3). */
-export function EmptyState({ icon: Icon, title, children, actions }: { icon: LucideIcon; title: string; children?: ReactNode; actions?: ReactNode }) {
+/** level=1 quando o estado vazio é a página inteira (carrinho vazio, 404): toda página precisa de um h1. */
+export function EmptyState({
+  icon: Icon,
+  title,
+  children,
+  actions,
+  level = 2,
+}: {
+  icon: LucideIcon
+  title: string
+  children?: ReactNode
+  actions?: ReactNode
+  level?: 1 | 2
+}) {
+  const Heading = level === 1 ? 'h1' : 'h2'
   return (
     <div className="flex flex-col items-center rounded-[var(--radius-card)] bg-canvas px-6 py-14 text-center">
       <span className="grid size-20 place-items-center rounded-full bg-brand">
         <Icon aria-hidden className="size-9 text-ink" />
       </span>
-      <h2 className="mt-5 text-2xl font-bold">{title}</h2>
+      <Heading className="mt-5 text-2xl font-bold tracking-[-0.02em]">{title}</Heading>
       {children && <div className="mt-2 max-w-md text-muted">{children}</div>}
       {actions && <div className="mt-6 flex flex-wrap justify-center gap-3">{actions}</div>}
     </div>

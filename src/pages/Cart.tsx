@@ -40,7 +40,7 @@ export default function Cart() {
   if (!lines.length) {
     return (
       <div className="container-page py-12">
-        <EmptyState icon={ShoppingBag} title="Seu carrinho está vazio" actions={<ButtonLink to="/produtos">Ver produtos</ButtonLink>}>
+        <EmptyState icon={ShoppingBag} level={1} title="Seu carrinho está vazio" actions={<ButtonLink to="/produtos">Ver produtos</ButtonLink>}>
           Escolha um produto e toque em “Adicionar ao carrinho”.
         </EmptyState>
       </div>
