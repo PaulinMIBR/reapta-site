@@ -1,0 +1,13 @@
+# Deploy no Netlify: cada push na main publica o site.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# React Router: qualquer endereço abre o index.html e o app decide a página.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

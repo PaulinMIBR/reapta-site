@@ -1,0 +1,45 @@
+import type { LucideIcon } from 'lucide-react'
+import type { ReactNode } from 'react'
+import { tones, type Tone } from './tones'
+
+/**
+ * Mensagens do sistema (Design System, item 6): sempre ícone + texto + cor.
+ * Nunca comunicar estado só pela cor.
+ */
+export function Alert({ tone, title, children, action }: { tone: Tone; title?: string; children?: ReactNode; action?: ReactNode }) {
+  const t = tones[tone]
+  const Icon = t.icon
+  return (
+    <div
+      role={tone === 'error' ? 'alert' : 'status'}
+      className={`flex gap-3 rounded-[var(--radius-control)] border-l-4 p-4 text-ink ${t.box}`}
+    >
+      <Icon aria-hidden className={`mt-0.5 size-5 shrink-0 ${t.iconClass}`} />
+      <div className="min-w-0 flex-1">
+        <span className="sr-only">{t.label}: </span>
+        {title && <p className="font-semibold">{title}</p>}
+        {children && <div className={title ? 'mt-1' : ''}>{children}</div>}
+        {action && <div className="mt-3">{action}</div>}
+      </div>
+    </div>
+  )
+}
+
+/** Estado vazio: explica o que aconteceu e oferece o próximo passo (edge case 3). */
+export function EmptyState({ icon: Icon, title, children, actions }: { icon: LucideIcon; title: string; children?: ReactNode; actions?: ReactNode }) {
+  return (
+    <div className="card flex flex-col items-center px-6 py-12 text-center">
+      <span className="grid size-16 place-items-center rounded-full bg-brand-soft">
+        <Icon aria-hidden className="size-8 text-brand-ink" />
+      </span>
+      <h2 className="mt-4 text-xl">{title}</h2>
+      {children && <div className="mt-2 max-w-md text-muted">{children}</div>}
+      {actions && <div className="mt-6 flex flex-wrap justify-center gap-3">{actions}</div>}
+    </div>
+  )
+}
+
+/** Esqueleto de carregamento (conexão lenta, edge case 12). */
+export function Skeleton({ className = '' }: { className?: string }) {
+  return <div aria-hidden className={`animate-pulse rounded-[var(--radius-control)] bg-line/70 ${className}`} />
+}

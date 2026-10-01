@@ -1,0 +1,126 @@
+@import '@fontsource-variable/inter';
+@import 'tailwindcss';
+
+/*
+ * Design System Reapta — tokens (docs/03-design-system.md)
+ * As cores vêm da documentação do grupo. Duas adições por acessibilidade (WCAG AA):
+ *  - brand-ink (#A84A00): laranja para TEXTO sobre fundo claro. #FF7A00 e #CC5F00
+ *    não atingem 4,5:1 em texto de 16px sobre branco.
+ *  - Botão primário usa texto ink (#1F1F1F) sobre #FF7A00 (6,3:1). Branco sobre
+ *    #FF7A00 daria só 2,6:1.
+ */
+@theme {
+  --font-sans: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --color-brand: #ff7a00;
+  --color-brand-strong: #cc5f00;
+  --color-brand-ink: #a84a00;
+  --color-brand-soft: #fff0e0;
+  --color-ink: #1f1f1f;
+  --color-muted: #5f6368;
+  --color-line: #e6e6e6;
+  --color-line-strong: #8a8f94;
+  --color-surface: #f7f7f8;
+  --color-success: #16803c;
+  --color-success-soft: #e8f5ec;
+  --color-danger: #c62828;
+  --color-danger-soft: #fdecec;
+  --color-warning: #a15c00;
+  --color-warning-soft: #fff4e0;
+
+  --radius-control: 10px;
+  --radius-card: 16px;
+
+  --text-display: clamp(2rem, 1.2rem + 3.6vw, 3.75rem);
+  --text-display--line-height: 1.08;
+}
+
+/* Ajustes de acessibilidade escolhidos pelo usuário (barra superior) */
+:root {
+  font-size: 100%;
+  color-scheme: light;
+}
+:root[data-fonte='grande'] {
+  font-size: 112.5%;
+}
+:root[data-fonte='maior'] {
+  font-size: 125%;
+}
+:root[data-contraste='alto'] {
+  --color-muted: #1f1f1f;
+  --color-line: #5f6368;
+  --color-line-strong: #1f1f1f;
+  --color-brand-ink: #7a3500;
+  --color-surface: #ffffff;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-white font-sans text-base text-ink antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-semibold tracking-tight text-ink;
+    text-wrap: balance;
+  }
+  h1 {
+    @apply text-[2rem] leading-tight;
+  }
+  h2 {
+    @apply text-2xl leading-snug;
+  }
+  h3 {
+    @apply text-xl leading-snug;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a {
+    @apply text-brand-ink underline-offset-4;
+  }
+
+  /* Foco visível de 2px em tudo que é interativo (Design System, item 7) */
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .on-brand :focus-visible {
+    outline-color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6;
+  }
+  .card {
+    @apply rounded-[var(--radius-card)] border border-line bg-white;
+  }
+  .eyebrow {
+    @apply text-sm font-semibold tracking-wide text-brand-ink uppercase;
+  }
+  .prose-reapta p + p {
+    @apply mt-3;
+  }
+}
+
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}

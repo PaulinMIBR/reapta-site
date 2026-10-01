@@ -1,0 +1,3212 @@
+{
+  "fonte": "https://www.reapta.com.br",
+  "sincronizadoEm": "2026-10-01T03:48:23.966Z",
+  "categorias": [
+    {
+      "slug": "bolsas-inclusivas",
+      "name": "Bolsas inclusivas"
+    },
+    {
+      "slug": "transferencia-e-apoio",
+      "name": "Transferência e apoio"
+    },
+    {
+      "slug": "cuidados-pessoais",
+      "name": "Cuidados pessoais"
+    },
+    {
+      "slug": "home-care",
+      "name": "Linha Home Care"
+    },
+    {
+      "slug": "infantil",
+      "name": "Linha infantil"
+    },
+    {
+      "slug": "luvas-inclusivas",
+      "name": "Luvas inclusivas"
+    },
+    {
+      "slug": "cadeira-de-rodas",
+      "name": "Cadeira de rodas"
+    },
+    {
+      "slug": "cintos-e-kits",
+      "name": "Cintos e kits de contenção"
+    }
+  ],
+  "linksQuebrados": [
+    "bolsa-para-cadeira-de-rodas-com-velcro"
+  ],
+  "produtos": [
+    {
+      "id": "82506250",
+      "slug": "babador-protecao-da-roupa-para-alimentacaoimpermeravel",
+      "name": "Avental branco com bolso impermeável",
+      "codigo": "47",
+      "intro": [
+        "A hora da alimentação tem sido um momento de estresse? Frequentemente a roupa fica suja na hora do almoço ou jantar?",
+        "Não se preocupe mais com isso. A Reapta desenvolveu um babador para proteger a roupa nesses momentos.",
+        "O babador da Reapta foi criado para adultos e por isso possui o tamanho ideal para proteger a roupa."
+      ],
+      "sections": {
+        "caracteristicas": [
+          "Possui bolso de proteção para o alimento não deslizar e cair",
+          "Fácil de usar e de higienizar",
+          "Impermeável, não deixa molhar a roupa",
+          "Material resistente de alta durabilidade."
+        ],
+        "material": [
+          "Plástico branco e viés preto."
+        ],
+        "tamanhos": [
+          "Possui somente um tamanho com 65cm de comprimento e 40cm de largura.",
+          "Perguntas frequentes:",
+          "P: Como limpar?",
+          "R: Utilize um pano úmido e sabão neutro.",
+          "P: É descartável?",
+          "R: Não, o babador é reutilizável após seu uso, basta limpá-lo.",
+          "P: O babador é ipermeável?",
+          "R: Sim, feito com plástico resistente, o babador não permite que o alimento ou líquido ultrapasse.",
+          "Torne a hora da alimentação uma hora tranquila e prazerosa com o babador da Reapta."
+        ]
+      },
+      "faq": [],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": false,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "320937273",
+          "opcoes": [],
+          "preco": 68.25,
+          "precoOriginal": null,
+          "estoque": 10,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "cuidados-pessoais"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/babador-protecao-da-roupa-para-alimentacaoimpermeravel-1.webp",
+          "alt": "Avental branco com bolso impermeável — foto 1",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/babador-protecao-da-roupa-para-alimentacaoimpermeravel-2.webp",
+          "alt": "Avental branco com bolso impermeável — foto 2",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "190296277",
+      "slug": "avental-protetor-imperveavel-beanco",
+      "name": "Avental branco impermeável",
+      "codigo": "330",
+      "intro": [
+        "A hora da alimentação tem sido um momento de estresse?",
+        "Frequentemente a roupa fica suja na hora do almoço ou jantar?",
+        "Não se preocupe mais com isso. A Reapta desenvolveu um avental para proteger a roupa nesses momentos. O Avental foi criado para adultos, por isso possui o tamanho ideal para proteger a roupa."
+      ],
+      "sections": {
+        "caracteristicas": [
+          "Fácil de usar e de higienizar",
+          "Impermeável e não deixa molhar a roupa",
+          "Material resistente de alta durabilidade."
+        ],
+        "tamanhos": [
+          "possui somente um tamanho com 80 cm de comprimento e 41,5 cm de largura."
+        ]
+      },
+      "faq": [],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": true,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "763611753",
+          "opcoes": [],
+          "preco": 71.25,
+          "precoOriginal": 75,
+          "estoque": 13,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "cuidados-pessoais"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/avental-protetor-imperveavel-beanco-1.webp",
+          "alt": "Avental branco impermeável — foto 1",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/avental-protetor-imperveavel-beanco-2.webp",
+          "alt": "Avental branco impermeável — foto 2",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "102383052",
+      "slug": "avental-protetor-imperveavel",
+      "name": "Avental estampado impermeável",
+      "codigo": "75",
+      "intro": [
+        "A hora da alimentação tem sido um momento de estresse?",
+        "Frequentemente a roupa fica suja na hora do almoço ou jantar?",
+        "Não se preocupe mais com isso. A Reapta desenvolveu um avental para proteger a roupa nesses momentos. O Avental foi criado para adultos, por isso possui o tamanho ideal para proteger a roupa."
+      ],
+      "sections": {
+        "caracteristicas": [
+          "Fácil de usar e de higienizar",
+          "Impermeável e não deixa molhar a roupa",
+          "Material resistente de alta durabilidade."
+        ],
+        "tamanhos": [
+          "possui somente um tamanho com 69cm de comprimento e 42cm de largura."
+        ]
+      },
+      "faq": [],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": true,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "392913189",
+          "opcoes": [],
+          "preco": 63,
+          "precoOriginal": null,
+          "estoque": 1,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "cuidados-pessoais"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/avental-protetor-imperveavel-1.webp",
+          "alt": "Avental estampado impermeável — foto 1",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/avental-protetor-imperveavel-2.webp",
+          "alt": "Avental estampado impermeável — foto 2",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/avental-protetor-imperveavel-3.webp",
+          "alt": "Avental estampado impermeável — foto 3",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "82673770",
+      "slug": "bolsa-para-cadeira-de-rodas-com-presilha",
+      "name": "Bolsa para cadeira de rodas com presilhas",
+      "codigo": "6",
+      "intro": [
+        "Bolsa para cadeira de rodas com presilhas ajustáveis.",
+        "Essa bolsa é especialmente desenhada para cadeiras de rodas. Tem um aspecto bonito, atual e uma grande capacidade, o que vai facilitar a sua vida.",
+        "Não precisa mais se preocupar em como irá carregar o seu celular, garrafinha de água e seus obejtos costumeiros, a Reapta trouxe uma solução prática, moderna e fácil de levar para qualquer lugar.",
+        "Caracteísticas e especificações:",
+        "Excelente para carregar o material para cateterismo",
+        "Bolso externo para colocar documentos, celular e etc",
+        "Perfeito para guardar seus pertences ao alcance de suas mãos",
+        "Tem um fácil ajuste da distancia entre você e a bolsa",
+        "Possui fivelas reguláveis e ajustáveis para vários tamanhos de cadeira",
+        "Versatilidade que permite levar a bolsa em seu colo. Só dar um click e tirar as presilhas",
+        "Impermeável",
+        "Fácil de lavar."
+      ],
+      "sections": {
+        "indicacao": [
+          "Indispensável para cadeirantes que querem praticidade, segurança e não abrem mão de sair com seus pertences."
+        ],
+        "material": [
+          "Nylon preto, com alta resistência e durabilidade."
+        ],
+        "tamanhos": [
+          "19 cm de altura, 30 cm de largura e 6 cm de lateral.",
+          "Perguntas frequentes:",
+          "P: Ela é resistente?",
+          "R: Sim, sua costura e material reforçados, possibilitam essa resistência.",
+          "P: A bolsa é fácil de usar?",
+          "R: Com toda certeza, sua praticidade é uma de suas maiores qualidades.",
+          "P: Quais são as medidas da bolsa com presilha?",
+          "R: Ela tem 19 cm de altura, 30 cm de largura e 6 cm de lateral."
+        ]
+      },
+      "faq": [],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": false,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "321563582",
+          "opcoes": [],
+          "preco": 104.5,
+          "precoOriginal": 110,
+          "estoque": 16,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "bolsas-inclusivas",
+        "cadeira-de-rodas"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/bolsa-para-cadeira-de-rodas-com-presilha-1.webp",
+          "alt": "Bolsa para cadeira de rodas com presilhas — foto 1",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/bolsa-para-cadeira-de-rodas-com-presilha-2.webp",
+          "alt": "Bolsa para cadeira de rodas com presilhas — foto 2",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/bolsa-para-cadeira-de-rodas-com-presilha-3.webp",
+          "alt": "Bolsa para cadeira de rodas com presilhas — foto 3",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/bolsa-para-cadeira-de-rodas-com-presilha-4.webp",
+          "alt": "Bolsa para cadeira de rodas com presilhas — foto 4",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/bolsa-para-cadeira-de-rodas-com-presilha-5.webp",
+          "alt": "Bolsa para cadeira de rodas com presilhas — foto 5",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "82438872",
+      "slug": "bolsa-para-coletor-de-urina-sonda-vesical-na-cor-preta-incontinencia-urinaria",
+      "name": "Bolsa para coletor de urina/sonda vesical na cor preta (incontinência urinária)",
+      "codigo": "304",
+      "intro": [
+        "Bolsa para coletor de urina.",
+        "Não precisa mais ficar incomodado com os olhares e nem ter trabalho para se locomover com a sonda, a Reapta desenvolveu uma bolsa prática e leve que armazena a sonda e impede que ela fique a mostra. Ela foi pensada para devolver sua autoestima e seu estilo.",
+        "Seu grande benefício é que ela foi criada justamente para trazer confiança e total conforto.",
+        "Descrição e especificações:",
+        "Bolsa lateral",
+        "É prática",
+        "Leve para carregar sonda vesical",
+        "Possui alças reguláveis para manter a bolsa na altura ideal e indicada de acordo com a necessidade",
+        "Acopla a sonda vesical de demora com discrição."
+      ],
+      "sections": {
+        "indicacao": [
+          "Pessoas que fazem o uso de sonda vesical e querem discrição e tranquilidade no seu dia a dia.",
+          "Referência: BSV."
+        ],
+        "tamanhos": [
+          "37 cm x 28 cm.",
+          "Alça da bolsa de sonda: entre 57 cm e 170cm"
+        ],
+        "material": [
+          "Nylon impermeável. Cor Preta",
+          "Garantia de fábrica: 6 meses.",
+          "A Bolsa Reapta possui desenho industrial registrado no INPI.",
+          "Código do Produto: 304",
+          "Perguntas frequentes:",
+          "P: Essa bolsa cabe até quantos litros?",
+          "R: Ela cabe até 2L.",
+          "P: A sonda vem junto com a bolsa?",
+          "R: Não, fabricamos somente a bolsa como porta sonda que você adquire separadamente em outro lugar."
+        ]
+      },
+      "faq": [],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": false,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "320552069",
+          "opcoes": [],
+          "preco": 154.61,
+          "precoOriginal": 162.75,
+          "estoque": 16,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "bolsas-inclusivas"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/bolsa-para-coletor-de-urina-sonda-vesical-na-cor-preta-incontinencia-urinaria-1.webp",
+          "alt": "Bolsa para coletor de urina/sonda vesical na cor preta (incontinência urinária) — foto 1",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/bolsa-para-coletor-de-urina-sonda-vesical-na-cor-preta-incontinencia-urinaria-2.webp",
+          "alt": "Bolsa para coletor de urina/sonda vesical na cor preta (incontinência urinária) — foto 2",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/bolsa-para-coletor-de-urina-sonda-vesical-na-cor-preta-incontinencia-urinaria-3.webp",
+          "alt": "Bolsa para coletor de urina/sonda vesical na cor preta (incontinência urinária) — foto 3",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/bolsa-para-coletor-de-urina-sonda-vesical-na-cor-preta-incontinencia-urinaria-4.webp",
+          "alt": "Bolsa para coletor de urina/sonda vesical na cor preta (incontinência urinária) — foto 4",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/bolsa-para-coletor-de-urina-sonda-vesical-na-cor-preta-incontinencia-urinaria-5.webp",
+          "alt": "Bolsa para coletor de urina/sonda vesical na cor preta (incontinência urinária) — foto 5",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/bolsa-para-coletor-de-urina-sonda-vesical-na-cor-preta-incontinencia-urinaria-6.webp",
+          "alt": "Bolsa para coletor de urina/sonda vesical na cor preta (incontinência urinária) — foto 6",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/bolsa-para-coletor-de-urina-sonda-vesical-na-cor-preta-incontinencia-urinaria-7.webp",
+          "alt": "Bolsa para coletor de urina/sonda vesical na cor preta (incontinência urinária) — foto 7",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "102391791",
+      "slug": "cadeira-de-transferencia",
+      "name": "Cadeira de transferência",
+      "codigo": "77",
+      "intro": [
+        "A Cadeira de Tranferência é usada para transferir o paciente da cadeira de rodas para a cama, carro ou outra cadeira.",
+        "É utilizado para cuidados domiciliares e indicado para usuários de cadeira de rodas, pacientes acamados ou com fraturas no membro inferior, para pessoas com deficiência e para idosos com pouca capacidade de andar."
+      ],
+      "sections": {
+        "caracteristicas": [
+          "Possui tecido confortável",
+          "Tem alças para puxar",
+          "É reistente",
+          "Prática",
+          "Compacta para levar para qualquer lugar",
+          "De fácil uso",
+          "Possui 4 alças."
+        ],
+        "indicacao": [
+          "Perfeita para fazer a tranferência de pessoas que por algum motivo não conseguem se locomover sozinhas."
+        ],
+        "material": [
+          "Naylon"
+        ],
+        "medidas": [],
+        "tamanhos": [
+          "Comprimento: 0,97",
+          "Largura: 0,48",
+          "Entrga Imediata."
+        ]
+      },
+      "faq": [],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": false,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "392938895",
+          "opcoes": [],
+          "preco": 266.85,
+          "precoOriginal": null,
+          "estoque": 4,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "transferencia-e-apoio",
+        "home-care"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/cadeira-de-transferencia-1.webp",
+          "alt": "Cadeira de transferência — foto 1",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/cadeira-de-transferencia-2.webp",
+          "alt": "Cadeira de transferência — foto 2",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/cadeira-de-transferencia-3.webp",
+          "alt": "Cadeira de transferência — foto 3",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/cadeira-de-transferencia-4.webp",
+          "alt": "Cadeira de transferência — foto 4",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "102390670",
+      "slug": "capa-para-tabua-de-transferencia-sob-encomenda",
+      "name": "Capa para tábua de transferência",
+      "codigo": "89",
+      "intro": [
+        "Para que você leve sua Tábua de Tranferência em segurança, basta colocá-la na capa de proteção feita especificamente para ela."
+      ],
+      "sections": {
+        "caracteristicas": [
+          "Fácil de usar",
+          "Capa compacta, perfeita para levar em qualquer lugar",
+          "Dobrável",
+          "Possui alças",
+          "Resistente",
+          "De alta costura",
+          "Tem um bolso na frente para carregar pertences."
+        ],
+        "indicacao": [
+          "Para quem quer proteger a Tábua de Transferência de arranhões e quedas",
+          "Para transportar a Tábua de forma mais fácil e sem esforços."
+        ]
+      },
+      "faq": [],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": true,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "392935439",
+          "opcoes": [],
+          "preco": 169.57,
+          "precoOriginal": 178.5,
+          "estoque": 5,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "cadeira-de-rodas"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/capa-para-tabua-de-transferencia-sob-encomenda-1.webp",
+          "alt": "Capa para tábua de transferência — foto 1",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/capa-para-tabua-de-transferencia-sob-encomenda-2.webp",
+          "alt": "Capa para tábua de transferência — foto 2",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/capa-para-tabua-de-transferencia-sob-encomenda-3.webp",
+          "alt": "Capa para tábua de transferência — foto 3",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/capa-para-tabua-de-transferencia-sob-encomenda-4.webp",
+          "alt": "Capa para tábua de transferência — foto 4",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "82357145",
+      "slug": "cinto-abdominal-com-presilha-seguranca-na-cadeira-de-rodas-e-poltronas",
+      "name": "Cinto abdominal com presilha (para segurança na cadeira de rodas e poltronas)",
+      "codigo": "P=25; M=30; G=31",
+      "intro": [
+        "O Cinto de segurança modelo abdominal com presilha mantém a pessoa bem posicionada na cadeira de rodas e evita queda do corpo para a frente. Ótima para estabilizar o tronco de pacientes que se mexem muito.",
+        "Mantenha o cadeirante em segurança.",
+        "Evite quedas, machucados e lesões com o cinto abdominal da Reapta."
+      ],
+      "sections": {
+        "caracteristicas": [
+          "Fácil de usar",
+          "Possui vários tamanhos disponíveis reguláveis através das presilhas",
+          "Resistente",
+          "Lavável",
+          "Prático",
+          "Confortável",
+          "Pode ser usado em vários tipos de cadeiras de rodas."
+        ],
+        "indicacao": [
+          "Pessoas com dificuldades de se manter na cadeira de rodas com uma boa postura."
+        ],
+        "material": [
+          "Nylon emborrachado impermeável."
+        ],
+        "tamanhos": [
+          "P: entre 102cm e 112cm de circunferência (medir a cintura do cadeirante e a cadeira de rodas juntas)",
+          "M: entre 120cm e 150cm de circunferência (medir a cintura do cadeirante e a cadeira de rodas juntas)",
+          "G: entre 150cm e 180cm de circunferência (medir a cintura do cadeirante e a cadeira de rodas juntas).",
+          "Largura: 11cm"
+        ]
+      },
+      "faq": [],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": false,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "320128275",
+          "opcoes": [
+            "P"
+          ],
+          "preco": 165.36,
+          "precoOriginal": 194.55,
+          "estoque": 29,
+          "disponivel": true
+        },
+        {
+          "id": "320128276",
+          "opcoes": [
+            "G"
+          ],
+          "preco": 165.36,
+          "precoOriginal": 194.55,
+          "estoque": 26,
+          "disponivel": true
+        },
+        {
+          "id": "322612190",
+          "opcoes": [
+            "M"
+          ],
+          "preco": 165.36,
+          "precoOriginal": 194.55,
+          "estoque": 26,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "cadeira-de-rodas"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/cinto-abdominal-com-presilha-seguranca-na-cadeira-de-rodas-e-poltronas-1.webp",
+          "alt": "Cinto abdominal com presilha (para segurança na cadeira de rodas e poltronas) — foto 1",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/cinto-abdominal-com-presilha-seguranca-na-cadeira-de-rodas-e-poltronas-2.webp",
+          "alt": "Cinto abdominal com presilha (para segurança na cadeira de rodas e poltronas) — foto 2",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/cinto-abdominal-com-presilha-seguranca-na-cadeira-de-rodas-e-poltronas-3.webp",
+          "alt": "Cinto abdominal com presilha (para segurança na cadeira de rodas e poltronas) — foto 3",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/cinto-abdominal-com-presilha-seguranca-na-cadeira-de-rodas-e-poltronas-4.webp",
+          "alt": "Cinto abdominal com presilha (para segurança na cadeira de rodas e poltronas) — foto 4",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/cinto-abdominal-com-presilha-seguranca-na-cadeira-de-rodas-e-poltronas-5.webp",
+          "alt": "Cinto abdominal com presilha (para segurança na cadeira de rodas e poltronas) — foto 5",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "82454443",
+      "slug": "cinto-abdominal-com-velcro-para-academia-cadeira-de-rodas-e-outros",
+      "name": "Cinto abdominal com velcro (para academia, cadeira de rodas e outros)",
+      "codigo": "P=17; M=27; G=28; GG=29",
+      "intro": [
+        "O cinto abdominal com velcro proporciona segurança na cadeira de rodas e possui um ajuste em velcro que regula o tamanho.",
+        "Uma boa opção para cadeirantes que praticam atividades físicas se manterem mais estáveis nos aparelhos da academia, evitando deslizes ou quedas da cadeira durante a prática física."
+      ],
+      "sections": {
+        "caracteristicas": [
+          "Mantém a pessoa bem posicionada",
+          "Evita queda do corpo para frente",
+          "Segurança nas manobras",
+          "Bom para musculação",
+          "Estabilidade",
+          "Fácil de ajustar",
+          "Fechamento com velcro",
+          "Confortável."
+        ],
+        "tamanhos": [
+          "P: circunferência entre 86 cm e 92 cm de cintura",
+          "M: circunferência entre 108 cm e 115 cm de cintura",
+          "G: circunferência entre 125 cm e 135 cm de cintura",
+          "GG: circunferência entre 140 cm e 150 cm de cintura.",
+          "Largura: 10 cm."
+        ],
+        "material": [
+          "Nylon.",
+          "Ao escolher o tamanho do cinto, lembre-se de medir a cintura e a cadeira de rodas juntas!"
+        ]
+      },
+      "faq": [],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": false,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "320628269",
+          "opcoes": [
+            "P"
+          ],
+          "preco": 183.36,
+          "precoOriginal": 203.74,
+          "estoque": 27,
+          "disponivel": true
+        },
+        {
+          "id": "320628270",
+          "opcoes": [
+            "M"
+          ],
+          "preco": 183.36,
+          "precoOriginal": 203.74,
+          "estoque": 23,
+          "disponivel": true
+        },
+        {
+          "id": "320628271",
+          "opcoes": [
+            "G"
+          ],
+          "preco": 183.36,
+          "precoOriginal": 203.74,
+          "estoque": 48,
+          "disponivel": true
+        },
+        {
+          "id": "320628272",
+          "opcoes": [
+            "GG"
+          ],
+          "preco": 183.36,
+          "precoOriginal": 203.74,
+          "estoque": 18,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "cadeira-de-rodas"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/cinto-abdominal-com-velcro-para-academia-cadeira-de-rodas-e-outros-1.webp",
+          "alt": "Cinto abdominal com velcro (para academia, cadeira de rodas e outros) — foto 1",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/cinto-abdominal-com-velcro-para-academia-cadeira-de-rodas-e-outros-2.webp",
+          "alt": "Cinto abdominal com velcro (para academia, cadeira de rodas e outros) — foto 2",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/cinto-abdominal-com-velcro-para-academia-cadeira-de-rodas-e-outros-3.webp",
+          "alt": "Cinto abdominal com velcro (para academia, cadeira de rodas e outros) — foto 3",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/cinto-abdominal-com-velcro-para-academia-cadeira-de-rodas-e-outros-4.webp",
+          "alt": "Cinto abdominal com velcro (para academia, cadeira de rodas e outros) — foto 4",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/cinto-abdominal-com-velcro-para-academia-cadeira-de-rodas-e-outros-5.webp",
+          "alt": "Cinto abdominal com velcro (para academia, cadeira de rodas e outros) — foto 5",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/cinto-abdominal-com-velcro-para-academia-cadeira-de-rodas-e-outros-6.webp",
+          "alt": "Cinto abdominal com velcro (para academia, cadeira de rodas e outros) — foto 6",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "83015977",
+      "slug": "cinto-colete-infantil",
+      "name": "Cinto colete infantil",
+      "codigo": "33",
+      "intro": [
+        "O cinto colete infantil está fazendo o maior sucesso!",
+        "O cinto da Reapta foi criado para proporcionar um posicionamento adequado na cadeira de rodas e impedir que aconteçam deslizes e quedas. É importante que a criança tenha conforto na cadeira de rodas e o cinto possibilita isso de forma prática e segura."
+      ],
+      "sections": {
+        "caracteristicas": [
+          "É resistente",
+          "Confortável",
+          "Traz segurança e tranquilidade",
+          "As alças são ajustáveis e possuem proteção para deixar a peça mais confortável para quem usa",
+          "É ajustável e se adapta a várias cadeiras de rodas, e o mais importante é que deixa o seu pequeno bem seguro e protegido."
+        ],
+        "tamanhos": [
+          "Faixa pélvica: 62 cm",
+          "Alça até 80 cm",
+          "Faixa da cintura: até 146 cm."
+        ],
+        "material": [
+          "Nylon.",
+          "Cor: preto e laranja.",
+          "Ficou com alguma dúvida?",
+          "Entre em contato conosco para saber mais sobre o tamanho e adaptações.",
+          "A Reapta está sempre preocupada em levar soluções seguras para todos que usam cadeira de rodas, por isso desenvolveu uma linha infantil com produtos que dão uma excelente ajuda para as mamães e papais.",
+          "Não espere uma queda ou uma lesão grave acontecer para que você adquira o seu cinto colete infantil!"
+        ]
+      },
+      "faq": [],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": false,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "323038403",
+          "opcoes": [],
+          "preco": 262.46,
+          "precoOriginal": 276.28,
+          "estoque": 6,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "infantil"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/cinto-colete-infantil-1.webp",
+          "alt": "Cinto colete infantil — foto 1",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/cinto-colete-infantil-2.webp",
+          "alt": "Cinto colete infantil — foto 2",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/cinto-colete-infantil-3.webp",
+          "alt": "Cinto colete infantil — foto 3",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/cinto-colete-infantil-4.webp",
+          "alt": "Cinto colete infantil — foto 4",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/cinto-colete-infantil-5.webp",
+          "alt": "Cinto colete infantil — foto 5",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/cinto-colete-infantil-6.webp",
+          "alt": "Cinto colete infantil — foto 6",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "102381514",
+      "slug": "cinto-contensor-abdominal-para-acamados",
+      "name": "Cinto contensor abdominal para acamados",
+      "codigo": "79",
+      "intro": [
+        "É um produto indicado para limitar os movimentos do paciente no leito e evitar quedas.",
+        "Esse produto trará segurança ao indivíduo sem tirar seu conforto e mobilidade."
+      ],
+      "sections": {
+        "caracteristicas": [
+          "Possui material confortável",
+          "De fácil uso",
+          "Passa por debaixo da cama/maca",
+          "Tem presilhas resistentes",
+          "De alta durabilidade."
+        ],
+        "indicacao": [
+          "É ideal para pacientes que escorregam ou deslizam da cama frequentemente."
+        ],
+        "tamanhos": [
+          "Circunferência: 2m e 07cm."
+        ]
+      },
+      "faq": [],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": true,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "392907687",
+          "opcoes": [],
+          "preco": 231,
+          "precoOriginal": null,
+          "estoque": 3,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "home-care"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/cinto-contensor-abdominal-para-acamados-1.webp",
+          "alt": "Cinto contensor abdominal para acamados — foto 1",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/cinto-contensor-abdominal-para-acamados-2.webp",
+          "alt": "Cinto contensor abdominal para acamados — foto 2",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/cinto-contensor-abdominal-para-acamados-3.webp",
+          "alt": "Cinto contensor abdominal para acamados — foto 3",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "82355369",
+      "slug": "cinto-peitoral-em-v-cinto-de-seguranca-para-cadeira-de-rodas",
+      "name": "Cinto peitoral em V - Cinto de segurança para cadeira de rodas",
+      "codigo": "20",
+      "intro": [
+        "Muitas pessoas não conhecem a verdadeira importância do cinto de segurança para cadeira de rodas.",
+        "Como o próprio nome indica, trata-se de um equipamento que garante a segurança do usuário, mas também, o cinto de segurança garante que a pessoa permaneça na posição correta ao passar por trajetos acidentados, obstáculos e rampas inclinadas. Dessa forma, além de garantir o conforto, o cinto ajuda a evitar lesões.",
+        "Vale lembrar que essa é uma peça ainda mais essencial para as pessoas que têm dificuldade em manter a parte superior do corpo na posição correta.",
+        "O Cinto para cadeira de rodas - Modelo peitoral em V, é ótimo para os que querem tranquilidade e segurança nos passeios e atividades do dia a dia, mesmo usando cadeira de rodas."
+      ],
+      "sections": {
+        "caracteristicas": [
+          "A presilha ajustável se fixa e desprende facilmente, travando com segurança e liberando.",
+          "Fácil de usar",
+          "Lavável",
+          "Confortável",
+          "Pode ser facilmente removido por usuários da cadeira de rodas",
+          "Durável",
+          "Resistente",
+          "Prático",
+          "Design discreto e moderno."
+        ],
+        "indicacao": [
+          "Para aqueles que possuem fraqueza no tronco ou que necessitam de melhor posicionamento na cadeira."
+        ],
+        "tamanhos": [
+          "Expande até 1,60 cm."
+        ],
+        "material": [
+          "Feito de Nylon emborrachado impermeável"
+        ]
+      },
+      "faq": [
+        {
+          "pergunta": "Qual o tamanho do cinto?",
+          "resposta": "Passando na cintura e cadeira de rodas, ele expande até 1,60 cm. Nas compras acima de 5 unidades, oferecemos um desconto especial. Entre em contato e saiba mais!"
+        }
+      ],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": false,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "320121046",
+          "opcoes": [],
+          "preco": 203.49,
+          "precoOriginal": 239.4,
+          "estoque": 12,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "cadeira-de-rodas"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/cinto-peitoral-em-v-cinto-de-seguranca-para-cadeira-de-rodas-1.webp",
+          "alt": "Cinto peitoral em V - Cinto de segurança para cadeira de rodas — foto 1",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/cinto-peitoral-em-v-cinto-de-seguranca-para-cadeira-de-rodas-2.webp",
+          "alt": "Cinto peitoral em V - Cinto de segurança para cadeira de rodas — foto 2",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "82666626",
+      "slug": "cinto-pelvico-contensor-adulto-cinto-de-seguranca-para-cadeira-de-rodas-impermeavel",
+      "name": "Cinto pélvico contensor adulto - Cinto de segurança para cadeira de rodas (impermeável)",
+      "codigo": "P=244; M=39; G=40",
+      "intro": [
+        "Má postura na cadeira de rodas ou insegurança de quedas? Nossa criação do cinto para cadeira de rodas modelo pélvico contensor, traz a solução.",
+        "Projetado para pessoas que precisam de segurança em cadeiras de rodas e que necessitam estabilizar a posição sentada. O cinto pélvico patenteado da Reapta impede que o paciente caia e escorregue.",
+        "Agora, a solução que você sempre desejou mas não encontrava em nenhum lugar está ao seu alcance. Nós entregamos para todo o Brasil!"
+      ],
+      "sections": {
+        "caracteristicas": [
+          "Pode ser usado em poltronas",
+          "Confortável",
+          "Promove tranquilidade e segurança",
+          "Fácil e prático de ser usado",
+          "Lavável",
+          "Durável",
+          "Modelo único",
+          "Encaixe com presilha de engate rápido."
+        ],
+        "indicacao": [
+          "Pessoas com doença neurodegenerativa como o Alzheimer entre outras",
+          "Idosos",
+          "Pessoas com defiência",
+          "O CINTO CONTENSOR PÉLVICO POSSUI DEZENHO INDUSTRIAL REGISTRADO NO INPI"
+        ],
+        "tamanhos": [
+          "Infantil: ajusta até 100 cm",
+          "P: ajusta até 135 cm",
+          "G: ajusta até 158 cm.",
+          "M: ajusta até 150 cm."
+        ]
+      },
+      "faq": [
+        {
+          "pergunta": "O cinto tem tamanho?",
+          "resposta": "O cinto P ajusta para até 135 cm e o G ajusta até 158 cm para dar a volta na cadeira, com fitas e presilhas resistentes e acabamento de primeira. Caso precise de um tamanho especial, mande-nos uma mensagem que será um prazer tirar dúvidas e escolher o melhor tamanho para o seu caso."
+        },
+        {
+          "pergunta": "De qual material é feito?",
+          "resposta": "O material é feito de Nylon Acoplado, seu grande objetivo é fornecer maior consistência ao tecido escolhido sem, no entanto, perder a maleabilidade sendo um tecido de fácil manipulação."
+        },
+        {
+          "pergunta": "O cinto é resistente?",
+          "resposta": "Nossos produtos são feitos com material específico para sustentar qualquer peso. Portanto, o cinto tem alta resistência. Garanta o Cinto de Segurança Pélvico Contensor para cadeira de rodas enquanto você pode. Os estoques são limitados!"
+        }
+      ],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": false,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "322665967",
+          "opcoes": [
+            "P"
+          ],
+          "preco": 224.91,
+          "precoOriginal": 249.9,
+          "estoque": 9,
+          "disponivel": true
+        },
+        {
+          "id": "322665968",
+          "opcoes": [
+            "G"
+          ],
+          "preco": 224.91,
+          "precoOriginal": 249.9,
+          "estoque": 7,
+          "disponivel": true
+        },
+        {
+          "id": "777870821",
+          "opcoes": [
+            "M"
+          ],
+          "preco": 224.91,
+          "precoOriginal": 249.9,
+          "estoque": 10,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "cadeira-de-rodas"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/cinto-pelvico-contensor-adulto-cinto-de-seguranca-para-cadeira-de-rodas-impermeavel-1.webp",
+          "alt": "Cinto pélvico contensor adulto - Cinto de segurança para cadeira de rodas (impermeável) — foto 1",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/cinto-pelvico-contensor-adulto-cinto-de-seguranca-para-cadeira-de-rodas-impermeavel-2.webp",
+          "alt": "Cinto pélvico contensor adulto - Cinto de segurança para cadeira de rodas (impermeável) — foto 2",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/cinto-pelvico-contensor-adulto-cinto-de-seguranca-para-cadeira-de-rodas-impermeavel-3.webp",
+          "alt": "Cinto pélvico contensor adulto - Cinto de segurança para cadeira de rodas (impermeável) — foto 3",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/cinto-pelvico-contensor-adulto-cinto-de-seguranca-para-cadeira-de-rodas-impermeavel-4.webp",
+          "alt": "Cinto pélvico contensor adulto - Cinto de segurança para cadeira de rodas (impermeável) — foto 4",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/cinto-pelvico-contensor-adulto-cinto-de-seguranca-para-cadeira-de-rodas-impermeavel-5.webp",
+          "alt": "Cinto pélvico contensor adulto - Cinto de segurança para cadeira de rodas (impermeável) — foto 5",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "82936881",
+      "slug": "cinto-pelvico-contensor-infantil-cinto-de-seguranca-para-cadeira-de-rodas",
+      "name": "Cinto pélvico contensor infantil - Cinto de segurança para cadeira de rodas",
+      "codigo": "13",
+      "intro": [
+        "Quer deixar o seu pequeno seguro na cadeira de rodas? A Reapta tem a solução para os deslizes e quedas.",
+        "A segurança é fundamental e queremos te ajudar! Por isso, desenvolvemos o Contensor Pélvico Infantil para deixar os papais e mamães tranquilos e as crianças seguras na cadeira de rodas."
+      ],
+      "sections": {
+        "caracteristicas": [
+          "Confortável",
+          "Promove tranquilidade e segurança",
+          "Fácil e prático de ser usado",
+          "Lavável",
+          "Modelo único",
+          "Encaixe com presilha de engate rápido",
+          "Resistente",
+          "De alta durabilidade."
+        ],
+        "tamanhos": [
+          "Ajustável até 100 cm.",
+          "Para saber o tamanho correto, meça a cintura na altura do umbigo junto com a cadeira de rodas.",
+          "Ficou com alguma dúvida? Entre em contato, estamos à disposição para te ajudar!"
+        ]
+      },
+      "faq": [],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": false,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "322702762",
+          "opcoes": [],
+          "preco": 208.95,
+          "precoOriginal": null,
+          "estoque": 5,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "infantil"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/cinto-pelvico-contensor-infantil-cinto-de-seguranca-para-cadeira-de-rodas-1.webp",
+          "alt": "Cinto pélvico contensor infantil - Cinto de segurança para cadeira de rodas — foto 1",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/cinto-pelvico-contensor-infantil-cinto-de-seguranca-para-cadeira-de-rodas-2.webp",
+          "alt": "Cinto pélvico contensor infantil - Cinto de segurança para cadeira de rodas — foto 2",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/cinto-pelvico-contensor-infantil-cinto-de-seguranca-para-cadeira-de-rodas-3.webp",
+          "alt": "Cinto pélvico contensor infantil - Cinto de segurança para cadeira de rodas — foto 3",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/cinto-pelvico-contensor-infantil-cinto-de-seguranca-para-cadeira-de-rodas-4.webp",
+          "alt": "Cinto pélvico contensor infantil - Cinto de segurança para cadeira de rodas — foto 4",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/cinto-pelvico-contensor-infantil-cinto-de-seguranca-para-cadeira-de-rodas-5.webp",
+          "alt": "Cinto pélvico contensor infantil - Cinto de segurança para cadeira de rodas — foto 5",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/cinto-pelvico-contensor-infantil-cinto-de-seguranca-para-cadeira-de-rodas-6.webp",
+          "alt": "Cinto pélvico contensor infantil - Cinto de segurança para cadeira de rodas — foto 6",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "82353765",
+      "slug": "cinto-de-seguranca-idoso-cadeirante-colete-em-v-3em-1",
+      "name": "Colete de contenção idoso cadeirante (colete em V -3em 1)",
+      "codigo": "16",
+      "intro": [
+        "Cinto de segurança adulto três pontos: pélvico,abdominal e torácico",
+        "O Cinto de segurança em V é ótimo para pessoas que querem tranquilidade e segurança mesmo usando cadeira de rodas, para irem a passeios e fazerem atividades do dia a dia. É um produto indispensável para idosos, pessoas com deficiência ou pessoas que buscam mais segurança ao andar na cadeira de rodas.",
+        "Faixa de segurança para o tronco e parte pélvica, que mantém a pessoa bem posicionada e evita queda do corpo para frente."
+      ],
+      "sections": {
+        "caracteristicas": [
+          "Modelo colete",
+          "Ajustável nas presilhas",
+          "Fácil de colocar",
+          "Material resistente",
+          "Desing moderno",
+          "Confortável",
+          "Lavável."
+        ],
+        "indicacao": [
+          "Pessoas com fraqueza no tronco ou que necessitem de melhor posicionamento na cadeira de rodas."
+        ],
+        "material": [
+          "Nylon emborrachado impermeável"
+        ],
+        "tamanhos": [
+          "Passando na cintura e cadeira de rodas o cinto expande até 1,60 cm.",
+          "Preço especial nas compras acima de 5 unidades."
+        ]
+      },
+      "faq": [],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": false,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "320111047",
+          "opcoes": [],
+          "preco": 295.69,
+          "precoOriginal": 328.55,
+          "estoque": 16,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "cadeira-de-rodas"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/cinto-de-seguranca-idoso-cadeirante-colete-em-v-3em-1-1.webp",
+          "alt": "Colete de contenção idoso cadeirante (colete em V -3em 1) — foto 1",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/cinto-de-seguranca-idoso-cadeirante-colete-em-v-3em-1-2.webp",
+          "alt": "Colete de contenção idoso cadeirante (colete em V -3em 1) — foto 2",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/cinto-de-seguranca-idoso-cadeirante-colete-em-v-3em-1-3.webp",
+          "alt": "Colete de contenção idoso cadeirante (colete em V -3em 1) — foto 3",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "354330364",
+      "slug": "contencao-mecancia-faixa-de-torax-28qx6",
+      "name": "Contenção mecância - faixa de tórax",
+      "codigo": "335",
+      "intro": [
+        "Faixa desenvolvida especialmente para restringir movimentos de pacientes agitados, prevenir e impedir que sofram quedas oferecendo conforto e segurança.",
+        "Composição:",
+        "Tecido brim 100% algodão",
+        "Acolchoado.",
+        "Azul royal",
+        "Costuras com linha de alta resistência."
+      ],
+      "sections": {
+        "medidas": [
+          "Parte toráxica: 50 cm de comprimento por 42 cm de largura,",
+          "Tiras: 1,50 cm."
+        ]
+      },
+      "faq": [],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": false,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "1555093339",
+          "opcoes": [],
+          "preco": 220,
+          "precoOriginal": null,
+          "estoque": 5,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "cintos-e-kits"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/contencao-mecancia-faixa-de-torax-28qx6-1.webp",
+          "alt": "Contenção mecância - faixa de tórax — foto 1",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/contencao-mecancia-faixa-de-torax-28qx6-2.webp",
+          "alt": "Contenção mecância - faixa de tórax — foto 2",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "354895713",
+      "slug": "contencao-mecanica-faixas-de-torax-punhos-e-pernas-5yyuq",
+      "name": "Contenção mecânica - faixas de torax, punhos e pernas",
+      "codigo": null,
+      "intro": [
+        "Produto destinado à restrição física temporária dos movimentos do tórax, punhos e membros inferiores do paciente durante sua permanência no leito. Possui sistema de fixação por meio de tiras ajustáveis, que permitem a fixação segura aos membros do paciente e à estrutura da cama, proporcionando estabilidade e segurança durante a utilização."
+      ],
+      "sections": {
+        "material": [
+          "Tecido brim 100% algodão",
+          "Acolchoado.",
+          "Azul royal",
+          "Costuras com linha de alta resistência."
+        ],
+        "medidas": [
+          "Faixa de torax: 50 cm de comprimento e 42 cm de largura com tiras de 1,50cm de comprimento.",
+          "Faixa de punhos: 2,40 cm",
+          "Faixa de pernas: 2,40 cm."
+        ]
+      },
+      "faq": [],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": false,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "1556777701",
+          "opcoes": [],
+          "preco": 650,
+          "precoOriginal": null,
+          "estoque": 5,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "cintos-e-kits"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/contencao-mecanica-faixas-de-torax-punhos-e-pernas-5yyuq-1.webp",
+          "alt": "Contenção mecânica - faixas de torax, punhos e pernas — foto 1",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/contencao-mecanica-faixas-de-torax-punhos-e-pernas-5yyuq-2.webp",
+          "alt": "Contenção mecânica - faixas de torax, punhos e pernas — foto 2",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "354894043",
+      "slug": "contencao-mecanica-com-restritores-independentes-tecido-nylon-emborrachado-lrpz6",
+      "name": "Contenção mecânica com restritores independentes - Tecido nylon emborrachado",
+      "codigo": null,
+      "intro": [
+        "Restritor e Imobilizador humanizado para cama hospitalar e/ou prancha de fácil higienização.",
+        "A contenção mecânica é uma medida terapêutica que deve ser usada nos momentos de surtos psíquicos em pacientes acamados que necessitam conter seus movimentos e apresentam um quadro clínico de agitação psicomotora: confusão mental, agressividade ou violência em relação a si próprio, visando evitar danos a integridade física do paciente e dos profissionais da saúde."
+      ],
+      "sections": {
+        "material": [
+          "Tecido: nylon emborrachado impermeável, dupla face e prático para higienizar",
+          "Passador de ferro para maior segurança",
+          "Fita CA de polipropileno.",
+          "Velcro."
+        ],
+        "medidas": [
+          "Contensor de punhos: 36 cm / Fita Externa: 100 cm",
+          "Contensor abdominal: 1,44 m / Fita Externa: 100 cm",
+          "Contensor de tornozelos: 37,5 cm / Fita externa: 100 cm"
+        ]
+      },
+      "faq": [],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": false,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "1556770721",
+          "opcoes": [],
+          "preco": 682,
+          "precoOriginal": null,
+          "estoque": 5,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "cintos-e-kits"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/contencao-mecanica-com-restritores-independentes-tecido-nylon-emborrachado-lrpz6-1.webp",
+          "alt": "Contenção mecânica com restritores independentes - Tecido nylon emborrachado — foto 1",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "354326831",
+      "slug": "contencao-mecanica-psq-2-1pxry",
+      "name": "Contenção mecânica PSQ",
+      "codigo": "333",
+      "intro": [
+        "Descrição:",
+        "Kit de contenção mecânica para cama hospitalar e outro, com 1 faixa abdominal e 4 faixas de membros superiores e inferiores.",
+        "Produto desenvolvido especialmente para restringir os movimentos de pacientes em agitação psicomotora, prevenir e impedir quedas e/ou lesões decorrentes de mudanças bruscas de posição, retirem sondas, tubos e cateteres.",
+        "Composição:",
+        "Tecido brim 100% algodão",
+        "Acolchoado.",
+        "Azul royal",
+        "Costuras com linha de alta resistência."
+      ],
+      "sections": {
+        "medidas": [
+          "Faixa abdominal: 3,60 cm de compirmento por 20 cm de largura com orifício central quadrado com comprimento e largura de 9 cm para passagem dos pontos da faixa",
+          "Faixas de membros superiores: 2,40 cm de comprimento por 11 cm de largura com orifício central retangular com comprimento de 3,5 cm e largura de 9,5 para passagem dos pontos da faixa",
+          "Faixas de membros inferiores: 2,40 cm de comprimento por 11 cm de largura com orifício central retangular com comprimento de 3,5 cm e largura de 9,5 para passagem dos pontos da faixa."
+        ]
+      },
+      "faq": [],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": false,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "1555083905",
+          "opcoes": [],
+          "preco": 690,
+          "precoOriginal": null,
+          "estoque": 5,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "cintos-e-kits"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/contencao-mecanica-psq-2-1pxry-1.webp",
+          "alt": "Contenção mecânica PSQ — foto 1",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/contencao-mecanica-psq-2-1pxry-2.webp",
+          "alt": "Contenção mecânica PSQ — foto 2",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "354328318",
+      "slug": "contencao-mecanica-psq-1u9ah",
+      "name": "Contenção mecânica PSQ 2",
+      "codigo": "334",
+      "intro": [
+        "Descrição:",
+        "Kit de contenção mecânica (restritor e imobilizador) com 1 faixa de torax e 4 faixas de membros superiores e inferiores.",
+        "Produto desenvolvido especialmente para restringir os movimentos de pacientes em agitaçõ psicomotora, prevenir e impedir quedas e/ou lesões decorrentes de mudanças bruscas de posição, retirem sondas, tubos e cateteres.",
+        "Composição:",
+        "Tecido brim 100% algodão",
+        "Acolchoado.",
+        "Azul royal",
+        "Costuras com linha de alta resistência.",
+        "ADULTO"
+      ],
+      "sections": {
+        "medidas": [
+          "Faixa de torax: 65 cm de compirmento por 57 cm de largura",
+          "Faixas de membros superiores: 2,80 cm de comprimento por 16 cm de largura",
+          "Faixas de membros inferiores: 2,80 cm de comprimento por 16 cm de largura.",
+          "INFANTIL (SOB ENCOMENDA)",
+          "Faixa de torax: 38 cm de compirmento por 34 cm de largura",
+          "Faixas de membros superiores: 1,18 cm de comprimento por 7,5 cm de largura",
+          "Faixas de membros inferiores: 1,18 cm de comprimento por 7,5 cm de largura."
+        ]
+      },
+      "faq": [],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": false,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "1555087658",
+          "opcoes": [],
+          "preco": 760,
+          "precoOriginal": null,
+          "estoque": 5,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "cintos-e-kits"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/contencao-mecanica-psq-1u9ah-1.webp",
+          "alt": "Contenção mecânica PSQ 2 — foto 1",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/contencao-mecanica-psq-1u9ah-2.webp",
+          "alt": "Contenção mecânica PSQ 2 — foto 2",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "99379039",
+      "slug": "contensor-de-pe-para-cadeira-monobloco",
+      "name": "Contensor de pé para cadeira monobloco",
+      "codigo": "70",
+      "intro": [
+        "Você já se machucou seu pé por causa de deslize na cadeira de rodas?",
+        "Para evitar deslizes, a Reapta criou uma faixa de contenção de pé para que seu pé fique seguro em cadeiras monobloco.",
+        "A faixa é ideal para dar mais segurança e estabilidade para seus pés."
+      ],
+      "sections": {
+        "caracteristicas": [
+          "Compacto para levar em qualquer lugar",
+          "Fácil de usar",
+          "Prático",
+          "Seguro",
+          "Durável",
+          "Específico para quem usa cadeira de rodas monobloco."
+        ],
+        "indicacao": [
+          "Ótimo para pessoas que sofrem com deslizes dos pés."
+        ],
+        "tamanhos": [
+          "67,5 de comprimento e 5 de altura."
+        ],
+        "material": [
+          "Nylon e velcro."
+        ]
+      },
+      "faq": [],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": false,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "380465173",
+          "opcoes": [],
+          "preco": 50.59,
+          "precoOriginal": null,
+          "estoque": 5,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "cadeira-de-rodas"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/contensor-de-pe-para-cadeira-monobloco-1.webp",
+          "alt": "Contensor de pé para cadeira monobloco — foto 1",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/contensor-de-pe-para-cadeira-monobloco-2.webp",
+          "alt": "Contensor de pé para cadeira monobloco — foto 2",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/contensor-de-pe-para-cadeira-monobloco-3.webp",
+          "alt": "Contensor de pé para cadeira monobloco — foto 3",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/contensor-de-pe-para-cadeira-monobloco-4.webp",
+          "alt": "Contensor de pé para cadeira monobloco — foto 4",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "102391919",
+      "slug": "contensor-de-perna-e-tornozelo-duplo",
+      "name": "Contensor de pernas e tornozelos duplo",
+      "codigo": "87",
+      "intro": [
+        "O jeito mais fáci, rápido e moderno de conter as pernas na cadeira de rodas, sem dificuldade.",
+        "O Contensor de tornozelo duplo traz a segurança do Contensor Slim, mais o conforto da faixa de parturrilha. Ele é perfeito para resolver os deslizes dos pés, além de ser muito mais fácil de usar do que improvisos feitos em casa."
+      ],
+      "sections": {
+        "caracteristicas": [
+          "Modelo tornozeleira",
+          "Prático",
+          "Moderno",
+          "Lavável",
+          "Compacto",
+          "Durável",
+          "Resistente",
+          "Fácil de colocar e tirar."
+        ],
+        "indicacao": [
+          "Ótimo para conter espasmos",
+          "Manter as pernas firmes e bem posicionadas",
+          "Para quem não tem firmeza nos tornozelos."
+        ],
+        "tamanhos": [
+          "Único"
+        ],
+        "material": [
+          "nylon"
+        ],
+        "medidas": [
+          "da fita: mínimo 0,43 máximo 0,55cm",
+          "Produto sob encomenda!"
+        ]
+      },
+      "faq": [],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": true,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "689509714",
+          "opcoes": [],
+          "preco": 184,
+          "precoOriginal": null,
+          "estoque": 7,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "cadeira-de-rodas"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/contensor-de-perna-e-tornozelo-duplo-1.webp",
+          "alt": "Contensor de pernas e tornozelos duplo — foto 1",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/contensor-de-perna-e-tornozelo-duplo-2.webp",
+          "alt": "Contensor de pernas e tornozelos duplo — foto 2",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "90345737",
+      "slug": "contensor-de-perna-e-tornozelo-slim",
+      "name": "Contensor de pernas e tornozelos slim",
+      "codigo": "P=57; M=60; G=61; GG=286",
+      "intro": [
+        "O jeito mais fácil, rápido e moderno de conter as pernas na cadeira de rodas, sem dificuldade.",
+        "Conheça o novo modelo do Contensor de Perna Slim para Cadeira de Rodas da Reapta!",
+        "A versão Slim é perfeita para resolver os deslizes dos pés, além de ser muito mais fácil de usar do que improvisos feitos em casa.",
+        "Ideal para quem sofre com espasmos!"
+      ],
+      "sections": {
+        "caracteristicas": [
+          "Modelo tornozeleira",
+          "Vendido em forma de par",
+          "Prático",
+          "Moderno",
+          "Lavável",
+          "Compacto",
+          "Durável",
+          "Resistente",
+          "Fácil de colocar e tirar."
+        ],
+        "tamanhos": [
+          "P: circunferência da canela de 20 a 22 cm",
+          "M: circunferência da cadela de 22 a 32 cm",
+          "G: circunferência da canela de 32 a 42 cm.",
+          "Garanta já o seu."
+        ]
+      },
+      "faq": [],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": false,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "344319223",
+          "opcoes": [
+            "P"
+          ],
+          "preco": 108.67,
+          "precoOriginal": 120.75,
+          "estoque": 10,
+          "disponivel": true
+        },
+        {
+          "id": "344319225",
+          "opcoes": [
+            "M"
+          ],
+          "preco": 108.67,
+          "precoOriginal": 120.75,
+          "estoque": 15,
+          "disponivel": true
+        },
+        {
+          "id": "344319226",
+          "opcoes": [
+            "G"
+          ],
+          "preco": 108.67,
+          "precoOriginal": 120.75,
+          "estoque": 15,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "cadeira-de-rodas"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/contensor-de-perna-e-tornozelo-slim-1.webp",
+          "alt": "Contensor de pernas e tornozelos slim — foto 1",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/contensor-de-perna-e-tornozelo-slim-2.webp",
+          "alt": "Contensor de pernas e tornozelos slim — foto 2",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/contensor-de-perna-e-tornozelo-slim-3.webp",
+          "alt": "Contensor de pernas e tornozelos slim — foto 3",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/contensor-de-perna-e-tornozelo-slim-4.webp",
+          "alt": "Contensor de pernas e tornozelos slim — foto 4",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/contensor-de-perna-e-tornozelo-slim-5.webp",
+          "alt": "Contensor de pernas e tornozelos slim — foto 5",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/contensor-de-perna-e-tornozelo-slim-6.webp",
+          "alt": "Contensor de pernas e tornozelos slim — foto 6",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/contensor-de-perna-e-tornozelo-slim-7.webp",
+          "alt": "Contensor de pernas e tornozelos slim — foto 7",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "82526064",
+      "slug": "faixa-de-joelho",
+      "name": "Faixa de joelho",
+      "codigo": "P = 45; M = 53; G = 41",
+      "intro": [
+        "Gostaria de manter as suas pernas seguras e protegidas na cadeira de rodas? A Reapta tem a solução segura para você.",
+        "A Faixa de joelho foi desenvolvida para proporcionar qualidade de vida para pessoas que têm espasmos musculares nas pernas. Pensada para a proteção das pernas e os joelhos, sem gambiarras e quebra-galhos que podem machucar!",
+        "E pra quem é cadeirante e gosta de atividade física, a faixa de joelho também é ideal. Ela proporciona segurança e estabilidade na hora de se exercitar."
+      ],
+      "sections": {
+        "caracteristicas": [
+          "Resistente",
+          "Lavável",
+          "Prática",
+          "Compacta",
+          "Possui velcro altamente colante",
+          "Confortável",
+          "Acochoada por dentro",
+          "Possui alça para facilitar o uso e retirada pelo próprio usuário."
+        ],
+        "tamanhos": [
+          "P: entre 70 cm e 76 cm",
+          "M: entre 80 cm e 90 cm",
+          "G: entre 90 cm e 101 cm.",
+          "Largura da faixa: 5 cm.",
+          "Não fique sem a sua!",
+          "Use uma fita métrica para medir e escolha o tamanho adequado para você.",
+          "Para qualquer dúvida, nossa equipe está a disposição!"
+        ]
+      },
+      "faq": [],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": false,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "321020444",
+          "opcoes": [
+            "P"
+          ],
+          "preco": 76.52,
+          "precoOriginal": null,
+          "estoque": 19,
+          "disponivel": true
+        },
+        {
+          "id": "321020445",
+          "opcoes": [
+            "G"
+          ],
+          "preco": 76.52,
+          "precoOriginal": null,
+          "estoque": 10,
+          "disponivel": true
+        },
+        {
+          "id": "322623641",
+          "opcoes": [
+            "M"
+          ],
+          "preco": 76.52,
+          "precoOriginal": null,
+          "estoque": 18,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "cadeira-de-rodas"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/faixa-de-joelho-1.webp",
+          "alt": "Faixa de joelho — foto 1",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/faixa-de-joelho-2.webp",
+          "alt": "Faixa de joelho — foto 2",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/faixa-de-joelho-3.webp",
+          "alt": "Faixa de joelho — foto 3",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "82533510",
+      "slug": "faixa-de-panturrilha",
+      "name": "Faixa de panturrilha",
+      "codigo": "15",
+      "intro": [
+        "Quer uma opção confortável para manter seus pés seguros na cadeira? A Reapta criou a faixa de panturrilha justamente para que você os mantenha seguros de maneira discreta e confortável.",
+        "Chega de machucados por causa de deslizes dos pés!"
+      ],
+      "sections": {
+        "caracteristicas": [
+          "Macia",
+          "Discreta",
+          "Resistente",
+          "Acolchoada",
+          "Flexível",
+          "Fácil de usar",
+          "Possui velcro altamente colante",
+          "Durável",
+          "Lavável",
+          "Prática",
+          "Compacta",
+          "Design moderno."
+        ],
+        "tamanhos": [
+          "Regulável",
+          "Comprimento de 97 cm.",
+          "Devido ao seu fechamento com velcro de alta colagem, a faixa tem uma flexibilidade inigualável para que você possa regular o tamanho adequado e ajustar de acordo com a sua necessidade.",
+          "Pare de usar soluções caseiras que não te proporcionam a segurança e o conforto que você merece.",
+          "Adquira a sua faixa de panturrilha da Reapta, a melhor faixa do mercado!"
+        ]
+      },
+      "faq": [],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": false,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "321050225",
+          "opcoes": [],
+          "preco": 73.67,
+          "precoOriginal": 77.55,
+          "estoque": 13,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "cadeira-de-rodas"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/faixa-de-panturrilha-1.webp",
+          "alt": "Faixa de panturrilha — foto 1",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "88314056",
+      "slug": "faixa-de-transferencia-com-alcas-para-pernas",
+      "name": "Faixa de transferência com alças para pernas",
+      "codigo": "36, 37 e 38",
+      "intro": [
+        "A cinta funciona como um cinto de transferência abdominal com alças laterais para pegada, e alças inferiores que passam entre as pernas para dar mais controle e segurança. Auxiliam a pessoa e seu cuidador nas transferências deitado, sentado e em pé. Ajudam também no apoio ao caminhar."
+      ],
+      "sections": {
+        "indicacao": [
+          "Perfeito para pessoas com dificuldade em se movimentar e que necessitem do auxílio de terceiros para realizar suas transferências."
+        ],
+        "tamanhos": [
+          "P: mínimo 80 cm - máximo 90 cm",
+          "M: mínimo 100 cm - máximo 110 cm",
+          "G: mínimo 120 cm - máximo 130 cm.",
+          "Largura da faixa: 10 cm."
+        ],
+        "material": [
+          "Algodão e nylon",
+          "Referência: CTA.",
+          "Para tamanhos diferentes favor informar por mensagem qual tamanho deseja encomendar.",
+          "INFORMAÇÕES IMPORTANTES",
+          "Mande uma mensagem informando o tamanho da circunferência da cintura da pessoa que irá usar para podermos escolher o tamanho que melhor o atenda."
+        ]
+      },
+      "faq": [],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": false,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "336446177",
+          "opcoes": [
+            "M"
+          ],
+          "preco": 282.14,
+          "precoOriginal": null,
+          "estoque": 11,
+          "disponivel": true
+        },
+        {
+          "id": "336446181",
+          "opcoes": [
+            "G"
+          ],
+          "preco": 282.14,
+          "precoOriginal": null,
+          "estoque": 18,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "transferencia-e-apoio"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/faixa-de-transferencia-com-alcas-para-pernas-1.webp",
+          "alt": "Faixa de transferência com alças para pernas — foto 1",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/faixa-de-transferencia-com-alcas-para-pernas-2.webp",
+          "alt": "Faixa de transferência com alças para pernas — foto 2",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/faixa-de-transferencia-com-alcas-para-pernas-3.webp",
+          "alt": "Faixa de transferência com alças para pernas — foto 3",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/faixa-de-transferencia-com-alcas-para-pernas-4.webp",
+          "alt": "Faixa de transferência com alças para pernas — foto 4",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/faixa-de-transferencia-com-alcas-para-pernas-5.webp",
+          "alt": "Faixa de transferência com alças para pernas — foto 5",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/faixa-de-transferencia-com-alcas-para-pernas-6.webp",
+          "alt": "Faixa de transferência com alças para pernas — foto 6",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/faixa-de-transferencia-com-alcas-para-pernas-7.webp",
+          "alt": "Faixa de transferência com alças para pernas — foto 7",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/faixa-de-transferencia-com-alcas-para-pernas-8.webp",
+          "alt": "Faixa de transferência com alças para pernas — foto 8",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "82654014",
+      "slug": "faixa-de-transferencia-sem-alca-nas-pernas-apoio-para-os-cuidadores",
+      "name": "Faixa de transferência sem alça nas pernas (apoio para os cuidadores)",
+      "codigo": "24, 34 e 35",
+      "intro": [
+        "Insegurança na hora de fazer as transferências ?",
+        "Nossa faixa funciona como um cinto de transferência abdominal com alças laterais para pegada. Auxiliam a pessoa e seu cuidador nas transferências deitado, sentado e em pé. Ajudam também no apoio ao caminhar."
+      ],
+      "sections": {
+        "caracteristicas": [
+          "Confortável",
+          "Possui alta durabilidade",
+          "Segura",
+          "Resistente",
+          "Fácil de usar",
+          "Costura reforçada",
+          "Lavável",
+          "Possui fechamento duplo com velcro e presilha",
+          "Design moderno."
+        ],
+        "material": [
+          "Nylon"
+        ],
+        "tamanhos": [
+          "P: mínimo 80 cm - máximo 90 cm",
+          "M: mínimo 100 cm - máximo 110 cm",
+          "G: mínimo 120 cm - máximo 130 cm.",
+          "Largura da faixa: 10 cm."
+        ],
+        "indicacao": [
+          "Pessoas com dificuldade de se movimentar e que necessitem de auxílio de outras pessoas para realizar suas transferências. Pode ser colocado tanto no paciente quanto no profissional da saúde, como por exemplo, no fisioterapeuta, terapeuta ocupacional ou cuidador, como forma de apoio ao caminhar.",
+          "INFORMAÇÕES IMPORTANTES:",
+          "Para escolher qual tamanho melhor para você, meça o quadril com uma fita métrica, ou mande uma mensagem para nós informando o tamanho da circunferência do abdômen da pessoa que irá usar que poderemos escolher o tamanho que melhor o atenda."
+        ]
+      },
+      "faq": [],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": false,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "321466457",
+          "opcoes": [
+            "M"
+          ],
+          "preco": 242.55,
+          "precoOriginal": null,
+          "estoque": 10,
+          "disponivel": true
+        },
+        {
+          "id": "321466459",
+          "opcoes": [
+            "G"
+          ],
+          "preco": 242.55,
+          "precoOriginal": null,
+          "estoque": 10,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "transferencia-e-apoio"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/faixa-de-transferencia-sem-alca-nas-pernas-apoio-para-os-cuidadores-1.webp",
+          "alt": "Faixa de transferência sem alça nas pernas (apoio para os cuidadores) — foto 1",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/faixa-de-transferencia-sem-alca-nas-pernas-apoio-para-os-cuidadores-2.webp",
+          "alt": "Faixa de transferência sem alça nas pernas (apoio para os cuidadores) — foto 2",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/faixa-de-transferencia-sem-alca-nas-pernas-apoio-para-os-cuidadores-3.webp",
+          "alt": "Faixa de transferência sem alça nas pernas (apoio para os cuidadores) — foto 3",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/faixa-de-transferencia-sem-alca-nas-pernas-apoio-para-os-cuidadores-4.webp",
+          "alt": "Faixa de transferência sem alça nas pernas (apoio para os cuidadores) — foto 4",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/faixa-de-transferencia-sem-alca-nas-pernas-apoio-para-os-cuidadores-5.webp",
+          "alt": "Faixa de transferência sem alça nas pernas (apoio para os cuidadores) — foto 5",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/faixa-de-transferencia-sem-alca-nas-pernas-apoio-para-os-cuidadores-6.webp",
+          "alt": "Faixa de transferência sem alça nas pernas (apoio para os cuidadores) — foto 6",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "267852246",
+      "slug": "kit-de-contencao-mecanica-para-cama-hospitalar-tecido-automotivo",
+      "name": "Kit de contenção mecânica para cama hospitalar (Tecido Automotivo)",
+      "codigo": "241",
+      "intro": [
+        "O Kit de Contenção Mecânica (Tecido Automotivo) é a solução perfeita para garantir segurança e conforto em situações de emergência e cuidado com pacientes agitados ou em surtos psíquicos. Desenvolvido especialmente para uso em pranchas e ambulâncias, este kit humanizado é essencial para proteger tanto o paciente quanto os profissionais de saúde."
+      ],
+      "sections": {
+        "caracteristicas": [
+          "Material Durável: Produzido em tecido automotivo resistente e fácil de lavar em baixa temperatura, garantindo maior higiene e durabilidade.",
+          "Segurança Reforçada: Conta com passador de ferro e fita CA de polipropileno para uma fixação firme e segura.",
+          "Praticidade: Velcro que facilita e agiliza a aplicação, permitindo ajustes rápidos e confortáveis."
+        ],
+        "medidas": [
+          "Contensor de Tornozelos: 37.5 cm (fita externa: 100 cm)",
+          "Contensor Abdominal: 1,44 m (fita externa: 100 cm)",
+          "Contensor de Punhos: 34.5 cm (fita externa: 75 cm)"
+        ],
+        "indicacao": [
+          "Ideal para pacientes acamados que necessitam de contenção devido a agitação psicomotora, confusão mental ou agressividade. Uma medida terapêutica eficaz para proteger todos os envolvidos, promovendo um ambiente seguro e controlado.",
+          "Por que escolher nosso Kit de Contenção Mecânica?",
+          "Resistente e seguro: fabricado com atenção aos mínimos detalhes para garantir máxima proteção.",
+          "Confortável: material que respeita a pele e permite o uso prolongado sem desconforto.",
+          "Fácil de usar: aplicação rápida que facilita o trabalho dos profissionais de saúde.",
+          "Não deixe para depois! Invista na segurança e no bem-estar dos seus pacientes com o Kit de Contenção Mecânica (Tecido Automotivo). Garanta já o seu e esteja preparado para qualquer situação crítica!",
+          "Compre agora e ofereça proteção com qualidade comprovada!"
+        ]
+      },
+      "faq": [],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": false,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "1188714829",
+          "opcoes": [],
+          "preco": 746.55,
+          "precoOriginal": 829.5,
+          "estoque": 15,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "cintos-e-kits"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/kit-de-contencao-mecanica-para-cama-hospitalar-tecido-automotivo-1.webp",
+          "alt": "Kit de contenção mecânica para cama hospitalar (Tecido Automotivo) — foto 1",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "229106303",
+      "slug": "kit-de-contencao-mecanica-para-cama-hospitalar-tecido-nylon-emborrachado-adulto",
+      "name": "Kit de contenção mecânica para cama hospitalar (Tecido Nylon Emborrachado ) - adulto",
+      "codigo": "220",
+      "intro": [
+        "Kit de Contenção Mecânica Tecido Nylon Emborrachado"
+      ],
+      "sections": {
+        "medidas": [
+          "Restritor e Imobilizador humanizado para cama hospitalar de fácil higienização.",
+          "A contenção mecânica é uma medida terapêutica que deve ser usada nos momentos de surtos psíquicos em pacientes acamados que necessitam conter seus movimentos e apresentam um quadro clínico de agitação psicomotora: confusão mental, agressividade ou violência em relação a si próprio, visando evitar danos a integridade física do paciente e dos profissionais da saúde.",
+          "Contensor de Tornozelos: 37.5cm / Fita externa: 100cm",
+          "Contensor Abdominal: 1,44m / Fita Externa: 100cm",
+          "Contensor de Punhos: 34.5cm / Fita Externa: 75cm"
+        ],
+        "material": [
+          "* Tecido: nylon emborrachado impermeável, dupla face e prático para higienizar",
+          "* Passador de ferro para maior segurança",
+          "* Fita CA de polipropileno.",
+          "* Velcro."
+        ],
+        "observacao": [
+          "as medidas das fitas poderão ser alteradas conforme a necessidade do cliente."
+        ]
+      },
+      "faq": [],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": false,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "1010115239",
+          "opcoes": [],
+          "preco": 682.5,
+          "precoOriginal": null,
+          "estoque": 7,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "cintos-e-kits"
+      ],
+      "imagens": []
+    },
+    {
+      "id": "229106985",
+      "slug": "kit-de-contencao-mecanica-para-cama-hospitalar-infantil",
+      "name": "Kit de contenção mecânica para cama hospitalar infantil",
+      "codigo": "282",
+      "intro": [
+        "Kit de contenção mecânica tecido nylon emborrachado"
+      ],
+      "sections": {
+        "medidas": [
+          "Restritor e Imobilizador humanizado para cama hospitalar de fácil higienização.",
+          "A contenção mecânica é uma medida terapêutica que deve ser usada nos momentos de surtos psíquicos em pacientes acamados que necessitam conter seus movimentos e apresentam um quadro clínico de agitação psicomotora: confusão mental, agressividade ou violência em relação a si próprio, visando evitar danos a integridade física do paciente e dos profissionais da saúde.",
+          "Contensor de Tornozelos: 30cm / Fita externa: 100cm",
+          "Contensor Abdominal: 94cm / Fita Externa: 100cm",
+          "Contensor de Punhos: 26 cm / Fita Externa: 60cm"
+        ],
+        "material": [
+          "* Tecido: nylon emborrachado impermeável, dupla face e prático para higienizar",
+          "* Passador de ferro para maior segurança",
+          "* Fita CA de polipropileno",
+          "* Velcro."
+        ],
+        "observacao": [
+          "as medidas das fitas poderão ser alteradas conforme a necessidade do cliente."
+        ]
+      },
+      "faq": [],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": false,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "1010118975",
+          "opcoes": [],
+          "preco": 682.5,
+          "precoOriginal": null,
+          "estoque": 5,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "infantil",
+        "cintos-e-kits"
+      ],
+      "imagens": []
+    },
+    {
+      "id": "259530677",
+      "slug": "kit-de-contencao-mecanica-para-prancha-tecido-nylon-emborrachado",
+      "name": "Kit de contenção mecânica para maca (Tecido Nylon Emborrachado )",
+      "codigo": "224",
+      "intro": [
+        "Kit de Contenção Mecânica - Tecido Nylon Emborrachado",
+        "Proporcionando segurança e conforto, o Kit de Contenção Mecânica é a solução ideal para ambientes de emergência e cuidado. Desenvolvido para ser utilizado em pranchas e ambulâncias, este restritor e imobilizador humanizado é essencial em momentos críticos, como surtos psíquicos ou pacientes agitados. O objetivo é garantir a integridade física do paciente e dos profissionais de saúde."
+      ],
+      "sections": {
+        "caracteristicas": [
+          "- Material Durável: Confeccionado em tecido automotivo, que permite lavagem em baixa temperatura. - Segurança Adicional: Equipado com passador de ferro e fita CA de polipropileno para maior firmeza. - Facilidade de Uso: Inclui velcro que proporciona praticidade na aplicação."
+        ],
+        "medidas": [
+          "- Contensor de Tornozelos: 36 cm (Fita externa: 50 cm) - Contensor Abdominal: 1,44 m (Fita Externa: 50 cm) - Contensor de Punhos: 36 cm (Fita Externa: 32 cm)"
+        ],
+        "indicacao": [
+          "Ideal para pacientes acamados que necessitam de contenção devido a agitação psicomotora, confusão mental ou agressividade, este kit é uma medida terapêutica que visa proteger a todos os envolvidos.",
+          "Garantia de Qualidade: O Kit de Contenção Mecânica é fabricado com atenção aos detalhes, garantindo resistência e segurança em todas as situações.",
+          "Não deixe para depois! Invista na segurança e conforto dos seus pacientes. Adquira já o seu Kit de Contenção Mecânica!"
+        ]
+      },
+      "faq": [],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": false,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "1151209531",
+          "opcoes": [],
+          "preco": 682.5,
+          "precoOriginal": null,
+          "estoque": 10,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "cintos-e-kits"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/kit-de-contencao-mecanica-para-prancha-tecido-nylon-emborrachado-1.webp",
+          "alt": "Kit de contenção mecânica para maca (Tecido Nylon Emborrachado ) — foto 1",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/kit-de-contencao-mecanica-para-prancha-tecido-nylon-emborrachado-2.webp",
+          "alt": "Kit de contenção mecânica para maca (Tecido Nylon Emborrachado ) — foto 2",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "168119791",
+      "slug": "kit-de-contencao-mecanica-tecido-automotivo-dupla-face",
+      "name": "Kit de contenção mecânica para prancha (tecido automotivo)",
+      "codigo": "181",
+      "intro": [
+        "Kit de Contenção Mecânica - Tecido Automotivo"
+      ],
+      "sections": {
+        "medidas": [
+          "Restritor e Imobilizador humanizado para prancha e ambulância.",
+          "A contenção mecânica é uma medida terapêutica que deve ser usada nos momentos de surtos psíquicos, pacientes acamados que necessitam de conter seus movimentos e apresentam um quadro clínico de agitação psícomotora: confusão mental, agressividade ou violência em relação a si próprio, visando evitar danos a integridade física do paciente e dos profissionais da saúde.",
+          "Contensor de Tornozelos: 36cm / Fita externa: 50cm",
+          "Contensor Abdominal: 1,44m / Fita Externa: 50cm",
+          "Contensor de Punhos: 36cm / Fita Externa: 32cm"
+        ],
+        "material": [
+          "* Tecido automotivo ( lavagem em baixa temperatura ).",
+          "* Passador de ferro para maior segurança.",
+          "* Fita CA de polipropileno.",
+          "* Velcro."
+        ]
+      },
+      "faq": [],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": false,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "635582862",
+          "opcoes": [],
+          "preco": 746.55,
+          "precoOriginal": 829.5,
+          "estoque": 12,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "cintos-e-kits"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/kit-de-contencao-mecanica-tecido-automotivo-dupla-face-1.webp",
+          "alt": "Kit de contenção mecânica para prancha (tecido automotivo) — foto 1",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/kit-de-contencao-mecanica-tecido-automotivo-dupla-face-2.webp",
+          "alt": "Kit de contenção mecânica para prancha (tecido automotivo) — foto 2",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/kit-de-contencao-mecanica-tecido-automotivo-dupla-face-3.webp",
+          "alt": "Kit de contenção mecânica para prancha (tecido automotivo) — foto 3",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/kit-de-contencao-mecanica-tecido-automotivo-dupla-face-4.webp",
+          "alt": "Kit de contenção mecânica para prancha (tecido automotivo) — foto 4",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "100717835",
+      "slug": "luva-adaptada-modelo-sob-encomenda",
+      "name": "Luva adaptada - modelo antiderrapante (agenesia de membros)",
+      "codigo": null,
+      "intro": [
+        "Luva feita sob encomeda - unidade.",
+        "Ideal para quem deseja realizar atividade fisica ou fisioterapia."
+      ],
+      "sections": {},
+      "faq": [],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": false,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "386078480",
+          "opcoes": [],
+          "preco": 180,
+          "precoOriginal": null,
+          "estoque": 5,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "luvas-inclusivas"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/luva-adaptada-modelo-sob-encomenda-1.webp",
+          "alt": "Luva adaptada - modelo antiderrapante (agenesia de membros) — foto 1",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/luva-adaptada-modelo-sob-encomenda-2.webp",
+          "alt": "Luva adaptada - modelo antiderrapante (agenesia de membros) — foto 2",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/luva-adaptada-modelo-sob-encomenda-3.webp",
+          "alt": "Luva adaptada - modelo antiderrapante (agenesia de membros) — foto 3",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/luva-adaptada-modelo-sob-encomenda-4.webp",
+          "alt": "Luva adaptada - modelo antiderrapante (agenesia de membros) — foto 4",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/luva-adaptada-modelo-sob-encomenda-5.webp",
+          "alt": "Luva adaptada - modelo antiderrapante (agenesia de membros) — foto 5",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/luva-adaptada-modelo-sob-encomenda-6.webp",
+          "alt": "Luva adaptada - modelo antiderrapante (agenesia de membros) — foto 6",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/luva-adaptada-modelo-sob-encomenda-7.webp",
+          "alt": "Luva adaptada - modelo antiderrapante (agenesia de membros) — foto 7",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/luva-adaptada-modelo-sob-encomenda-8.webp",
+          "alt": "Luva adaptada - modelo antiderrapante (agenesia de membros) — foto 8",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "105869569",
+      "slug": "luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-par",
+      "name": "Luva inclusiva para tetraplégicos ou pessoa com mobilidade reduzida - par",
+      "codigo": "P=188; M=335; G=336",
+      "intro": [
+        "Luva Funcional Tetraplegia Fisioterapia e Reabilitação.",
+        "A falta de preensão palmar é a ausência ou diminuição da força muscular. Isso impede que a pessoa segure as coisas com firmeza. Então, a Reapta veio para solucionar esse problema.",
+        "Pra você que possui fraqueza muscular, segurar uma escova para pentear os cabelos e fazer atividades básicas podem ser ações de extrema dificuldade, mas estamos aqui para te ajudar e facilitar sua vida.",
+        "De criação exclusiva da Reapta, a Luva Adaptada é perfeita para resolver aquela sensação de não ter mais força nas mãos, além de ser muito mais resistente, funcional e prática que outras alternativas.",
+        "A Luva Inclusiva também é perfeita para praticar atividades físicas. Com ela você não precisa deixar de fazer o que gosta, nem adiar os seus treinos.",
+        "Não se preocupe mais em como fará suas atividades diárias que é necessário o uso de suas mãos. Com a Luva de Preensão Palmar, é possível segurar ferramentas, pesos de academia, coisas do dia a dia que antes eram quase impossíveis, entre outras."
+      ],
+      "sections": {
+        "caracteristicas": [
+          "Produto original, patenteado e aprovado",
+          "Alta resistência",
+          "Possui argolas de metal",
+          "Tem velcro de exclusiva duração com mais de um ano de uso",
+          "Desing moderno",
+          "Prático e leve de levar para qualquer lugar",
+          "Produto unisex",
+          "Forma de venda: par e unidade",
+          "Costura reforçada",
+          "Multiuso."
+        ],
+        "indicacao": [
+          "Para atletas de paracanoagem",
+          "Pessoas que possuem fraqueza muscular",
+          "Para tetraplégicos",
+          "Usuários de academia que têm dificuldade em segurar barras devido a falta de preensão palmar.",
+          "A luva Reapta possui dezenho industrial registrado no INPI."
+        ],
+        "material": [
+          "Neoprene e nylon.",
+          "Disponível na côr preta e laranja."
+        ],
+        "tamanhos": [
+          "PALMA",
+          "P: 12cm a 15cm- M: 16 cm a 18cm- G: 18 cm a 20cm",
+          "PUNHO",
+          "P : 11cm a 13cm",
+          "M : 13cm a 15cm",
+          "G : 15 a 18cm"
+        ]
+      },
+      "faq": [
+        {
+          "pergunta": "Posso comprar apenas para a mão direita ou esquerda?",
+          "resposta": "Sim! É somente ir no anúncio de unidade e selecionar qual das duas precisa, e fechar a compra."
+        },
+        {
+          "pergunta": "Como faço pra saber o tamanho certo pra minha mão?",
+          "resposta": "Com uma fita métrica, meça o comprimento do punho FECHADO. Meça a partir do início do punho, contornando a circunferência da mão até o início do punho na parte de cima. Para facilitar o entendimento, nas fotos do produto tem um demonstrativo de como medir."
+        },
+        {
+          "pergunta": "Como compro a unidade ?",
+          "resposta": "É simples, basta procurar pelo anúncio de unidade que também está em nosso site. Clique no botão \"comprar agora\" e garanta pelo melhor preço, sua Luva Adaptada da Reapta! Fazamos sob encomenda, entre em contato conosco!"
+        }
+      ],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": false,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "404536918",
+          "opcoes": [
+            "M",
+            "Par - luva direita e luva esquerda"
+          ],
+          "preco": 325.24,
+          "precoOriginal": null,
+          "estoque": 13,
+          "disponivel": true
+        },
+        {
+          "id": "404536920",
+          "opcoes": [
+            "G",
+            "Par - luva direita e luva esquerda"
+          ],
+          "preco": 325.24,
+          "precoOriginal": null,
+          "estoque": 12,
+          "disponivel": true
+        },
+        {
+          "id": "857295789",
+          "opcoes": [
+            "P",
+            "Par - luva direita e luva esquerda"
+          ],
+          "preco": 325.24,
+          "precoOriginal": null,
+          "estoque": 15,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "luvas-inclusivas"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-par-1.webp",
+          "alt": "Luva inclusiva para tetraplégicos ou pessoa com mobilidade reduzida - par — foto 1",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-par-2.webp",
+          "alt": "Luva inclusiva para tetraplégicos ou pessoa com mobilidade reduzida - par — foto 2",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-par-3.webp",
+          "alt": "Luva inclusiva para tetraplégicos ou pessoa com mobilidade reduzida - par — foto 3",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-par-4.webp",
+          "alt": "Luva inclusiva para tetraplégicos ou pessoa com mobilidade reduzida - par — foto 4",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-par-5.webp",
+          "alt": "Luva inclusiva para tetraplégicos ou pessoa com mobilidade reduzida - par — foto 5",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-par-6.webp",
+          "alt": "Luva inclusiva para tetraplégicos ou pessoa com mobilidade reduzida - par — foto 6",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "83195722",
+      "slug": "luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-unidade-atividade-fisica",
+      "name": "Luva inclusiva para tetraplégicos ou pessoa com mobilidade reduzida - unidade (atividade física)",
+      "codigo": "1; 2; 71, 72, 73 e 74",
+      "intro": [
+        "A falta de preensão palmar é a ausência ou diminuição da força muscular. Isso impede que a pessoa segure as coisas com firmeza. Então, a Reapta veio para solucionar esse problema.",
+        "Pra você que possui fraqueza muscular, segurar uma escova para pentear os cabelos e fazer atividades básicas podem ser ações de extrema dificuldade, mas estamos aqui para te ajudar e facilitar sua vida.",
+        "De criação exclusiva da Reapta, a Luva Adaptada é perfeita para resolver aquela sensação de não ter mais força nas mãos, além de ser muito mais resistente, funcional e prática que outras alternativas.",
+        "A Luva Inclusiva também é perfeita para praticar atividades físicas. Com ela você não precisa deixar de fazer o que gosta, nem adiar os seus treinos.",
+        "Não se preocupe mais em como fará suas atividades diárias que é necessário o uso de suas mãos. Com a Luva de Preensão Palmar, é possível segurar ferramentas, pesos de academia, coisas do dia a dia que antes eram quase impossíveis, entre outras."
+      ],
+      "sections": {
+        "caracteristicas": [
+          "Produto original, patenteado e aprovado",
+          "Alta resistência",
+          "Possui argolas de metal",
+          "Tem velcro de exclusiva duração com mais de um ano de uso",
+          "Desing moderno",
+          "Prático e leve de levar para qualquer lugar",
+          "Produto unisex",
+          "Forma de venda: par e unidade",
+          "Costura reforçada",
+          "Multiuso."
+        ],
+        "indicacao": [
+          "Para atletas de paracanoagem",
+          "Pessoas que possuem fraqueza muscular",
+          "Para tetraplégicos",
+          "Usuários de academia que têm dificuldade em segurar barras devido a falta de preensão palmar.",
+          "Disponível na côr preta"
+        ],
+        "material": [
+          "Neoprene e nylon emborrachado"
+        ],
+        "tamanhos": [
+          "PALMA",
+          "P: 112cm a 15cm",
+          "M: 16 cm a 18cm",
+          "G: 18 cm a 20cm",
+          "PUNHO",
+          "P : 11cm a 13cm",
+          "M : 13cm a 154cm",
+          "G : 15 a 18cm"
+        ],
+        "observacao": [
+          "Na galeria de fotos tem uma mão aberta que auxilia para fazer à medida"
+        ]
+      },
+      "faq": [
+        {
+          "pergunta": "Posso comprar apenas para a mão direita ou esquerda?",
+          "resposta": "Sim! É somente selecionar qual das duas precisa, e fechar a compra."
+        },
+        {
+          "pergunta": "Como faço pra saber o tamanho certo pra minha mão?",
+          "resposta": "Com uma fita métrica, meça o comprimento do punho FECHADO. Meça a partir do início do punho, contornando a circunferência da mão até o início do punho na parte de cima. Para facilitar o entndimento, nas fotos do produto tem um demonstrativo de como medir."
+        },
+        {
+          "pergunta": "Como compro o par?",
+          "resposta": "É simples, basta procurar pelo anúncio de unidade que também está em nosso site. Clique no botão \"comprar agora\" e garanta pelo melhor preço, sua Luva Adaptada da Reapta!"
+        }
+      ],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": false,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "1430882748",
+          "opcoes": [
+            "M",
+            "Luva direita"
+          ],
+          "preco": 162.64,
+          "precoOriginal": null,
+          "estoque": 14,
+          "disponivel": true
+        },
+        {
+          "id": "1430882749",
+          "opcoes": [
+            "M",
+            "Luva esquerda"
+          ],
+          "preco": 162.64,
+          "precoOriginal": null,
+          "estoque": 14,
+          "disponivel": true
+        },
+        {
+          "id": "1430882752",
+          "opcoes": [
+            "G",
+            "Luva direita"
+          ],
+          "preco": 162.64,
+          "precoOriginal": null,
+          "estoque": 15,
+          "disponivel": true
+        },
+        {
+          "id": "1430882753",
+          "opcoes": [
+            "G",
+            "Luva esquerda"
+          ],
+          "preco": 162.64,
+          "precoOriginal": null,
+          "estoque": 15,
+          "disponivel": true
+        },
+        {
+          "id": "1430882754",
+          "opcoes": [
+            "P",
+            "Luva direita"
+          ],
+          "preco": 162.64,
+          "precoOriginal": null,
+          "estoque": 15,
+          "disponivel": true
+        },
+        {
+          "id": "1430882755",
+          "opcoes": [
+            "P",
+            "Luva esquerda"
+          ],
+          "preco": 162.64,
+          "precoOriginal": null,
+          "estoque": 15,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "luvas-inclusivas"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-unidade-atividade-fisica-1.webp",
+          "alt": "Luva inclusiva para tetraplégicos ou pessoa com mobilidade reduzida - unidade (atividade física) — foto 1",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-unidade-atividade-fisica-2.webp",
+          "alt": "Luva inclusiva para tetraplégicos ou pessoa com mobilidade reduzida - unidade (atividade física) — foto 2",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-unidade-atividade-fisica-3.webp",
+          "alt": "Luva inclusiva para tetraplégicos ou pessoa com mobilidade reduzida - unidade (atividade física) — foto 3",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-unidade-atividade-fisica-4.webp",
+          "alt": "Luva inclusiva para tetraplégicos ou pessoa com mobilidade reduzida - unidade (atividade física) — foto 4",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-unidade-atividade-fisica-5.webp",
+          "alt": "Luva inclusiva para tetraplégicos ou pessoa com mobilidade reduzida - unidade (atividade física) — foto 5",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/luva-inclusiva-para-tetraplegicos-ou-pessoa-com-mobilidade-reduzida-unidade-atividade-fisica-6.webp",
+          "alt": "Luva inclusiva para tetraplégicos ou pessoa com mobilidade reduzida - unidade (atividade física) — foto 6",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "102382777",
+      "slug": "luva-para-contensao-e-protecao-das-maos-par",
+      "name": "Luva para contensão e proteção das mãos - Adulto - Par",
+      "codigo": "84",
+      "intro": [
+        "Confeccionada em um tecido respirável, a Luva para contensão e proteção das mãos é um acessório de segurança utilizado em pessoas geralmente acamadas, para evitar que as mesmas arranquem sondas e cateteres ou, ainda, se machuquem.",
+        "A Luva é um produto muito utilizado por cuidadores e familiares que cuidam de acamados.",
+        "Por ser um produto versátil, pode ser usado em casa, mas também em clínicas, hospitais, centros de reabilitação entre outros."
+      ],
+      "sections": {
+        "caracteristicas": [
+          "Possui tecido respirável",
+          "Tem uma almofada embaixo",
+          "Confortável",
+          "Prática de usar",
+          "Segura",
+          "Fecha com ferragens",
+          "Alças para fixar na grade da cama"
+        ],
+        "medidas": [
+          "Alça: 72cm",
+          "Punho: 40cm."
+        ],
+        "indicacao": [
+          "Perfeito para pessoas que apresentam riscos para si mesmas, ou que podem arrancar sondas e cateteres."
+        ],
+        "observacao": [
+          "Tamanho único ajustável."
+        ]
+      },
+      "faq": [],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": true,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "392912181",
+          "opcoes": [],
+          "preco": 162.75,
+          "precoOriginal": null,
+          "estoque": 6,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "home-care",
+        "luvas-inclusivas"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/luva-para-contensao-e-protecao-das-maos-par-1.webp",
+          "alt": "Luva para contensão e proteção das mãos - Adulto - Par — foto 1",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/luva-para-contensao-e-protecao-das-maos-par-2.webp",
+          "alt": "Luva para contensão e proteção das mãos - Adulto - Par — foto 2",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/luva-para-contensao-e-protecao-das-maos-par-3.webp",
+          "alt": "Luva para contensão e proteção das mãos - Adulto - Par — foto 3",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/luva-para-contensao-e-protecao-das-maos-par-4.webp",
+          "alt": "Luva para contensão e proteção das mãos - Adulto - Par — foto 4",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "229104265",
+      "slug": "luva-para-contensao-e-protecao-das-maos-par-infantil",
+      "name": "Luva para contensão e proteção das mãos - Infantil - Par",
+      "codigo": "245",
+      "intro": [
+        "Confeccionada em um tecido respirável, a Luva para contensão e proteção das mãos é um acessório de segurança utilizado em pessoas geralmente acamadas, para evitar que as mesmas arranquem sondas e cateteres ou, ainda, se machuquem.",
+        "A Luva é um produto muito utilizado por cuidadores e familiares que cuidam de acamados. Por ser um produto versátil, pode ser usado em casa, mas também em clínicas, hospitais, centros de reabilitação entre outros."
+      ],
+      "sections": {
+        "caracteristicas": [
+          "Possui tecido respirável",
+          "Tem uma almofada embaixo",
+          "Confortável",
+          "Prática de usar",
+          "Segura",
+          "Fecha com ferragens",
+          "Alças para fixar na grade da cama"
+        ],
+        "medidas": [
+          "Alça : 72cm",
+          "Punho: 40 cm."
+        ],
+        "indicacao": [
+          "Perfeito para crianças que apresentam riscos para si mesmas, ou que podem arrancar sondas e cateteres.",
+          "SOB ENCOMENDA"
+        ]
+      },
+      "faq": [],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": false,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "1010104288",
+          "opcoes": [],
+          "preco": 136.5,
+          "precoOriginal": null,
+          "estoque": 4,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "home-care",
+        "infantil",
+        "luvas-inclusivas"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/luva-para-contensao-e-protecao-das-maos-par-infantil-1.webp",
+          "alt": "Luva para contensão e proteção das mãos - Infantil - Par — foto 1",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/luva-para-contensao-e-protecao-das-maos-par-infantil-2.webp",
+          "alt": "Luva para contensão e proteção das mãos - Infantil - Par — foto 2",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "338258871",
+      "slug": "pulseira-restritora-par-para-tornozelos-bvga2",
+      "name": "Restritor humanizado para membros inferiores",
+      "codigo": "332",
+      "intro": [
+        "Restritor humanizado pra membros inferiores destinado a contenção temporária de pacientes. Conficcionado em material impermeável, resistente e de fácil higienização, com acolchoamento interno, fechamento por velcro de alta resistência e fecho de segurança, tiras reforçadas para fixação ao leito, custuras reforçadas, reutilizável, proporcionando conforto e segurança ao paciente durante o periodo de contenção."
+      ],
+      "sections": {
+        "material": [
+          "Nylon emborrachado",
+          "Impermeavel",
+          "Hipoalergênico",
+          "Velcro reforçado",
+          "Passador de ferro",
+          "Fita CA polipropileno."
+        ],
+        "medidas": [
+          "Corpo da pulseira: 40cm",
+          "Parte externa total: 1,45cm."
+        ],
+        "observacao": [
+          "A VENDA É DO PAR"
+        ]
+      },
+      "faq": [],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": false,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "1503454017",
+          "opcoes": [],
+          "preco": 140,
+          "precoOriginal": null,
+          "estoque": 10,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "cintos-e-kits"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/pulseira-restritora-par-para-tornozelos-bvga2-1.webp",
+          "alt": "Restritor humanizado para membros inferiores — foto 1",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/pulseira-restritora-par-para-tornozelos-bvga2-2.webp",
+          "alt": "Restritor humanizado para membros inferiores — foto 2",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/pulseira-restritora-par-para-tornozelos-bvga2-3.webp",
+          "alt": "Restritor humanizado para membros inferiores — foto 3",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "193691836",
+      "slug": "pulseira-restritora-tornozelos-e-punhos-acamados-o-par",
+      "name": "Restritor humanizado para membros superiores",
+      "codigo": "331",
+      "intro": [
+        "Restritor humanizado pra membros superiores destinado a contenção temporária de pacientes. Conficcionado em material impermeável, resistente e de fácil higienização, com acolchoamento interno, fechamento por velcro de alta resistência e fecho de segurança, tiras reforçadas para fixação ao leito, custuras reforçadas, reutilizável, proporcionando conforto e segurança ao paciente durante o periodo de contenção."
+      ],
+      "sections": {
+        "material": [
+          "Nylon emborrachado",
+          "Impermeável",
+          "Hipoalergênico",
+          "Velcro reforçado",
+          "Passador de ferro",
+          "Fita CA polipropileno."
+        ],
+        "medidas": [
+          "Corpo da pulseira: 32cm",
+          "Parte externa total: 1,45cm."
+        ],
+        "observacao": [
+          "A VENDA É DO PAR"
+        ]
+      },
+      "faq": [],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": false,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "780583390",
+          "opcoes": [],
+          "preco": 140,
+          "precoOriginal": null,
+          "estoque": 14,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "cintos-e-kits"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/pulseira-restritora-tornozelos-e-punhos-acamados-o-par-1.webp",
+          "alt": "Restritor humanizado para membros superiores — foto 1",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/pulseira-restritora-tornozelos-e-punhos-acamados-o-par-2.webp",
+          "alt": "Restritor humanizado para membros superiores — foto 2",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "102392212",
+      "slug": "tabua-de-transferencia",
+      "name": "Tábua de transferência",
+      "codigo": "85",
+      "intro": [
+        "A Tábua de Transferência é indicada para cadeirantes ou pessoas com dificuldade de locomoção.",
+        "Ela tem um recorte próprio para se adaptar na cadeira de rodas, facilita o deslizamento e é resistente ao peso."
+      ],
+      "sections": {
+        "caracteristicas": [
+          "Fácil de usar",
+          "Prática",
+          "Resistente."
+        ],
+        "indicacao": [
+          "Para aqueles que querem praticidade e independência para realizar suas tranferências."
+        ],
+        "material": [
+          "Madeira."
+        ],
+        "medidas": [
+          "Comprimento: 73,5 cm",
+          "Largura: 29,5 cm",
+          "Espessura: 1,5 mm."
+        ],
+        "observacao": []
+      },
+      "faq": [],
+      "flags": {
+        "sobEncomenda": true,
+        "entregaImediata": false,
+        "prazoEncomenda": 15
+      },
+      "variants": [
+        {
+          "id": "392939960",
+          "opcoes": [],
+          "preco": 198,
+          "precoOriginal": 220,
+          "estoque": 13,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "transferencia-e-apoio",
+        "home-care",
+        "cadeira-de-rodas"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/tabua-de-transferencia-1.webp",
+          "alt": "Tábua de transferência — foto 1",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/tabua-de-transferencia-2.webp",
+          "alt": "Tábua de transferência — foto 2",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/tabua-de-transferencia-3.webp",
+          "alt": "Tábua de transferência — foto 3",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "102391593",
+      "slug": "trocador-3-em-1",
+      "name": "Trocador 3 em 1",
+      "codigo": "88",
+      "intro": [
+        "O Trocador 3 em 1 possui múltiplas funções. além de ser um trocador de fraldas, é também perfeito para fazer tranferências e ótimo para proteger o lençol."
+      ],
+      "sections": {
+        "caracteristicas": [
+          "Leve",
+          "Fácil de usar",
+          "Resistente",
+          "Confortável",
+          "Impermeável",
+          "Prático para levar para qualquer lugar",
+          "Possui três alças em cada lateral",
+          "Possui três camadas."
+        ],
+        "indicacao": [
+          "Ótimo para quem deseja praticidade e múltiplas funções em um só produto",
+          "Indicado para quem precisa fazer tranferências, trocar fraldas e proteger lençol."
+        ],
+        "material": [
+          "Primeira camada feita de tecido 100% de algodão",
+          "Segunda camada feita de feltro",
+          "Terceira camada feita de nylon impermeável preto."
+        ],
+        "tamanhos": [
+          "Comprimento: 63 cm",
+          "Largura: 94 cm."
+        ]
+      },
+      "faq": [],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": true,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "392938331",
+          "opcoes": [],
+          "preco": 268.43,
+          "precoOriginal": 282.56,
+          "estoque": 8,
+          "disponivel": true
+        }
+      ],
+      "categorias": [
+        "transferencia-e-apoio",
+        "home-care"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/trocador-3-em-1-1.webp",
+          "alt": "Trocador 3 em 1 — foto 1",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/trocador-3-em-1-2.webp",
+          "alt": "Trocador 3 em 1 — foto 2",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/trocador-3-em-1-3.webp",
+          "alt": "Trocador 3 em 1 — foto 3",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/trocador-3-em-1-4.webp",
+          "alt": "Trocador 3 em 1 — foto 4",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/trocador-3-em-1-5.webp",
+          "alt": "Trocador 3 em 1 — foto 5",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/trocador-3-em-1-6.webp",
+          "alt": "Trocador 3 em 1 — foto 6",
+          "revisado": false
+        }
+      ]
+    },
+    {
+      "id": "82587038",
+      "slug": "trocador-de-fraldas-para-adultoimpermeavel",
+      "name": "Trocador de fraldas para adulto (impermeável)",
+      "codigo": "9",
+      "intro": [
+        "A hora da troca de fraldas tem sido um momento difícil e constantemente a roupa de cama suja?",
+        "Não precisa mais se preocupar com isso. A Reapta está aqui para te ajudar. O Trocador de Fraldas traz a proteção ideal para seu colchão e lençol. Com ele, você faz a troca de fralda de forma prática, higiênica e fácil."
+      ],
+      "sections": {
+        "caracteristicas": [
+          "Ipermeável",
+          "Lavável",
+          "Tamanho ideal para adultos",
+          "Prático",
+          "Leve e compacto para levar para qualquer lugar",
+          "Higiênico",
+          "Resistente",
+          "Durável."
+        ],
+        "material": [
+          "Plástico."
+        ],
+        "tamanhos": [
+          "Único.",
+          "Medida: 100×68.",
+          "Opção de cor disponível: Branco e viés preto.",
+          "Tire todas as suas dúvidas, nossa equipe está a disposição!"
+        ]
+      },
+      "faq": [],
+      "flags": {
+        "sobEncomenda": false,
+        "entregaImediata": false,
+        "prazoEncomenda": null
+      },
+      "variants": [
+        {
+          "id": "321207878",
+          "opcoes": [],
+          "preco": 121.28,
+          "precoOriginal": null,
+          "estoque": 0,
+          "disponivel": false
+        }
+      ],
+      "categorias": [
+        "cuidados-pessoais"
+      ],
+      "imagens": [
+        {
+          "src": "images/produtos/trocador-de-fraldas-para-adultoimpermeavel-1.webp",
+          "alt": "Trocador de fraldas para adulto (impermeável) — foto 1",
+          "revisado": false
+        },
+        {
+          "src": "images/produtos/trocador-de-fraldas-para-adultoimpermeavel-2.webp",
+          "alt": "Trocador de fraldas para adulto (impermeável) — foto 2",
+          "revisado": false
+        }
+      ]
+    }
+  ]
+}
