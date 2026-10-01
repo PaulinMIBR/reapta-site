@@ -15,7 +15,7 @@ describe('busca do catálogo', () => {
 
   it('entende "contensão" e "contenção" como a mesma palavra', () => {
     expect(normalize('contensão')).toBe(normalize('contenção'))
-    expect(names('luva contencao').some((n) => /Luva para contensão/.test(n))).toBe(true)
+    expect(names('luva contencao').some((n) => /Luva para contenção/.test(n))).toBe(true)
   })
 
   it('entende termos do dia a dia', () => {
