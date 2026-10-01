@@ -5,13 +5,13 @@
  *   app; cards brancos raio 24px; uma faixa preta; Inter 800 apertada.
  * STORY: entende o que a Reapta resolve -> vê produtos reais da sua situação ->
  *   abre categoria, pergunta ao assistente ou chama no WhatsApp.
- * FIRST VIEWPORT: frase gigante com a necessidade editável à esquerda, leque de
- *   3 produtos reais à direita; ação principal preta logo abaixo da frase.
+ * FIRST VIEWPORT: frase gigante com a necessidade escolhida (pílulas abaixo) à
+ *   esquerda, leque de 3 produtos reais à direita; ação principal preta.
  * FORM: referência "bem perto do Banco Inter" fixada pelo usuário (sem sorteio).
  */
-import { ArrowLeft, ArrowRight, ChevronDown, HeartHandshake, MessageCircle, MessageCircleQuestion, Truck } from 'lucide-react'
-import { useRef, useState, type CSSProperties, type FormEvent } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { ArrowLeft, ArrowRight, HeartHandshake, MessageCircle, MessageCircleQuestion, Truck } from 'lucide-react'
+import { useRef, useState, type CSSProperties } from 'react'
+import { Link } from 'react-router-dom'
 import { openAssistant } from '../components/assistant/events'
 import { ProductCard } from '../components/product/ProductCard'
 import { ExternalButton } from '../components/ui/Button'
@@ -58,16 +58,10 @@ function FanCard({ product, i }: { product: Product; i: number }) {
 }
 
 function NeedFinder() {
-  const navigate = useNavigate()
   const [needId, setNeedId] = useState(needs[0].id)
   const need = needs.find((n) => n.id === needId)!
   const items = productsIn(need.categoria)
   const fan = items.filter((p) => p.imagens.length).slice(0, 3)
-
-  const submit = (e: FormEvent) => {
-    e.preventDefault()
-    navigate(`/categoria/${need.categoria}`)
-  }
 
   return (
     <section aria-labelledby="hero-titulo" className="relative overflow-hidden bg-brand text-ink">
@@ -76,55 +70,57 @@ function NeedFinder() {
       <div aria-hidden className="pointer-events-none absolute top-24 right-[8%] size-56 rounded-full bg-[#ff9a40]" />
 
       <div className="relative container-page grid items-center gap-8 pt-10 pb-20 lg:grid-cols-[1.15fr_1fr] lg:gap-6 lg:pt-16 lg:pb-28">
-        <div className="animate-rise">
+        <div className="min-w-0 animate-rise">
           <h1 id="hero-titulo" className="inline-flex items-center gap-2 rounded-full bg-ink px-4 py-1.5 text-sm font-semibold tracking-normal text-white">
             <HeartHandshake aria-hidden className="size-4 text-brand" /> Reapta · roupas e acessórios adaptados
           </h1>
 
-          <form onSubmit={submit} className="mt-6">
-            <label htmlFor="necessidade" className="block text-[length:var(--text-display)] leading-[1.02] font-extrabold tracking-[-0.04em]">
-              Procuro algo para
-            </label>
-            {/* O texto grande é só visual; toque, teclado e leitor de tela usam o <select> nativo por cima. */}
-            <div className="relative mt-2 rounded-2xl focus-within:outline-3 focus-within:outline-offset-4 focus-within:outline-ink">
-              <span aria-hidden className="block text-[length:var(--text-display)] leading-[1.22] font-extrabold tracking-[-0.04em]">
-                <span className="rounded-xl bg-white box-decoration-clone px-[0.18em] shadow-[0_6px_0_var(--color-ink)]">{need.frase}</span>
-                <span className="ml-2 inline-grid size-[0.85em] translate-y-[0.1em] place-items-center rounded-full bg-ink text-white">
-                  <ChevronDown className="size-[0.6em]" strokeWidth={3} />
-                </span>
-              </span>
-              <select
-                id="necessidade"
-                value={needId}
-                onChange={(e) => setNeedId(e.target.value)}
-                className="absolute inset-0 size-full cursor-pointer appearance-none opacity-0"
-              >
-                {needs.map((n) => (
-                  <option key={n.id} value={n.id}>
-                    {n.frase}
-                  </option>
-                ))}
-              </select>
-            </div>
+          {/* A frase só mostra a escolha; quem escolhe são as pílulas logo abaixo. */}
+          <p aria-live="polite" className="mt-6 text-[length:var(--text-display)] leading-[1.12] font-extrabold tracking-[-0.04em]">
+            Procuro algo para{' '}
+            <span key={needId} className="inline animate-rise rounded-xl bg-white box-decoration-clone px-[0.16em]">
+              {need.frase}
+            </span>
+          </p>
 
-            <p className="mt-6 max-w-md text-lg font-medium">Toque na frase para trocar. Mostramos só o que serve para essa situação.</p>
-
-            <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2">
-              <button
-                type="submit"
-                className="inline-flex min-h-14 items-center gap-2 rounded-[var(--radius-control)] bg-ink px-6 text-lg font-semibold text-white shadow-[0_10px_24px_-10px_rgb(31_31_31/0.7)] transition hover:bg-black active:scale-[0.98]"
-              >
-                Ver {plural(items.length, 'solução', 'soluções')} <ArrowRight aria-hidden className="size-5" />
-              </button>
-              <button
-                type="button"
-                onClick={() => openAssistant()}
-                className="inline-flex min-h-14 items-center gap-2 rounded-[var(--radius-control)] px-3 text-lg font-semibold underline decoration-2 underline-offset-4 transition hover:bg-black/10"
-              >
-                <MessageCircleQuestion aria-hidden className="size-5" /> Prefiro descrever
-              </button>
+          <fieldset className="mt-8">
+            <legend className="mb-3 text-lg font-semibold">Escolha a situação:</legend>
+            <div className="flex flex-wrap gap-2">
+              {needs.map((n) => (
+                <label key={n.id} className="cursor-pointer">
+                  <input
+                    type="radio"
+                    name="necessidade"
+                    value={n.id}
+                    checked={n.id === needId}
+                    onChange={() => setNeedId(n.id)}
+                    className="peer sr-only"
+                  />
+                  <span
+                    className={`inline-flex min-h-11 items-center rounded-full px-4 font-semibold transition peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink ${n.id === needId ? 'bg-ink text-white' : 'bg-white/55 hover:bg-white'}`}
+                  >
+                    {n.frase.charAt(0).toUpperCase() + n.frase.slice(1)}
+                  </span>
+                </label>
+              ))}
             </div>
-          </form>
+          </fieldset>
+
+          <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2">
+            <Link
+              to={`/categoria/${need.categoria}`}
+              className="inline-flex min-h-14 items-center gap-2 rounded-[var(--radius-control)] bg-ink px-6 text-lg font-semibold text-white no-underline shadow-[0_10px_24px_-10px_rgb(31_31_31/0.7)] transition hover:bg-black active:scale-[0.98]"
+            >
+              Ver {plural(items.length, 'solução', 'soluções')} <ArrowRight aria-hidden className="size-5" />
+            </Link>
+            <button
+              type="button"
+              onClick={() => openAssistant()}
+              className="inline-flex min-h-14 items-center gap-2 rounded-[var(--radius-control)] px-3 text-lg font-semibold underline decoration-2 underline-offset-4 transition hover:bg-black/10"
+            >
+              <MessageCircleQuestion aria-hidden className="size-5" /> Prefiro descrever
+            </button>
+          </div>
         </div>
 
         <div className="relative mx-auto w-full max-w-[34rem]">
