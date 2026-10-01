@@ -5,11 +5,11 @@
  *   app; cards brancos raio 24px; uma faixa preta; Inter 800 apertada.
  * STORY: entende o que a Reapta resolve -> vê produtos reais da sua situação ->
  *   abre categoria, pergunta ao assistente ou chama no WhatsApp.
- * FIRST VIEWPORT: frase gigante cuja necessidade troca sozinha (com pausa) à
+ * FIRST VIEWPORT: frase gigante cuja necessidade troca sozinha à
  *   esquerda, leque de 3 produtos reais à direita; ação principal preta.
  * FORM: referência "bem perto do Banco Inter" fixada pelo usuário (sem sorteio).
  */
-import { ArrowLeft, ArrowRight, HeartHandshake, MessageCircle, MessageCircleQuestion, Pause, Play, Truck } from 'lucide-react'
+import { ArrowLeft, ArrowRight, HeartHandshake, MessageCircle, MessageCircleQuestion, Truck } from 'lucide-react'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { openAssistant } from '../components/assistant/events'
@@ -59,16 +59,13 @@ function FanCard({ product, i }: { product: Product; i: number }) {
 
 const ROTATE_MS = 3800
 
-/** true quando a pessoa pediu ao sistema para reduzir animações. */
-const prefersReducedMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
 function NeedFinder() {
   const [index, setIndex] = useState(0)
-  // WCAG 2.2.2: conteúdo que muda sozinho precisa poder ser pausado.
-  const [userPaused, setUserPaused] = useState(prefersReducedMotion)
+  // A troca pausa enquanto o mouse ou o foco do teclado estão no hero.
+  // Com "reduzir movimento" ligado, a troca continua, mas sem animação (ver index.css).
   const [hovering, setHovering] = useState(false)
   const [focused, setFocused] = useState(false)
-  const running = !userPaused && !hovering && !focused
+  const running = !hovering && !focused
 
   useEffect(() => {
     if (!running) return
@@ -131,15 +128,6 @@ function NeedFinder() {
             </button>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setUserPaused((p) => !p)}
-            aria-pressed={userPaused}
-            className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-semibold transition hover:bg-black/10"
-          >
-            {userPaused ? <Play aria-hidden className="size-4" /> : <Pause aria-hidden className="size-4" />}
-            {userPaused ? 'Retomar animação' : 'Pausar animação'}
-          </button>
         </div>
 
         <div aria-hidden className="relative mx-auto w-full max-w-[34rem]">
