@@ -1,5 +1,6 @@
 import { Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
+import { Link } from 'react-router-dom'
 import { Breadcrumbs } from '../components/ui/Breadcrumbs'
 import { Button } from '../components/ui/Button'
 import { Alert } from '../components/ui/Feedback'
@@ -89,6 +90,9 @@ export default function Contact() {
           <h2 id="form-contato" className="text-xl">
             Envie sua dúvida
           </h2>
+          <p className="mt-1">
+            Prefere conversar por aqui? <Link to="/suporte">Abra um atendimento com o suporte</Link> e acompanhe pelo protocolo.
+          </p>
           <p className="mt-1 text-muted">Ao enviar, abrimos o WhatsApp com a mensagem pronta para você revisar.</p>
           <form noValidate onSubmit={submit} className="mt-5 space-y-4">
             <TextField name="nome" label="Seu nome" autoComplete="name" error={errors.nome} />

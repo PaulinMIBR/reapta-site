@@ -43,6 +43,16 @@ export function Footer() {
                 Minha conta
               </Link>
             </li>
+            <li>
+              <Link className={linkClass} to="/pedidos">
+                Meus pedidos
+              </Link>
+            </li>
+            <li>
+              <Link className={linkClass} to="/suporte">
+                Atendimento
+              </Link>
+            </li>
           </ul>
         </nav>
 

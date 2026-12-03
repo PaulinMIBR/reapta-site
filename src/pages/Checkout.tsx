@@ -1,20 +1,23 @@
-import { Barcode, CheckCircle2, CreditCard, QrCode, ShoppingBag } from 'lucide-react'
-import { useState, type FormEvent } from 'react'
+import { Barcode, CheckCircle2, CreditCard, QrCode, ShoppingBag, TicketPercent, X } from 'lucide-react'
+import { useState, type FormEvent, type KeyboardEvent } from 'react'
 import { Breadcrumbs } from '../components/ui/Breadcrumbs'
 import { Button, ButtonLink } from '../components/ui/Button'
 import { Alert, EmptyState } from '../components/ui/Feedback'
 import { TextField } from '../components/ui/Field'
+import { useServices } from '../context/ServicesContext'
 import { useStore } from '../context/StoreContext'
-import { commerce } from '../data/company'
 import { formatPrice } from '../lib/format'
+import { STATUS_LABEL } from '../lib/orders'
+import { COUPONS, computeTotals, validateCoupon, type Coupon } from '../lib/pricing'
 import { formatCep } from '../lib/shipping'
 import { useTitle } from '../lib/useTitle'
+import type { Order, PaymentMethod } from '../types'
 
 /**
- * Checkout VISUAL (escopo front-end da documentação): mostra o fluxo
- * dados -> entrega -> pagamento -> confirmação, com validação e feedback,
- * mas não envia pedido nem processa pagamento. A integração real fica com
- * a plataforma de pagamento (ver docs/03-arquitetura.md).
+ * Checkout SIMULADO (escopo front-end da documentação): dados -> entrega ->
+ * pagamento -> cupom -> confirmação. O pedido é gravado no banco simulado
+ * (src/lib/db.ts) pelo serviço de pedidos (src/lib/orders.ts) e pode ser
+ * cancelado em "Meus pedidos". Nenhum pagamento é processado.
  */
 const PAYMENTS = [
   { id: 'pix', label: 'Pix', icon: QrCode, hint: 'Aprovação na hora' },
@@ -37,24 +40,42 @@ function validate(data: FormData): Errors {
 export default function Checkout() {
   useTitle('Finalizar compra')
   const { lines, subtotal, dispatch } = useStore()
+  const { orders } = useServices()
   const [errors, setErrors] = useState<Errors>({})
   const [cep, setCep] = useState('')
   const [sending, setSending] = useState(false)
-  const [done, setDone] = useState(false)
+  const [submitError, setSubmitError] = useState('')
+  const [order, setOrder] = useState<Order | null>(null)
+  const [coupon, setCoupon] = useState<Coupon | null>(null)
+  const [couponInput, setCouponInput] = useState('')
+  const [couponError, setCouponError] = useState('')
 
-  const frete = subtotal >= commerce.freteGratisAcima ? 0 : commerce.freteDemonstracao
+  const totals = computeTotals(subtotal, coupon)
 
-  if (done) {
+  if (order) {
     return (
       <div className="container-page py-12">
         <EmptyState
           icon={CheckCircle2}
           level={1}
-          title="Pedido recebido!"
-          actions={<ButtonLink to="/produtos">Continuar navegando</ButtonLink>}
+          title={`Pedido ${order.id} recebido!`}
+          actions={
+            <>
+              <ButtonLink to="/pedidos">Ver meus pedidos</ButtonLink>
+              <ButtonLink to="/produtos" variant="secondary">
+                Continuar navegando
+              </ButtonLink>
+            </>
+          }
         >
-          Esta é uma demonstração: nenhum pagamento foi feito. Na loja real, você receberia a confirmação por e-mail e poderia acompanhar o
-          pedido.
+          <p>
+            Situação: <strong>{STATUS_LABEL[order.status]}</strong> · Total: <strong>{formatPrice(order.total)}</strong>
+            {order.desconto > 0 && <> (desconto de {formatPrice(order.desconto)})</>}
+          </p>
+          <p className="mt-2">
+            Esta é uma demonstração: nenhum pagamento foi feito. O pedido ficou salvo neste navegador e pode ser cancelado em "Meus
+            pedidos".
+          </p>
         </EmptyState>
       </div>
     )
@@ -73,20 +94,53 @@ export default function Checkout() {
     )
   }
 
-  const submit = (e: FormEvent<HTMLFormElement>) => {
+  const applyCoupon = () => {
+    const result = validateCoupon(couponInput, subtotal)
+    if (result.ok) {
+      setCoupon(result.coupon)
+      setCouponError('')
+      setCouponInput('')
+    } else {
+      setCouponError(result.error)
+    }
+  }
+
+  // Enter no campo do cupom aplica o cupom em vez de enviar o pedido.
+  const onCouponKey = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      e.preventDefault()
+      applyCoupon()
+    }
+  }
+
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    const found = validate(new FormData(e.currentTarget))
+    const form = e.currentTarget
+    const data = new FormData(form)
+    const found = validate(data)
     setErrors(found)
+    setSubmitError('')
     const first = Object.keys(found)[0]
     if (first) {
-      e.currentTarget.querySelector<HTMLInputElement>(`[name="${first}"]`)?.focus()
+      form.querySelector<HTMLInputElement>(`[name="${first}"]`)?.focus()
       return
     }
     setSending(true) // botão fica desabilitado: evita pedido duplicado
-    window.setTimeout(() => {
+    try {
+      const text = (k: string) => String(data.get(k) ?? '').trim()
+      const created = await orders.finalize({
+        lines,
+        cliente: { nome: text('nome'), email: text('email'), telefone: text('telefone') },
+        entrega: { cep: text('cep'), rua: text('rua') || undefined, numero: text('numero'), complemento: text('complemento') || undefined },
+        pagamento: (text('pagamento') || 'pix') as PaymentMethod,
+        cupom: coupon?.code,
+      })
       dispatch({ type: 'clear' })
-      setDone(true)
-    }, 1200)
+      setOrder(created)
+    } catch (err) {
+      setSubmitError((err as Error).message || 'Não foi possível finalizar o pedido. Tente novamente.')
+      setSending(false)
+    }
   }
 
   const count = Object.keys(errors).length
@@ -101,6 +155,11 @@ export default function Checkout() {
 
       <form noValidate onSubmit={submit} className="mt-6 grid gap-8 lg:grid-cols-[1fr_24rem]">
         <div className="space-y-8">
+          {submitError && (
+            <Alert tone="error" title="Não foi possível finalizar o pedido">
+              {submitError} Seus itens continuam no carrinho.
+            </Alert>
+          )}
           {count > 0 && (
             <Alert tone="error" title={`Corrija ${count === 1 ? '1 campo' : `${count} campos`} para continuar`}>
               Os campos com problema estão marcados abaixo.
@@ -175,18 +234,58 @@ export default function Checkout() {
               </li>
             ))}
           </ul>
+          <div className="border-t border-line pt-4">
+            {coupon ? (
+              <div role="status" className="flex items-start justify-between gap-3 rounded-[var(--radius-control)] bg-brand-soft p-3">
+                <p className="flex gap-2">
+                  <TicketPercent aria-hidden className="mt-0.5 size-5 shrink-0" />
+                  <span>
+                    Cupom <strong>{coupon.code}</strong> aplicado: {coupon.descricao}.
+                  </span>
+                </p>
+                <Button type="button" variant="quiet" onClick={() => setCoupon(null)} icon={<X aria-hidden className="size-5" />}>
+                  Remover cupom
+                </Button>
+              </div>
+            ) : (
+              <div className="flex items-end gap-2">
+                <div className="min-w-0 flex-1">
+                  <TextField
+                    name="cupom"
+                    label="Cupom de desconto"
+                    optional
+                    autoComplete="off"
+                    value={couponInput}
+                    onChange={(e) => setCouponInput(e.target.value)}
+                    onKeyDown={onCouponKey}
+                    error={couponError}
+                    hint={`Demonstração: ${COUPONS.map((c) => c.code).join(', ')}`}
+                  />
+                </div>
+                <Button type="button" variant="secondary" onClick={applyCoupon}>
+                  Aplicar
+                </Button>
+              </div>
+            )}
+          </div>
           <dl className="space-y-2 border-t border-line pt-4">
             <div className="flex justify-between">
               <dt>Subtotal</dt>
-              <dd>{formatPrice(subtotal)}</dd>
+              <dd>{formatPrice(totals.subtotal)}</dd>
             </div>
+            {totals.desconto > 0 && (
+              <div className="flex justify-between text-success">
+                <dt>Desconto</dt>
+                <dd>− {formatPrice(totals.desconto)}</dd>
+              </div>
+            )}
             <div className="flex justify-between">
               <dt>Frete</dt>
-              <dd>{frete === 0 ? 'Grátis' : formatPrice(frete)}</dd>
+              <dd>{totals.frete === 0 ? 'Grátis' : formatPrice(totals.frete)}</dd>
             </div>
             <div className="flex justify-between border-t border-line pt-3 text-xl font-semibold">
               <dt>Total</dt>
-              <dd>{formatPrice(subtotal + frete)}</dd>
+              <dd>{formatPrice(totals.total)}</dd>
             </div>
           </dl>
           <Button type="submit" loading={sending} loadingText="Processando…" className="w-full">
