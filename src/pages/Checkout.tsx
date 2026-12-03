@@ -166,55 +166,68 @@ export default function Checkout() {
             </Alert>
           )}
 
-          <fieldset className="card space-y-4 p-5">
-            <legend className="px-1 text-xl font-semibold">1. Seus dados</legend>
-            <TextField name="nome" label="Nome completo" autoComplete="name" error={errors.nome} />
-            <div className="grid gap-4 sm:grid-cols-2">
-              <TextField
-                name="email"
-                type="email"
-                label="E-mail"
-                autoComplete="email"
-                hint="Para enviar a confirmação."
-                error={errors.email}
-              />
-              <TextField name="telefone" type="tel" label="Telefone (WhatsApp)" autoComplete="tel" error={errors.telefone} />
-            </div>
-          </fieldset>
-
-          <fieldset className="card space-y-4 p-5">
-            <legend className="px-1 text-xl font-semibold">2. Entrega</legend>
-            <div className="grid gap-4 sm:grid-cols-[12rem_1fr]">
-              <TextField
-                name="cep"
-                label="CEP"
-                inputMode="numeric"
-                autoComplete="postal-code"
-                value={cep}
-                onChange={(e) => setCep(formatCep(e.target.value))}
-                error={errors.cep}
-              />
-              <TextField name="rua" label="Rua / avenida" autoComplete="address-line1" optional />
-            </div>
-            <div className="grid gap-4 sm:grid-cols-[8rem_1fr]">
-              <TextField name="numero" label="Número" error={errors.numero} />
-              <TextField name="complemento" label="Complemento" autoComplete="address-line2" optional />
+          <fieldset className="card p-5">
+            <legend className="float-left mb-4 w-full text-xl font-semibold">1. Seus dados</legend>
+            <div className="clear-left space-y-4">
+              <TextField name="nome" label="Nome completo" autoComplete="name" error={errors.nome} />
+              <div className="grid gap-4 sm:grid-cols-2">
+                <TextField
+                  name="email"
+                  type="email"
+                  label="E-mail"
+                  autoComplete="email"
+                  hint="Para enviar a confirmação."
+                  error={errors.email}
+                />
+                <TextField
+                  name="telefone"
+                  type="tel"
+                  label="Telefone (WhatsApp)"
+                  autoComplete="tel"
+                  hint="Com DDD."
+                  error={errors.telefone}
+                />
+              </div>
             </div>
           </fieldset>
 
           <fieldset className="card p-5">
-            <legend className="px-1 text-xl font-semibold">3. Pagamento</legend>
-            <div className="mt-2 grid gap-3 sm:grid-cols-3">
-              {PAYMENTS.map(({ id, label, icon: Icon, hint }, i) => (
-                <label key={id} className="relative cursor-pointer">
-                  <input type="radio" name="pagamento" value={id} defaultChecked={i === 0} className="peer sr-only" />
-                  <span className="flex h-full flex-col gap-1 rounded-[var(--radius-control)] border-2 border-line-strong p-4 transition peer-checked:border-ink peer-checked:bg-brand-soft peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink">
-                    <Icon aria-hidden className="size-6" />
-                    <span className="font-semibold">{label}</span>
-                    <span className="text-sm text-muted">{hint}</span>
-                  </span>
-                </label>
-              ))}
+            <legend className="float-left mb-4 w-full text-xl font-semibold">2. Entrega</legend>
+            <div className="clear-left space-y-4">
+              <div className="grid gap-4 sm:grid-cols-[12rem_1fr]">
+                <TextField
+                  name="cep"
+                  label="CEP"
+                  inputMode="numeric"
+                  autoComplete="postal-code"
+                  value={cep}
+                  onChange={(e) => setCep(formatCep(e.target.value))}
+                  error={errors.cep}
+                />
+                <TextField name="rua" label="Rua / avenida" autoComplete="address-line1" optional />
+              </div>
+              <div className="grid gap-4 sm:grid-cols-[8rem_1fr]">
+                <TextField name="numero" label="Número" error={errors.numero} />
+                <TextField name="complemento" label="Complemento" autoComplete="address-line2" optional />
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset className="card p-5">
+            <legend className="float-left mb-4 w-full text-xl font-semibold">3. Pagamento</legend>
+            <div className="clear-left space-y-4">
+              <div className="grid gap-3 sm:grid-cols-3">
+                {PAYMENTS.map(({ id, label, icon: Icon, hint }, i) => (
+                  <label key={id} className="relative cursor-pointer">
+                    <input type="radio" name="pagamento" value={id} defaultChecked={i === 0} className="peer sr-only" />
+                    <span className="flex h-full flex-col gap-1 rounded-[var(--radius-control)] border-2 border-line-strong p-4 transition peer-checked:border-ink peer-checked:bg-brand-soft peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink">
+                      <Icon aria-hidden className="size-6" />
+                      <span className="font-semibold">{label}</span>
+                      <span className="text-sm text-muted">{hint}</span>
+                    </span>
+                  </label>
+                ))}
+              </div>
             </div>
           </fieldset>
         </div>
