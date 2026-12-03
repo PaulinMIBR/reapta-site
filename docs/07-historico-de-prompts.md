@@ -16,7 +16,7 @@ Registro das **versões dos prompts** usados no projeto e das **alterações** q
 | Briefing visual     | 27/08         | Prompt mestre escrito para IA            | B1                      |
 | Implementação       | 01/10         | Claude Code (Claude Opus 5.5)            | C1 a C18                |
 | Relatório Nuvemshop | 07/10         | Claude Code (Claude Opus 5.5 e Sonnet 5) | C19 a C20               |
-| Entrega final       | 03/12         | Claude (Claude Opus 5.5)                 | C21                     |
+| Entrega final       | 03/12         | Claude (Claude Opus 5.5)                 | C21 e C22               |
 | Assistente Reapta   | 01/10 a 03/12 | Regras no código                         | A1 a A3 (+ A4 proposto) |
 
 ---
@@ -108,6 +108,20 @@ Fonte: histórico do Git (`git log`). Cada linha é uma iteração: um pedido ao
 - 4 problemas corrigidos no código, cada um com teste novo (assistente com palavra curta, aviso de contenção, contador no singular, título de categoria inexistente).
 - Novo `src/test/routes.test.tsx` (17 rotas). Total: 73 testes.
 - README com instalação, execução, instruções de uso e testes; documentos 05, 06 e 07; prompt mestre B1 guardado em `docs/prompts/`.
+
+**C22** · Claude (Claude Opus 5.5) · **Fonte: texto original do pedido**, junto com a mensagem do mentor (testes de unidade e integração com banco em cache ou mock; carrinho, checkout com desconto e cancelamento, suporte com mensagens simuladas):
+
+> "o mentor tambem pediu tudo isso aqui, se puder conferir e fazer"
+
+**Conferência:** o carrinho (adicionar, remover, atualizar quantidade) já existia. Faltavam cupom de desconto, finalizar venda gravando o pedido, cancelar venda, suporte com mensagens e um banco simulado.
+
+**Alterações realizadas:**
+
+- Banco simulado `src/lib/db.ts` (cache em memória + localStorage no site, memória ou mock nos testes).
+- Serviços `pricing.ts` (cupons e totais), `orders.ts` (finalizar e cancelar venda) e `support.ts` (atendimento com protocolo e respostas simuladas).
+- Telas: cupom no checkout, número do pedido na confirmação, `/pedidos` (Meus pedidos, com cancelamento) e `/suporte` (Atendimento).
+- 46 testes novos (unidade e integração); scripts `test:unit` e `test:integration`. Total: 119.
+- [08 — Guia de estudo do código](08-guia-de-estudo.md) para as perguntas do mentor.
 
 ---
 

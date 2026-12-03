@@ -21,6 +21,8 @@ const PAGINAS: [rota: string, h1: RegExp, aba: RegExp][] = [
   ['/ajuda/como-comprar', /como comprar/i, /^Como comprar \|/],
   ['/contato', /fale com a reapta/i, /^Contato \|/],
   ['/conta', /criar uma conta/i, /^Criar conta \|/],
+  ['/pedidos', /meus pedidos/i, /^Meus pedidos \|/],
+  ['/suporte', /atendimento/i, /^Atendimento \|/],
   ['/acessibilidade', /acessibilidade/i, /^Acessibilidade \|/],
   ['/carrinho', /seu carrinho está vazio/i, /^Meu carrinho \|/],
   ['/pagina-que-nao-existe', /não encontramos esta página/i, /^Página não encontrada \|/],

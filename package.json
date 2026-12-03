@@ -10,6 +10,8 @@
     "lint": "oxlint",
     "typecheck": "tsc -b",
     "test": "vitest run",
+    "test:unit": "vitest run src/lib src/context src/data",
+    "test:integration": "vitest run src/test",
     "test:watch": "vitest",
     "sync:catalog": "node scripts/sync-catalog.mjs",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run test",

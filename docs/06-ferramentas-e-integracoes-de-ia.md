@@ -4,13 +4,14 @@ Este documento explica **onde a IA aparece no projeto**, quais **APIs e serviço
 
 ## 6.1 Visão geral
 
-| Onde                | Ferramenta                                              | Papel                                                                            | Roda quando                         |
-| ------------------- | ------------------------------------------------------- | -------------------------------------------------------------------------------- | ----------------------------------- |
-| **Site** (produto)  | Assistente Reapta (`src/lib/assistant.ts`)              | Entende frases do dia a dia e recomenda produtos do catálogo                     | No navegador do visitante           |
-| **Site** (produto)  | Busca inteligente (`src/lib/search.ts`)                 | Tolera erro de digitação, entende sinônimos e sugere termos                      | No navegador do visitante           |
-| **Conteúdo**        | Textos alternativos das fotos (`src/data/alt-text.ts`)  | 40 descrições de foto escritas por IA, para revisão do QA                        | Gerados uma vez, no desenvolvimento |
-| **Desenvolvimento** | IA generativa de chat                                   | Requisitos, histórias, critérios, acessibilidade, personas, planejamento, Trello | Fase de documentação                |
-| **Desenvolvimento** | Claude Code (modelos Claude Opus 5.5 e Claude Sonnet 5) | Código, testes, auditoria, relatórios e revisão                                  | Fase de implementação               |
+| Onde                | Ferramenta                                              | Papel                                                                                            | Roda quando                         |
+| ------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | ----------------------------------- |
+| **Site** (produto)  | Assistente Reapta (`src/lib/assistant.ts`)              | Entende frases do dia a dia e recomenda produtos do catálogo                                     | No navegador do visitante           |
+| **Site** (produto)  | Busca inteligente (`src/lib/search.ts`)                 | Tolera erro de digitação, entende sinônimos e sugere termos                                      | No navegador do visitante           |
+| **Site** (produto)  | Atendimento simulado (`src/lib/support.ts`)             | Responde no suporte com o status real do pedido, as regras da loja e o catálogo (via Assistente) | No navegador do visitante           |
+| **Conteúdo**        | Textos alternativos das fotos (`src/data/alt-text.ts`)  | 40 descrições de foto escritas por IA, para revisão do QA                                        | Gerados uma vez, no desenvolvimento |
+| **Desenvolvimento** | IA generativa de chat                                   | Requisitos, histórias, critérios, acessibilidade, personas, planejamento, Trello                 | Fase de documentação                |
+| **Desenvolvimento** | Claude Code (modelos Claude Opus 5.5 e Claude Sonnet 5) | Código, testes, auditoria, relatórios e revisão                                                  | Fase de implementação               |
 
 **Decisão de arquitetura:** o projeto é **só front-end** (seção 4 da documentação original). Por isso o site **não chama nenhuma API de IA** (nem OpenAI, nem Anthropic, nem outra): não há chave secreta, custo por mensagem nem servidor. O "Assistente" é um motor de regras e busca que roda no navegador e segue as mesmas regras que um modelo de linguagem seguiria (seção 6.2.4).
 
@@ -156,7 +157,7 @@ O site não tem servidor próprio. Ele usa estes serviços, todos **gratuitos e 
 | **Netlify**                       | Hospedagem e deploy a cada push na `main`            | `netlify.toml`                                                                          | —                                         | —                                                     |
 | **GitHub Actions**                | CI: formatação, lint, tipos, testes e build          | `.github/workflows/ci.yml`                                                              | —                                         | PR fica vermelho                                      |
 
-Dados guardados **só no navegador** do visitante (`localStorage`): carrinho (`reapta:carrinho`), comparação (`reapta:comparar`) e preferências de acessibilidade (`reapta:acessibilidade`). A conversa com o assistente fica só na memória da página e some ao recarregar. Nada é enviado para servidor.
+Dados guardados **só no navegador** do visitante (`localStorage`): carrinho (`reapta:carrinho`), comparação (`reapta:comparar`) e preferências de acessibilidade (`reapta:acessibilidade`). A conversa com o assistente fica só na memória da página e some ao recarregar. Pedidos (`reapta:db:pedidos`) e atendimentos do suporte (`reapta:db:suporte`) ficam no banco simulado (`src/lib/db.ts`), também no navegador. Nada é enviado para servidor.
 
 ---
 

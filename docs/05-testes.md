@@ -11,27 +11,70 @@ Legenda: ✅ passou · ⚠️ passou com observação · ❌ falhou · 🔧 falh
 
 ## 5.1 Testes automatizados
 
-**Ferramentas:** Vitest (executor), Testing Library (simula o usuário na tela), jsdom (navegador simulado), axe-core (regras WCAG).
+**Ferramentas:** Vitest (executor e mocks), Testing Library (simula o usuário na tela), jsdom (navegador simulado), axe-core (regras WCAG).
 
 ```bash
-npm test             # roda tudo uma vez
-npm run test:watch   # roda de novo a cada arquivo salvo
-npm run check        # formatação + lint + tipos + testes (o mesmo que o CI)
+npm test                   # tudo (119 testes)
+npm run test:unit          # só unidade (64)
+npm run test:integration   # só integração (55)
+npm run check              # formatação + lint + tipos + testes (o mesmo que o CI)
 ```
 
-**Resultado atual:** 9 arquivos, **73 testes, 73 passando**.
+### Banco de dados simulado: cache e mock
 
-| Arquivo                                 | Testes | O que garante                                                                                            |
-| --------------------------------------- | -----: | -------------------------------------------------------------------------------------------------------- |
-| `src/lib/search.test.ts`                |      9 | Acentos e maiúsculas, erro de digitação, sinônimos, "contensão" = "contenção", produto inexistente       |
-| `src/lib/assistant.test.ts`             |     11 | Só produto real, preço real, pedido vago, fora do escopo, manipulação, atendente, frete/troca, contenção |
-| `src/context/cart.test.ts`              |      4 | Soma o mesmo item, limite de 20, remove com quantidade 0, subtotal com preço do catálogo                 |
-| `src/data/needs.test.ts`                |      8 | Cada situação do topo cabe em 2 linhas e leva à categoria certa                                          |
-| `src/test/a11y.test.tsx`                |     16 | axe-core (WCAG 2.0/2.1 A e AA + boas práticas) sem violações em 16 páginas                               |
-| `src/test/routes.test.tsx`              |     17 | Cada rota abre a página certa, com título principal (h1) e título da aba coerentes                       |
-| `src/test/purchase.test.tsx`            |      3 | Fluxo de compra só com teclado: erro de tamanho com foco, adicionar, checkout com erros                  |
-| `src/test/accessibility-tools.test.tsx` |      3 | Painel de acessibilidade aplica e salva os ajustes, contador no singular, atalhos eMAG                   |
-| `src/test/hero.test.tsx`                |      2 | O leque de produtos do topo nunca fica vazio nem com vaga sobrando                                       |
+O site não tem servidor (escopo só front-end), então pedidos e atendimentos vão para um **banco simulado** em `src/lib/db.ts`:
+
+| Onde roda       | Como o banco funciona                                                                                                              |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Site no ar      | Cache em memória + `localStorage` do navegador, com 600 ms de atraso para parecer um servidor                                      |
+| Testes          | **Cache em memória** (`memoryDriver()`), sem atraso: cada teste começa com um banco limpo                                          |
+| Testes de falha | **Mock** do Vitest: `vi.fn()` no armazenamento ou `vi.spyOn(db.orders, 'insert').mockRejectedValue(...)` simula o banco fora do ar |
+
+Assim os testes conferem o resultado **na tela e no banco**, como num sistema em produção.
+
+### Testes de unidade (64)
+
+Testam uma função ou módulo sozinho, sem tela.
+
+| Arquivo                     | Testes | O que garante                                                                                                                                              |
+| --------------------------- | -----: | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/context/cart.test.ts`  |      4 | Carrinho: adicionar soma o mesmo item, limite de 20, atualizar para 0 remove, subtotal com preço do catálogo                                               |
+| `src/lib/pricing.test.ts`   |      6 | Cupom válido, inexistente e com valor mínimo; total com desconto, frete e cupom de frete                                                                   |
+| `src/lib/orders.test.ts`    |     10 | Finalizar venda (número RPT, preços congelados, cupom, boleto, carrinho vazio, falha do banco) e cancelar venda (motivo, duas vezes, enviado, inexistente) |
+| `src/lib/support.test.ts`   |      8 | Protocolo SUP, respostas simuladas (status real do pedido, troca, cancelamento, catálogo), validação, atendimento encerrado                                |
+| `src/lib/db.test.ts`        |      8 | Gravar, ler, listar, atualizar, cópias protegidas, persistência, id repetido, dado corrompido, latência, falha do armazenamento (mock)                     |
+| `src/lib/search.test.ts`    |      9 | Acentos, erro de digitação, sinônimos, "contensão" = "contenção", produto inexistente, palavra curta                                                       |
+| `src/lib/assistant.test.ts` |     11 | Só produto real, preço real, pedido vago, fora do escopo, manipulação, atendente, frete/troca, contenção                                                   |
+| `src/data/needs.test.ts`    |      8 | Cada situação do topo cabe em 2 linhas e leva à categoria certa                                                                                            |
+
+### Testes de integração (55)
+
+Montam o site inteiro numa rota (`src/test/render.tsx`) com o banco simulado e agem como o cliente: clicam, digitam e conferem a tela e o banco.
+
+| Arquivo                                 | Testes | O que garante                                                                                                                                                            |
+| --------------------------------------- | -----: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `src/test/cart.test.tsx`                |      3 | **Carrinho:** adicionar, atualizar quantidade (+ e −) com subtotal, remover e desfazer                                                                                   |
+| `src/test/checkout.test.tsx`            |      4 | **Checkout:** adicionar desconto (cupom inválido e válido), finalizar venda (pedido gravado e carrinho vazio), cancelar venda em "Meus pedidos", banco fora do ar (mock) |
+| `src/test/support.test.tsx`             |      3 | **Suporte:** abrir atendimento com protocolo, simular mensagens (consulta o pedido no banco), validar formulário, retomar depois de recarregar e encerrar                |
+| `src/test/purchase.test.tsx`            |      3 | Fluxo de compra só com teclado: erro de tamanho com foco, adicionar, checkout com erros                                                                                  |
+| `src/test/routes.test.tsx`              |     19 | Cada rota abre a página certa, com h1 e título da aba coerentes                                                                                                          |
+| `src/test/a11y.test.tsx`                |     18 | axe-core (WCAG 2.0/2.1 A e AA + boas práticas) sem violações em 18 páginas                                                                                               |
+| `src/test/accessibility-tools.test.tsx` |      3 | Painel de acessibilidade aplica e salva os ajustes, contador no singular, atalhos eMAG                                                                                   |
+| `src/test/hero.test.tsx`                |      2 | O leque de produtos do topo nunca fica vazio nem com vaga sobrando                                                                                                       |
+
+### Funcionalidades pedidas pelo mentor × testes
+
+| Funcionalidade                 | Onde está no site                | Unidade                             | Integração                           |
+| ------------------------------ | -------------------------------- | ----------------------------------- | ------------------------------------ |
+| Carrinho: adicionar            | Página do produto                | `cart.test.ts`                      | `cart.test.tsx`, `purchase.test.tsx` |
+| Carrinho: remover              | `/carrinho` → Remover            | `cart.test.ts`                      | `cart.test.tsx`                      |
+| Carrinho: atualizar quantidade | `/carrinho` → + e −              | `cart.test.ts`                      | `cart.test.tsx`                      |
+| Checkout: finalizar venda      | `/checkout` → Confirmar pedido   | `orders.test.ts`                    | `checkout.test.tsx`                  |
+| Checkout: adicionar desconto   | `/checkout` → Cupom de desconto  | `pricing.test.ts`, `orders.test.ts` | `checkout.test.tsx`                  |
+| Checkout: cancelar venda       | `/pedidos` → Cancelar pedido     | `orders.test.ts`                    | `checkout.test.tsx`                  |
+| Contato com o suporte          | `/suporte` → Iniciar atendimento | `support.test.ts`                   | `support.test.tsx`                   |
+| Simular mensagens              | `/suporte` → conversa            | `support.test.ts`                   | `support.test.tsx`                   |
+| Banco em cache ou mock         | `src/lib/db.ts`                  | `db.test.ts`                        | `checkout.test.tsx` (falha)          |
 
 O contraste de cor não é testado pelo axe no jsdom (ele não calcula estilos). Ele foi conferido no navegador e está registrado no [DESIGN.md](../DESIGN.md).
 
