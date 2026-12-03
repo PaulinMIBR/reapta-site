@@ -43,6 +43,18 @@ describe('Assistente Reapta', () => {
     expect(reply('kit de contenção para cama hospitalar').note).toMatch(/profissional de saúde/)
   })
 
+  it('avisa sobre contenção também quando o produto está em outra categoria (T-AS-02)', () => {
+    const r = reply('cinto pélvico contensor adulto')
+    expect(r.products?.[0]?.name).toMatch(/contensor/i)
+    expect(r.note).toMatch(/profissional de saúde/)
+  })
+
+  it('entende pedido para a avó sem trocar a palavra (T-AS-07)', () => {
+    const r = reply('presente pra minha avó')
+    expect(r.text).not.toMatch(/minha ao/)
+    expect(['results', 'clarify']).toContain(r.kind)
+  })
+
   it('admite quando não tem o produto', () => {
     const r = reply('cadeira de rodas motorizada')
     expect(['results', 'not-found']).toContain(r.kind)

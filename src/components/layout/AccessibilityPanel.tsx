@@ -112,7 +112,7 @@ export function AccessibilityPanel({ buttonClass }: { buttonClass: string }) {
         {changed > 0 && (
           <span className="grid min-w-5 place-items-center rounded-full bg-brand px-1 text-xs font-bold text-ink">
             {changed}
-            <span className="sr-only"> ajustes ativos</span>
+            <span className="sr-only">{changed === 1 ? ' ajuste ativo' : ' ajustes ativos'}</span>
           </span>
         )}
       </button>
