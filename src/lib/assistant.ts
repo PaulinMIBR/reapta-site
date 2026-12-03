@@ -126,7 +126,7 @@ export function reply(input: string): AssistantReply {
 
   if (results.length) {
     const top = results.slice(0, 3).map((r) => r.product)
-    const contencao = top.some((p) => p.categorias.includes('cintos-e-kits'))
+    const contencao = top.some((p) => p.categorias.includes('cintos-e-kits') || /contenc|restrit/.test(normalize(p.name)))
     return {
       kind: 'results',
       text:

@@ -25,6 +25,8 @@ const SYNONYMS: Record<string, string[]> = {
   cama: ['cama', 'acamado'],
   idoso: ['idoso', 'acamado'],
   idosa: ['idoso', 'acamado'],
+  avo: ['idoso'],
+  vovo: ['idoso'],
   tetraplegico: ['tetraplegico', 'luva', 'preensao'],
   tetraplegia: ['tetraplegico', 'luva', 'preensao'],
   mao: ['luva', 'mao'],
@@ -191,7 +193,9 @@ export function didYouMean(query: string): string | null {
           bestDist = d
         }
       }
-      if (best && bestDist <= Math.max(1, allowedTypos(t))) {
+      // Palavras curtas ("avó", "pé") não são corrigidas: com 3 letras quase
+      // tudo fica a 1 letra de distância e a correção vira outra palavra.
+      if (best && allowedTypos(t) > 0 && bestDist <= allowedTypos(t)) {
         changed = true
         return best
       }

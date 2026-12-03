@@ -38,6 +38,11 @@ describe('busca do catálogo', () => {
     expect(didYouMean('cinto')).toBeNull()
   })
 
+  it('não "corrige" palavras curtas para outra palavra (teste de usuário T-AS-07)', () => {
+    // antes: "presente pra minha avo" virava "presente pra minha ao"
+    expect(didYouMean('presente pra minha avo')).toBeNull()
+  })
+
   it('separa assunto da Reapta de assunto externo', () => {
     expect(isOnTopic('cinto para cadeira')).toBe(true)
     expect(isOnTopic('qual o melhor celular para comprar')).toBe(false)
