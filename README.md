@@ -61,16 +61,18 @@ Não há banco de dados, servidor nem chave de API para configurar: o catálogo 
 npm run dev          # abre em http://localhost:5173 e atualiza sozinho ao salvar
 ```
 
-| Comando                | O que faz                                                          |
-| ---------------------- | ------------------------------------------------------------------ |
-| `npm run dev`          | Site em modo desenvolvimento                                       |
-| `npm run build`        | Gera a versão final em `dist/`                                     |
-| `npm run preview`      | Serve a pasta `dist/` para conferir a versão final no navegador    |
-| `npm test`             | Roda todos os testes automatizados uma vez                         |
-| `npm run test:watch`   | Roda os testes de novo a cada arquivo salvo                        |
-| `npm run check`        | Formatação + lint + tipos + testes. **Rode antes de abrir um PR.** |
-| `npm run format`       | Arruma a formatação de todos os arquivos (Prettier)                |
-| `npm run sync:catalog` | Baixa de novo produtos e fotos de reapta.com.br                    |
+| Comando                    | O que faz                                                          |
+| -------------------------- | ------------------------------------------------------------------ |
+| `npm run dev`              | Site em modo desenvolvimento                                       |
+| `npm run build`            | Gera a versão final em `dist/`                                     |
+| `npm run preview`          | Serve a pasta `dist/` para conferir a versão final no navegador    |
+| `npm test`                 | Roda todos os testes automatizados uma vez                         |
+| `npm run test:unit`        | Só os testes de unidade                                            |
+| `npm run test:integration` | Só os testes de integração                                         |
+| `npm run test:watch`       | Roda os testes de novo a cada arquivo salvo                        |
+| `npm run check`            | Formatação + lint + tipos + testes. **Rode antes de abrir um PR.** |
+| `npm run format`           | Arruma a formatação de todos os arquivos (Prettier)                |
+| `npm run sync:catalog`     | Baixa de novo produtos e fotos de reapta.com.br                    |
 
 ### Deploy
 
@@ -80,40 +82,60 @@ O site é publicado no **Netlify**. Cada push na `main` dispara `npm run build` 
 
 O que um visitante consegue fazer no site, e onde:
 
-| Quero...                                  | Como fazer                                                                                                                                                                            |
-| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Achar um produto pela situação            | Na página inicial, em **"Procuro algo para…"**, escolha a situação (ex.: _cuidar de quem está acamado_) e toque em **Ver produtos**                                                   |
-| Buscar pelo nome                          | Use a busca do topo. Ela aceita erro de digitação (_"cadera de rodas"_) e sugere produtos enquanto você digita                                                                        |
-| Descrever o que precisa, sem saber o nome | Toque em **Assistente** (canto inferior direito) e escreva, por exemplo, _"cinto para não escorregar da cadeira"_                                                                     |
-| Filtrar e ordenar                         | Em **Produtos**, filtre por tamanho, lado e faixa de preço e ordene por relevância, preço ou nome                                                                                     |
-| Comparar produtos                         | Toque em **Comparar** em até 4 produtos e abra **Comparar agora**. Dá para pedir orçamento pelo WhatsApp com a lista pronta                                                           |
-| Saber o tamanho certo                     | Cada produto tem tabela de medidas. O guia **Ajuda → Como medir** explica como tirar as medidas                                                                                       |
-| Comprar                                   | Escolha o tamanho → **Adicionar ao carrinho** → informe o CEP para ver o frete → **Finalizar compra** (demonstração, ver abaixo)                                                      |
-| Ouvir a descrição                         | Na página do produto, toque em **Ouvir descrição** (usa a voz do próprio aparelho)                                                                                                    |
-| Ajustar a leitura                         | Botão **Acessibilidade** no topo: tamanho do texto, alto contraste, amarelo no preto, fonte de leitura fácil, mais espaço, destacar links e pausar animações. Fica salvo no navegador |
-| Ver em Libras                             | Botão azul do **VLibras** na lateral direita                                                                                                                                          |
-| Navegar só pelo teclado                   | Atalhos do padrão eMAG: **Alt+1** conteúdo, **Alt+2** menu, **Alt+3** ou **/** busca, **Alt+4** rodapé                                                                                |
-| Falar com a equipe                        | **Contato** (o formulário abre o WhatsApp com a mensagem pronta), botão de WhatsApp em cada produto ou pedir "atendente" ao Assistente                                                |
+| Quero...                                  | Como fazer                                                                                                                                                                                             |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Achar um produto pela situação            | Na página inicial, em **"Procuro algo para…"**, escolha a situação (ex.: _cuidar de quem está acamado_) e toque em **Ver produtos**                                                                    |
+| Buscar pelo nome                          | Use a busca do topo. Ela aceita erro de digitação (_"cadera de rodas"_) e sugere produtos enquanto você digita                                                                                         |
+| Descrever o que precisa, sem saber o nome | Toque em **Assistente** (canto inferior direito) e escreva, por exemplo, _"cinto para não escorregar da cadeira"_                                                                                      |
+| Filtrar e ordenar                         | Em **Produtos**, filtre por tamanho, lado e faixa de preço e ordene por relevância, preço ou nome                                                                                                      |
+| Comparar produtos                         | Toque em **Comparar** em até 4 produtos e abra **Comparar agora**. Dá para pedir orçamento pelo WhatsApp com a lista pronta                                                                            |
+| Saber o tamanho certo                     | Cada produto tem tabela de medidas. O guia **Ajuda → Como medir** explica como tirar as medidas                                                                                                        |
+| Mexer no carrinho                         | Em **Carrinho**: **+** e **−** mudam a quantidade (até 20); **Remover** tira o item e o aviso traz **Desfazer**                                                                                        |
+| Comprar                                   | Escolha o tamanho → **Adicionar ao carrinho** → informe o CEP para ver o frete → **Finalizar compra** → **Confirmar pedido**. O site mostra o número do pedido (ex.: RPT-1001)                         |
+| Usar cupom de desconto                    | No resumo do checkout, digite o cupom e toque em **Aplicar**. Cupons de demonstração: **BEMVINDO10** (10%), **CUIDADO15** (15% a partir de R$ 300) e **FRETEGRATIS**                                   |
+| Cancelar uma compra                       | Rodapé → **Meus pedidos** → **Cancelar pedido** → escolha o motivo → **Confirmar cancelamento** (só antes do envio)                                                                                    |
+| Falar com o suporte                       | Rodapé → **Atendimento** (ou Contato → "Abra um atendimento"). Você recebe um protocolo (ex.: SUP-1001) e o atendimento responde na hora. Pergunte, por exemplo, _"qual o status do pedido RPT-1001?"_ |
+| Ouvir a descrição                         | Na página do produto, toque em **Ouvir descrição** (usa a voz do próprio aparelho)                                                                                                                     |
+| Ajustar a leitura                         | Botão **Acessibilidade** no topo: tamanho do texto, alto contraste, amarelo no preto, fonte de leitura fácil, mais espaço, destacar links e pausar animações. Fica salvo no navegador                  |
+| Ver em Libras                             | Botão azul do **VLibras** na lateral direita                                                                                                                                                           |
+| Navegar só pelo teclado                   | Atalhos do padrão eMAG: **Alt+1** conteúdo, **Alt+2** menu, **Alt+3** ou **/** busca, **Alt+4** rodapé                                                                                                 |
+| Falar com a equipe                        | **Contato** (o formulário abre o WhatsApp com a mensagem pronta), botão de WhatsApp em cada produto ou pedir "atendente" ao Assistente                                                                 |
 
 ## Testes
 
-São **73 testes automatizados** (Vitest + Testing Library + axe-core) e uma rodada de **testes de usuário** feita no site publicado. O relatório completo, com cada caso, resultado e o que foi corrigido, está em [docs/05-testes.md](docs/05-testes.md).
+São **119 testes automatizados** (Vitest + Testing Library + axe-core): **64 de unidade** e **55 de integração**. O banco de dados é **simulado**: nos testes ele roda **em cache na memória** e, quando é preciso testar falha, entra um **mock** do Vitest (`vi.fn` / `vi.spyOn`). Também houve uma rodada de **testes de usuário** no site publicado. O relatório completo está em [docs/05-testes.md](docs/05-testes.md).
 
-| Arquivo                                 | O que garante                                                         |
-| --------------------------------------- | --------------------------------------------------------------------- |
-| `src/lib/search.test.ts`                | Busca: acentos, erro de digitação, sinônimos, produto inexistente     |
-| `src/lib/assistant.test.ts`             | Assistente: só produto real, pedido vago, fora do escopo, manipulação |
-| `src/context/cart.test.ts`              | Carrinho: soma, limite de 20, remoção, subtotal                       |
-| `src/data/needs.test.ts`                | Cada situação da página inicial leva à categoria certa                |
-| `src/test/a11y.test.tsx`                | axe-core (WCAG A/AA) sem violações em 16 páginas                      |
-| `src/test/routes.test.tsx`              | Cada rota abre a página certa, com h1 e título da aba coerentes       |
-| `src/test/purchase.test.tsx`            | Fluxo de compra só com teclado e leitor de tela                       |
-| `src/test/accessibility-tools.test.tsx` | Painel de acessibilidade e atalhos eMAG                               |
-| `src/test/hero.test.tsx`                | Leque de produtos do topo nunca fica vazio                            |
+**Testes de unidade** (uma função ou módulo isolado, sem tela):
+
+| Arquivo                     | O que garante                                                                    |
+| --------------------------- | -------------------------------------------------------------------------------- |
+| `src/context/cart.test.ts`  | Carrinho: adicionar soma, limite de 20, atualizar e remover, subtotal            |
+| `src/lib/pricing.test.ts`   | Cupom: válido, inexistente, valor mínimo; total com desconto e frete             |
+| `src/lib/orders.test.ts`    | Finalizar venda (número, preços congelados, cupom, boleto) e cancelar venda      |
+| `src/lib/support.test.ts`   | Suporte: protocolo, respostas simuladas, status do pedido, atendimento encerrado |
+| `src/lib/db.test.ts`        | Banco em cache: gravar, ler, atualizar, persistir, latência e falha (mock)       |
+| `src/lib/search.test.ts`    | Busca: acentos, erro de digitação, sinônimos, produto inexistente                |
+| `src/lib/assistant.test.ts` | Assistente: só produto real, pedido vago, fora do escopo, manipulação            |
+| `src/data/needs.test.ts`    | Cada situação da página inicial leva à categoria certa                           |
+
+**Testes de integração** (tela + estado + serviços + banco simulado, como o cliente usa):
+
+| Arquivo                                 | O que garante                                                                           |
+| --------------------------------------- | --------------------------------------------------------------------------------------- |
+| `src/test/cart.test.tsx`                | Carrinho pela tela: adicionar, atualizar quantidade, remover e desfazer                 |
+| `src/test/checkout.test.tsx`            | Cupom de desconto, finalizar venda (confere no banco), cancelar venda, banco fora do ar |
+| `src/test/support.test.tsx`             | Abrir atendimento, trocar mensagens, retomar após recarregar, encerrar                  |
+| `src/test/purchase.test.tsx`            | Fluxo de compra só com teclado e leitor de tela                                         |
+| `src/test/routes.test.tsx`              | Cada rota abre a página certa, com h1 e título da aba coerentes                         |
+| `src/test/a11y.test.tsx`                | axe-core (WCAG A/AA) sem violações em 18 páginas                                        |
+| `src/test/accessibility-tools.test.tsx` | Painel de acessibilidade e atalhos eMAG                                                 |
+| `src/test/hero.test.tsx`                | Leque de produtos do topo nunca fica vazio                                              |
 
 ```bash
-npm test             # todos os testes
-npx vitest run src/lib/assistant.test.ts   # só um arquivo
+npm test                   # todos os testes
+npm run test:unit          # só os de unidade
+npm run test:integration   # só os de integração
+npx vitest run src/lib/orders.test.ts   # só um arquivo
 ```
 
 ## Inteligência Artificial no projeto
@@ -143,9 +165,9 @@ reapta-site/
 │   │   ├── layout/        Cabeçalho, busca, rodapé, painel de acessibilidade, VLibras
 │   │   ├── product/       Card, galeria, preço, tamanhos, botão Ouvir
 │   │   └── assistant/     Assistente Reapta (janela de chat)
-│   ├── context/           Estado global: carrinho, comparação, preferências, avisos
+│   ├── context/           Estado global (carrinho, comparação, avisos) e serviços (pedidos, suporte)
 │   ├── data/              Conteúdo: catálogo, contatos, FAQ, textos alternativos
-│   ├── lib/               Lógica sem tela: busca, assistente, frete, WhatsApp
+│   ├── lib/               Lógica sem tela: banco simulado, pedidos, cupons, suporte, busca, assistente, frete
 │   ├── pages/             Uma página por rota
 │   ├── test/              Testes de tela: acessibilidade, rotas, compra
 │   ├── routes.tsx         Mapa de rotas
@@ -167,6 +189,7 @@ reapta-site/
 | [05 — Testes](docs/05-testes.md)                                                   | Testes automatizados e testes de usuário no site publicado |
 | [06 — Ferramentas e integrações de IA](docs/06-ferramentas-e-integracoes-de-ia.md) | APIs, contexto de uso, regras e prompts do assistente      |
 | [07 — Histórico de prompts](docs/07-historico-de-prompts.md)                       | Versões dos prompts e alterações em cada iteração          |
+| [08 — Guia de estudo do código](docs/08-guia-de-estudo.md)                         | Como o código funciona e perguntas prováveis do mentor     |
 | [DESIGN.md](DESIGN.md)                                                             | Design System e decisões de contraste                      |
 | [CONTRIBUTING.md](CONTRIBUTING.md)                                                 | Fluxo de branches, commits e checklist de PR               |
 | [Documentação original](docs/referencias/Documentacao-Reapta.pdf)                  | Entregável completo do grupo                               |
@@ -175,7 +198,8 @@ reapta-site/
 ## O que é real e o que é demonstração
 
 - **Real:** produtos, preços, fotos, medidas, textos institucionais e contatos. A consulta de CEP também é real (ViaCEP).
-- **Demonstração:** carrinho, checkout e cadastro funcionam só na tela. Nenhum pedido é enviado e nenhum pagamento é processado. O frete abaixo de R$ 100 tem valor fixo de demonstração (R$ 19,90 para qualquer CEP). O escopo do grupo é **só front-end** (seção 4 da documentação).
+- **Simulado como em produção:** pedidos, cancelamentos e atendimentos são gravados num **banco de dados simulado** (`src/lib/db.ts`) que fica no navegador, com número de pedido, protocolo e atraso de resposta parecido com o de um servidor. Os cupons são de demonstração e as respostas do suporte são automáticas.
+- **Não acontece de verdade:** nenhum pagamento é processado, nenhum dado sai do navegador e o cadastro não cria conta. O frete abaixo de R$ 100 tem valor fixo de demonstração (R$ 19,90 para qualquer CEP). O escopo do grupo é **só front-end** (seção 4 da documentação).
 
 ## Stack
 

@@ -24,14 +24,14 @@ Histórias da seção 2 da documentação. ✅ feito · 🟡 parcial · ⬜ a fa
 
 ## Épico 3 — Confiança, atendimento e compra
 
-| História                          | Status | Observação                                                                     |
-| --------------------------------- | ------ | ------------------------------------------------------------------------------ |
-| 3.1 Avaliações                    | 🟡     | Seção pronta; aguardando avaliações reais da Reapta                            |
-| 3.2 Contato                       | ✅     | Formulário que abre o WhatsApp + botão por produto                             |
-| 3.3 FAQ                           | ✅     | `/ajuda`, por assunto, com perguntas dos produtos                              |
-| 3.4 Compra                        | 🟡     | Carrinho e checkout visuais (sem pagamento real)                               |
-| 3.5 Informações para cuidadores   | 🟡     | Indicação, glossário e guia Como medir; faltam higienização e contraindicações |
-| 3.6 Comparação para profissionais | ✅     | `/comparar` até 4 produtos                                                     |
+| História                          | Status | Observação                                                                                                       |
+| --------------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------- |
+| 3.1 Avaliações                    | 🟡     | Seção pronta; aguardando avaliações reais da Reapta                                                              |
+| 3.2 Contato                       | ✅     | Formulário que abre o WhatsApp, botão por produto e atendimento com protocolo e mensagens simuladas (`/suporte`) |
+| 3.3 FAQ                           | ✅     | `/ajuda`, por assunto, com perguntas dos produtos                                                                |
+| 3.4 Compra                        | ✅     | Carrinho, cupom de desconto, finalizar e cancelar venda simulados com banco no navegador (sem pagamento real)    |
+| 3.5 Informações para cuidadores   | 🟡     | Indicação, glossário e guia Como medir; faltam higienização e contraindicações                                   |
+| 3.6 Comparação para profissionais | ✅     | `/comparar` até 4 produtos                                                                                       |
 
 ## Épico 4 — Gestão administrativa
 

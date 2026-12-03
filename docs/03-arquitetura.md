@@ -23,7 +23,34 @@ Usuário → Página (pages/) → Componentes (components/) → Dados (data/) e 
 
 1. `npm run sync:catalog` lê as categorias e páginas de produto da loja atual, separa a descrição em seções (Indicação, Medidas, Tamanhos, Material) e salva em `src/data/catalog.json` + fotos em `public/images/produtos/`.
 2. As páginas leem esses dados prontos. Nada é buscado em servidor durante a navegação.
-3. Carrinho, comparação e preferências de leitura ficam no `localStorage` do navegador (`src/lib/storage.ts`).
+3. Carrinho, comparação e preferências de leitura ficam no `localStorage` do navegador (`src/lib/storage.ts`). Pedidos e atendimentos ficam no banco simulado (abaixo).
+
+## Back-end simulado (pedidos e suporte)
+
+Para o protótipo parecer um sistema em produção sem ter servidor, a venda e o suporte passam por uma camada de serviços sobre um banco simulado:
+
+```
+Página (Checkout, Meus pedidos, Atendimento)
+   │  useServices()
+   ▼
+Serviços (src/lib/orders.ts, src/lib/support.ts)   ← regras de negócio
+   │
+   ▼
+Banco simulado (src/lib/db.ts)                       ← cache em memória + driver
+   │
+   ├─ no site:   localStorage, 600 ms de latência
+   └─ nos testes: memória (memoryDriver) ou mock do Vitest
+```
+
+| Arquivo                           | Responsabilidade                                                           |
+| --------------------------------- | -------------------------------------------------------------------------- |
+| `src/lib/db.ts`                   | Coleções `pedidos` e `suporte` com `list`, `get`, `insert`, `update`       |
+| `src/lib/pricing.ts`              | Cupons de demonstração e cálculo de subtotal, desconto, frete e total      |
+| `src/lib/orders.ts`               | Finalizar venda (gera RPT-1001…, congela preços) e cancelar venda          |
+| `src/lib/support.ts`              | Abrir atendimento (SUP-1001…), mensagens e respostas simuladas             |
+| `src/context/ServicesContext.tsx` | Entrega os serviços às páginas; os testes trocam o banco por um em memória |
+
+Trocar por um servidor real no futuro: manter as funções dos serviços e reescrever só `db.ts` para chamar a API.
 
 ## Assistente Reapta (`src/lib/assistant.ts`)
 
@@ -50,6 +77,8 @@ Hoje funciona por busca no catálogo local (sem custo, sem chave de API). Para t
 | Imagem que não carrega       | `components/ui/SafeImage.tsx`                                                      |
 | CEP inválido / serviço fora  | `lib/shipping.ts` → mensagem "Não foi possível calcular o frete. Tente novamente." |
 | Formulário inválido          | Mensagem no campo + foco no primeiro erro                                          |
+| Banco fora do ar ao comprar  | Checkout mostra o erro e mantém os itens no carrinho (`src/lib/db.ts` → `DbError`) |
+| Cupom inválido               | Mensagem no campo do cupom, com o valor que falta quando há mínimo                 |
 | Navegador sem `localStorage` | `lib/storage.ts` ignora e o site continua funcionando                              |
 
 ## Deploy
