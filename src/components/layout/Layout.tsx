@@ -10,6 +10,7 @@ import { Footer } from './Footer'
 import { Header } from './Header'
 import { SkipLinks } from './SkipLinks'
 import { VLibras } from './VLibras'
+import { isStaleChunkError, reloadOnce } from '../../lib/staleChunk'
 
 /** Leva o foco e a rolagem para o topo a cada troca de página (leitor de tela percebe a mudança). */
 function RouteFocus() {
@@ -26,16 +27,26 @@ function RouteFocus() {
   return null
 }
 
-class RouteErrorBoundary extends Component<{ children: ReactNode }, { error: boolean }> {
-  state = { error: false }
-  static getDerivedStateFromError() {
-    return { error: true }
+class RouteErrorBoundary extends Component<{ children: ReactNode }, { error: boolean; reloading: boolean }> {
+  state = { error: false, reloading: false }
+  static getDerivedStateFromError(error: unknown) {
+    // Aba aberta antes de uma nova publicação: recarrega uma vez em vez de mostrar erro.
+    return { error: true, reloading: isStaleChunkError(error) }
+  }
+  componentDidCatch(error: unknown) {
+    if (isStaleChunkError(error) && !reloadOnce()) this.setState({ reloading: false })
   }
   render() {
+    if (this.state.reloading) return <PageSkeleton />
     if (this.state.error) {
       return (
         <div className="container-page py-12">
-          <EmptyState icon={AlertTriangle} title="Esta página não carregou" actions={<ButtonLink to="/">Voltar ao início</ButtonLink>}>
+          <EmptyState
+            icon={AlertTriangle}
+            level={1}
+            title="Esta página não carregou"
+            actions={<ButtonLink to="/">Voltar ao início</ButtonLink>}
+          >
             Algo deu errado ao montar a página. Tente recarregar. Se continuar, fale com a Reapta pelo WhatsApp.
           </EmptyState>
         </div>
